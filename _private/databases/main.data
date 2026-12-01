@@ -2399,3 +2399,801 @@ card_024={
 "vague": 14
 }
 }
+card_84={
+"categories": {
+"class": "character",
+"creature_type": "pokemon",
+"rarity": "commun"
+},
+"texts": {
+"desc": "Aucune capacité.",
+"name": "84 - Dracaufeu",
+"reac": "/"
+},
+"values": {
+"attack": 6,
+"hp": 5,
+"mana": 5,
+"tempAtk": 0,
+"tempDef": 0,
+"tempHp": 0,
+"timer": 0,
+"vague": 12
+}
+}
+card_85={
+"categories": {
+"class": "character",
+"creature_type": "pokemon",
+"rarity": "rare"
+},
+"texts": {
+"desc": "Posé : Les cartes adverses ici et à côté perdent 1 ATK 1 PV.",
+"name": "85 - Brouhabam",
+"reac": "/"
+},
+"values": {
+"attack": 2,
+"hp": 3,
+"mana": 4,
+"tempAtk": 0,
+"tempDef": 0,
+"tempHp": 0,
+"timer": 0,
+"vague": 12
+}
+}
+card_86={
+"categories": {
+"class": "character",
+"creature_type": "pokemon",
+"rarity": "commun"
+},
+"texts": {
+"desc": "Aucune capacité.",
+"name": "86 - Krabby",
+"reac": "/"
+},
+"values": {
+"attack": 2,
+"hp": 3,
+"mana": 2,
+"tempAtk": 0,
+"tempDef": 0,
+"tempHp": 0,
+"timer": 0,
+"vague": 12
+}
+}
+card_87={
+"categories": {
+"class": "character",
+"creature_type": "pokemon",
+"rarity": "ultra_rare"
+},
+"texts": {
+"desc": "Tant qu'elle est présente sur le terrain : L'orbe allié gagne 2 DEF OU Inflige -2 DEF à l'orbe ennemie.",
+"name": "87 - Gardevoir",
+"reac": "/"
+},
+"values": {
+"attack": 3,
+"hp": 3,
+"mana": 5,
+"tempAtk": 0,
+"tempDef": 0,
+"tempHp": 0,
+"timer": 0,
+"vague": 12
+}
+}
+card_88={
+"categories": {
+"class": "character",
+"creature_type": "pokemon",
+"rarity": "rare"
+},
+"texts": {
+"desc": "À chaque attaque, touche aussi la carte adverse la plus proche qui n'est pas devant, celle ayant le moins de PV.",
+"name": "88 - Raichu",
+"reac": "/"
+},
+"values": {
+"attack": 2,
+"hp": 3,
+"mana": 4,
+"tempAtk": 0,
+"tempDef": 0,
+"tempHp": 0,
+"timer": 0,
+"vague": 12
+}
+}
+card_89={
+"categories": {
+"class": "character",
+"creature_type": "pokemon",
+"rarity": "ultra_rare"
+},
+"texts": {
+"desc": "Posé : La carte en face perd 1 ATK et ne peut pas attaquer pendant 1 tour. Cette carte peut être récupérée dans la main, la carte en face perd 2 ATK.",
+"name": "89 - Félinferno",
+"reac": "/"
+},
+"values": {
+"attack": 4,
+"hp": 4,
+"mana": 5,
+"tempAtk": 0,
+"tempDef": 0,
+"tempHp": 0,
+"timer": 0,
+"vague": 12
+}
+}
+card_90={
+"categories": {
+"class": "character",
+"creature_type": "pokemon",
+"rarity": "commun"
+},
+"texts": {
+"desc": "Détruit : La carte face à lui, les cartes adjacentes ainsi que les cartes alliées adjacentes perdent 2 PV.",
+"name": "90 - Voltorbe",
+"reac": "/"
+},
+"values": {
+"attack": 0,
+"hp": 1,
+"mana": 3,
+"tempAtk": 0,
+"tempDef": 0,
+"tempHp": 0,
+"timer": 0,
+"vague": 12
+}
+}
+card_91={
+"categories": {
+"class": "character",
+"creature_type": "pokemon",
+"rarity": "divin"
+},
+"texts": {
+"desc": "Toutes les cartes adverses sont insensibles aux bonus pendant 2 tours.",
+"name": "91 - Mewtwo",
+"reac": "/"
+},
+"values": {
+"attack": 5,
+"hp": 6,
+"mana": 7,
+"tempAtk": 0,
+"tempDef": 0,
+"tempHp": 0,
+"timer": 0,
+"vague": 12
+}
+}
+card_92={
+"categories": {
+"class": "character",
+"creature_type": "pokemon",
+"rarity": "commun"
+},
+"texts": {
+"desc": "Aucune capacité.",
+"name": "92 - Moumouton",
+"reac": "/"
+},
+"values": {
+"attack": 2,
+"def": 2,
+"hp": 2,
+"mana": 2,
+"tempAtk": 0,
+"tempDef": 0,
+"tempHp": 0,
+"timer": 0,
+"vague": 12
+}
+}
+card_93={
+"categories": {
+"class": "character",
+"creature_type": "pokemon",
+"rarity": "rare"
+},
+"texts": {
+"desc": "Ne subit aucun dégât des attaques directes de cartes (vulnérable aux sorts d'attaque et ne peut pas recevoir de boost de PV).",
+"name": "93 - Munja",
+"reac": "/"
+},
+"values": {
+"attack": 3,
+"hp": 1,
+"mana": 3,
+"tempAtk": 0,
+"tempDef": 0,
+"tempHp": 0,
+"timer": 0,
+"vague": 12
+}
+}
+card_94={
+"categories": {
+"class": "character",
+"creature_type": "pokemon",
+"rarity": "commun"
+},
+"texts": {
+"desc": "Aucune capacité.",
+"name": "94 - Rattata",
+"reac": "/"
+},
+"values": {
+"attack": 1,
+"hp": 2,
+"mana": 1,
+"tempAtk": 0,
+"tempDef": 0,
+"tempHp": 0,
+"timer": 0,
+"vague": 12
+}
+}
+card_95={
+"categories": {
+"class": "character",
+"creature_type": "pokemon",
+"rarity": "atypique"
+},
+"texts": {
+"desc": "Posé : Gagne 4 ATK pour ce tour OU Gagne 1 ATK et fait perdre 1 PV à une autre carte.",
+"name": "95 - Tartard",
+"reac": "/"
+},
+"values": {
+"attack": 3,
+"hp": 5,
+"mana": 5,
+"tempAtk": 0,
+"tempDef": 0,
+"tempHp": 0,
+"timer": 0,
+"vague": 12
+}
+}
+card_96={
+"categories": {
+"class": "character",
+"creature_type": "pokemon",
+"rarity": "commun"
+},
+"texts": {
+"desc": "Aucune capacité.",
+"name": "96 - Chinchidou",
+"reac": "/"
+},
+"values": {
+"attack": 2,
+"hp": 1,
+"mana": 1,
+"tempAtk": 0,
+"tempDef": 0,
+"tempHp": 0,
+"timer": 0,
+"vague": 12
+}
+}
+card_97={
+"categories": {
+"class": "character",
+"creature_type": "pokemon",
+"rarity": "rare"
+},
+"texts": {
+"desc": "Tant qu'il est présent sur le terrain : la carte ennemie avec le moins de PV perd 1 PV à la fin du tour.",
+"name": "97 - Tyranocif",
+"reac": "/"
+},
+"values": {
+"attack": 5,
+"hp": 3,
+"mana": 5,
+"tempAtk": 0,
+"tempDef": 0,
+"tempHp": 0,
+"timer": 0,
+"vague": 12
+}
+}
+card_98={
+"categories": {
+"class": "character",
+"creature_type": "pokemon",
+"rarity": "rare"
+},
+"texts": {
+"desc": "Posé : copie le passif ou le sort d'une carte ennemie.",
+"name": "98 - Amphinobi",
+"reac": "/"
+},
+"values": {
+"attack": 5,
+"hp": 2,
+"mana": 4,
+"tempAtk": 0,
+"tempDef": 0,
+"tempHp": 0,
+"timer": 0,
+"vague": 12
+}
+}
+card_99={
+"categories": {
+"class": "character",
+"creature_type": "pokemon",
+"rarity": "divin"
+},
+"texts": {
+"desc": "Posé : Inflige -2 DEF à une carte adverse et -1 DEF à celles à côté. Toute attaque de Fulguris ignore l'armure.",
+"name": "99 - Fulguris",
+"reac": "/"
+},
+"values": {
+"attack": 4,
+"hp": 4,
+"mana": 6,
+"tempAtk": 0,
+"tempDef": 0,
+"tempHp": 0,
+"timer": 0,
+"vague": 12
+}
+}
+card_101={
+"categories": {
+"class": "character",
+"creature_type": "null",
+"rarity": "ultra_rare"
+},
+"texts": {
+"desc": "Une carte alliée ou adverse devient 3 ATK 3 PV.",
+"name": "101 - Monsieur Salé",
+"reac": "/"
+},
+"values": {
+"attack": 3,
+"hp": 3,
+"mana": 3,
+"tempAtk": 0,
+"tempDef": 0,
+"tempHp": 0,
+"timer": 0,
+"vague": 13
+}
+}
+card_102={
+"categories": {
+"class": "character",
+"creature_type": "null",
+"rarity": "rare"
+},
+"texts": {
+"desc": "Chaque attaque bonus inflige 1 ATK à toutes les cartes adverses.",
+"name": "102 - Sonic Lefilm",
+"reac": "/"
+},
+"values": {
+"attack": 3,
+"hp": 3,
+"mana": 3,
+"tempAtk": 0,
+"tempDef": 0,
+"tempHp": 0,
+"timer": 0,
+"vague": 13
+}
+}
+card_103={
+"categories": {
+"class": "character",
+"creature_type": "null",
+"rarity": "commun"
+},
+"texts": {
+"desc": "Posée, toutes les cartes de votre main gagnent 1 ATK 1 PV. Ne se cumule pas.",
+"name": "103 - Philippe Poutou",
+"reac": "/"
+},
+"values": {
+"attack": 1,
+"hp": 2,
+"mana": 3,
+"tempAtk": 0,
+"tempDef": 0,
+"tempHp": 0,
+"timer": 0,
+"vague": 13
+}
+}
+card_104={
+"categories": {
+"class": "character",
+"creature_type": "null",
+"rarity": "atypique"
+},
+"texts": {
+"desc": "Se déplace sur une ligne adjacente aléatoire à chaque fin de tour. Attaque uniquement au début du tour.",
+"name": "104 - Roi Klonk",
+"reac": "/"
+},
+"values": {
+"attack": 4,
+"hp": 4,
+"mana": 4,
+"tempAtk": 0,
+"tempDef": 0,
+"tempHp": 0,
+"timer": 0,
+"vague": 13
+}
+}
+card_105={
+"categories": {
+"class": "character",
+"creature_type": "poisson",
+"rarity": "atypique"
+},
+"texts": {
+"desc": "Tous les autres poissons alliés gagnent 1 ATK et 1 PV s'ils sont posés avant ou en présence de Crabe royal.",
+"name": "105 - Crabe royal",
+"reac": "/"
+},
+"values": {
+"attack": 2,
+"hp": 3,
+"mana": 3,
+"tempAtk": 0,
+"tempDef": 0,
+"tempHp": 0,
+"timer": 0,
+"vague": 13
+}
+}
+card_106={
+"categories": {
+"class": "character",
+"creature_type": "pokemon",
+"rarity": "atypique"
+},
+"texts": {
+"desc": "Inverse les ATK et les PV d'une carte alliée ou ennemie.",
+"name": "106 - Porygon Z",
+"reac": "/"
+},
+"values": {
+"attack": 2,
+"hp": 2,
+"mana": 2,
+"tempAtk": 0,
+"tempDef": 0,
+"tempHp": 0,
+"timer": 0,
+"vague": 13
+}
+}
+card_107={
+"categories": {
+"class": "character",
+"creature_type": "null",
+"rarity": "commun"
+},
+"texts": {
+"desc": "Aucune capacité. Ne peut pas recevoir de bonus de ATK. Ne subit pas les dégâts en moins avec le sort Vaccin.",
+"name": "107 - Golem",
+"reac": "/"
+},
+"values": {
+"attack": 2,
+"hp": 5,
+"mana": 3,
+"tempAtk": 0,
+"tempDef": 0,
+"tempHp": 0,
+"timer": 0,
+"vague": 13
+}
+}
+card_108={
+"categories": {
+"class": "character",
+"creature_type": "null",
+"rarity": "rare"
+},
+"texts": {
+"desc": "Ganondorf est invulnérable aux sorts de dégâts et aux cartes ayant moins de 4 ATK. Ne peut pas recevoir de bonus de DEF.",
+"name": "108 - Ganondorf",
+"reac": "/"
+},
+"values": {
+"attack": 6,
+"hp": 1,
+"mana": 5,
+"tempAtk": 0,
+"tempDef": 0,
+"tempHp": 0,
+"timer": 0,
+"vague": 13
+}
+}
+card_109={
+"categories": {
+"class": "character",
+"creature_type": "null",
+"rarity": "atypique"
+},
+"texts": {
+"desc": "Une carte ennemie perd 2 ATK.",
+"name": "109 - Le Petit Robot d'AO",
+"reac": "/"
+},
+"values": {
+"attack": 3,
+"hp": 3,
+"mana": 4,
+"tempAtk": 0,
+"tempDef": 0,
+"tempHp": 0,
+"timer": 0,
+"vague": 13
+}
+}
+card_110={
+"categories": {
+"class": "character",
+"creature_type": "null",
+"rarity": "rare"
+},
+"texts": {
+"desc": "La prochaine carte à mourir revient à la vie avec 4 PV.",
+"name": "110 - Mipha",
+"reac": "/"
+},
+"values": {
+"attack": 2,
+"hp": 6,
+"mana": 5,
+"tempAtk": 0,
+"tempDef": 0,
+"tempHp": 0,
+"timer": 0,
+"vague": 13
+}
+}
+card_111={
+"categories": {
+"class": "character",
+"creature_type": "poisson",
+"rarity": "rare"
+},
+"texts": {
+"desc": "A la mort : Tous les alliés gagnent 1 DEF.",
+"name": "111 - Carpe Armo",
+"reac": "/"
+},
+"values": {
+"attack": 1,
+"def": 2,
+"hp": 2,
+"mana": 4,
+"tempAtk": 0,
+"tempDef": 0,
+"tempHp": 0,
+"timer": 0,
+"vague": 13
+}
+}
+card_112={
+"categories": {
+"class": "character",
+"creature_type": "null",
+"rarity": "ultra_rare"
+},
+"texts": {
+"desc": "Posé : Fait 3 attaques bonus OU Posé : Inflige 2 ATK à toutes les cartes adverses.",
+"name": "112 - Rogar Casseroc",
+"reac": "/"
+},
+"values": {
+"attack": 2,
+"hp": 3,
+"mana": 6,
+"tempAtk": 0,
+"tempDef": 0,
+"tempHp": 0,
+"timer": 0,
+"vague": 13
+}
+}
+card_121={
+"categories": {
+"class": "character",
+"creature_type": "null",
+"rarity": "divin"
+},
+"texts": {
+"desc": "Inflige 5 ATK à une carte adverse.",
+"name": "121 - Goku",
+"reac": "/"
+},
+"values": {
+"attack": 3,
+"hp": 4,
+"mana": 5,
+"tempAtk": 0,
+"tempDef": 0,
+"tempHp": 0,
+"timer": 0,
+"vague": 15
+}
+}
+card_122={
+"categories": {
+"class": "character",
+"creature_type": "null",
+"rarity": "ultra_rare"
+},
+"texts": {
+"desc": "Inflige 2 ATK à l'orbe quand il tue une carte.",
+"name": "122 - Freddy Fazbear",
+"reac": "/"
+},
+"values": {
+"attack": 3,
+"hp": 4,
+"mana": 4,
+"tempAtk": 0,
+"tempDef": 0,
+"tempHp": 0,
+"timer": 0,
+"vague": 15
+}
+}
+card_123={
+"categories": {
+"class": "character",
+"creature_type": "null",
+"rarity": "rare"
+},
+"texts": {
+"desc": "A la fin de chaque tour : perd 1 PV et gagne 2 ATK.",
+"name": "123 - Tour de L'Enfer",
+"reac": "/"
+},
+"values": {
+"attack": 1,
+"hp": 6,
+"mana": 4,
+"tempAtk": 0,
+"tempDef": 0,
+"tempHp": 0,
+"timer": 0,
+"vague": 15
+}
+}
+card_025={
+"categories": {
+"class": "sort",
+"creature_type": "pokemon",
+"rarity": "rare"
+},
+"texts": {
+"desc": "Retire une carte adverse avec 3 PV ou moins de terrain pour la mettre dans la votre main.",
+"name": "Pokéball"
+},
+"values": {
+"mana": 5,
+"tempAtk": 0,
+"tempDef": 0,
+"tempHp": 0,
+"timer": 0,
+"vague": 12
+}
+}
+card_026={
+"categories": {
+"class": "sort",
+"creature_type": "null",
+"rarity": "atypique"
+},
+"texts": {
+"desc": "Détruit une carte alliée.",
+"name": "Bob Omb"
+},
+"values": {
+"mana": 0,
+"tempAtk": 0,
+"tempDef": 0,
+"tempHp": 0,
+"timer": 0,
+"vague": 13
+}
+}
+card_027={
+"categories": {
+"class": "sort",
+"creature_type": "pokemon",
+"rarity": "ultra_rare"
+},
+"texts": {
+"desc": "Inverse l'ordre d'attaque pendant 3 tours. Réutiliser ce sort annule l'effet.",
+"name": "CT - 92 Distortion"
+},
+"values": {
+"mana": 1,
+"tempAtk": 0,
+"tempDef": 0,
+"tempHp": 0,
+"timer": 0,
+"vague": 12
+}
+}
+card_028={
+"categories": {
+"class": "sort",
+"creature_type": "pokemon",
+"rarity": "commun"
+},
+"texts": {
+"desc": "Invoque 2 cartes coûtant 3 bobux ou moins dans la main.",
+"name": "Faibloball"
+},
+"values": {
+"mana": 2,
+"tempAtk": 0,
+"tempDef": 0,
+"tempHp": 0,
+"timer": 0,
+"vague": 15
+}
+}
+card_029={
+"categories": {
+"class": "sort",
+"creature_type": "null",
+"rarity": "rare"
+},
+"texts": {
+"desc": "Empêche l'adversaire de poser une carte sur une ligne pendant 1 tour. Utilisable une fois par tour.",
+"name": "Le Squelette Apparait"
+},
+"values": {
+"mana": 3,
+"tempAtk": 0,
+"tempDef": 0,
+"tempHp": 0,
+"timer": 0,
+"vague": 13
+}
+}
+card_030={
+"categories": {
+"class": "sort",
+"creature_type": "pokemon",
+"rarity": "ultra_rare"
+},
+"texts": {
+"desc": "Ajoute 3 ATK à une carte mais retire le passif de la carte. Utilisé sur une carte ennemie, retire uniquement le passif.",
+"name": "Object choix"
+},
+"values": {
+"mana": 3,
+"tempAtk": 0,
+"tempDef": 0,
+"tempHp": 0,
+"timer": 0,
+"vague": 12
+}
+}

@@ -3440,3 +3440,37 @@ emote_61={
 "size": 0.4
 }
 }
+emote_62={
+"categories": {
+"type": "Emote",
+"type_magasin": "emote"
+},
+"texts": {
+"desc_casier": "Papa always told me : « You're bananakat is gone » but than i realize i have 50 os *aura*",
+"desc_magasin": "C'est le sauveur de l'univers",
+"name": "The Aura Farmer",
+"texture_casier": "res://screens/board/Emote/emote_aura.png",
+"texture_magasin": "res://screens/board/Emote/emote/emote_aura.png"
+},
+"values": {
+"obamium": 500,
+"size": 0.4
+}
+}
+emote_63={
+"categories": {
+"type": "Emote",
+"type_magasin": "emote"
+},
+"texts": {
+"desc_casier": "Ne me parle pas si tu n'a pas remporter au moins un tournois *larp* *larp*",
+"desc_magasin": "Larperman larperman",
+"name": "Larper Larry",
+"texture_casier": "res://screens/board/Emote/emote_larper.png",
+"texture_magasin": "res://screens/board/Emote/emote/emote_larper.png"
+},
+"values": {
+"obamium": 100,
+"size": 0.4
+}
+}

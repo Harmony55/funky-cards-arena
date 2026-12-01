@@ -1,4 +1,4 @@
-[gd_scene load_steps=55 format=2]
+[gd_scene load_steps=56 format=2]
 
 [ext_resource path="res://addons/cardengine/card/abstract_card.tscn" type="PackedScene" id=1]
 [ext_resource path="res://cards/normal/normal_card.gd" type="Script" id=2]
@@ -29,6 +29,8 @@
 [ext_resource path="res://cards/normal/card_front_background_atypique.png" type="Texture" id=27]
 [ext_resource path="res://screens/board/Particle/RedSword.png" type="Texture" id=28]
 [ext_resource path="res://cards/74 - Ariana Grande.png" type="Texture" id=29]
+[ext_resource path="res://screens/board/Particle/bouclier.png" type="Texture" id=30]
+[ext_resource path="res://screens/board/Particle/anti_bouclier.png" type="Texture" id=31]
 
 [sub_resource type="Shader" id=57]
 code = "/*
@@ -300,12 +302,6 @@ shader_param/hit_strength = 0.0
 [sub_resource type="DynamicFont" id=4]
 size = 11
 font_data = ExtResource( 6 )
-
-[sub_resource type="DynamicFont" id=7]
-size = 29
-outline_size = 2
-outline_color = Color( 0, 0, 0, 1 )
-font_data = ExtResource( 22 )
 
 [sub_resource type="DynamicFont" id=58]
 size = 55
@@ -1248,77 +1244,66 @@ __meta__ = {
 "_edit_use_anchors_": false
 }
 
-[node name="Def" type="Label" parent="AnimContainer/Front" index="12"]
+[node name="Def" type="TextureRect" parent="AnimContainer/Front" index="12"]
 visible = false
 anchor_right = 1.0
 anchor_bottom = 1.0
-margin_left = 160.0
-margin_top = 233.0
-margin_right = 200.0
-margin_bottom = 294.0
-custom_fonts/font = SubResource( 7 )
-text = "def"
-align = 1
-valign = 1
-__meta__ = {
-"_edit_use_anchors_": false
-}
+margin_left = 154.0
+margin_top = 226.0
+margin_right = 352.0
+margin_bottom = 471.0
+rect_scale = Vector2( 0.25, 0.25 )
+texture = ExtResource( 30 )
 
-[node name="Def2" type="Label" parent="AnimContainer/Front" index="13"]
+[node name="Def3" type="TextureRect" parent="AnimContainer/Front" index="13"]
 visible = false
 anchor_right = 1.0
 anchor_bottom = 1.0
-margin_left = 156.0
-margin_top = 212.0
-margin_right = 196.0
-margin_bottom = 273.0
-custom_fonts/font = SubResource( 7 )
-text = "+1"
+margin_left = 154.0
+margin_top = 226.0
+margin_right = 352.0
+margin_bottom = 471.0
+rect_scale = Vector2( 0.25, 0.25 )
+texture = ExtResource( 31 )
+
+[node name="Def2" type="Label" parent="AnimContainer/Front" index="14"]
+visible = false
+anchor_right = 1.0
+anchor_bottom = 1.0
+margin_left = 165.0
+margin_top = 237.0
+margin_right = 205.0
+margin_bottom = 298.0
+rect_scale = Vector2( 0.599, 0.599 )
+custom_fonts/font = SubResource( 58 )
+text = "1"
 align = 1
 valign = 1
-__meta__ = {
-"_edit_use_anchors_": false
-}
 
-[node name="Element" type="Control" parent="AnimContainer/Front" index="14"]
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
+[node name="Element" type="Control" parent="AnimContainer/Front" index="15"]
 margin_left = 4.0
 margin_top = -20.0
 margin_right = 4.0
-__meta__ = {
-"_edit_use_anchors_": false
-}
 
 [node name="Hp" type="Label" parent="AnimContainer/Front/Element" index="0"]
-anchor_left = 1.0
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
 margin_left = 122.0
-margin_top = 223.0
-margin_right = 183.0
-margin_bottom = 282.0
+margin_top = 243.0
+margin_right = 176.0
+margin_bottom = 298.0
 custom_fonts/font = SubResource( 58 )
 text = "0"
 valign = 1
 
 [node name="Attack" type="Label" parent="AnimContainer/Front/Element" index="1"]
-anchor_right = 1.0
-anchor_bottom = 1.0
 margin_left = -205.0
 margin_top = 243.0
 margin_right = -151.0
-margin_bottom = 278.0
+margin_bottom = 298.0
 custom_fonts/font = SubResource( 59 )
 text = "0"
 valign = 1
 
 [node name="Cost" type="Label" parent="AnimContainer/Front/Element" index="2"]
-anchor_left = 1.0
-anchor_right = 1.0
 margin_left = 122.0
 margin_top = -274.0
 margin_right = 172.0
@@ -1355,7 +1340,7 @@ __meta__ = {
 "_edit_use_anchors_": false
 }
 
-[node name="HealthParticle" type="Particles2D" parent="AnimContainer/Front" index="15"]
+[node name="HealthParticle" type="Particles2D" parent="AnimContainer/Front" index="16"]
 position = Vector2( 163, 259 )
 scale = Vector2( 0.6, 0.6 )
 emitting = false
@@ -1365,7 +1350,7 @@ randomness = 1.0
 process_material = SubResource( 22 )
 texture = ExtResource( 9 )
 
-[node name="AtkParticle" type="Particles2D" parent="AnimContainer/Front" index="16"]
+[node name="AtkParticle" type="Particles2D" parent="AnimContainer/Front" index="17"]
 position = Vector2( -166, 259 )
 scale = Vector2( 0.6, 0.6 )
 emitting = false
@@ -1375,7 +1360,7 @@ randomness = 1.0
 process_material = SubResource( 22 )
 texture = ExtResource( 28 )
 
-[node name="ColorRect" type="TextureRect" parent="AnimContainer/Front" index="17"]
+[node name="ColorRect" type="TextureRect" parent="AnimContainer/Front" index="18"]
 margin_left = -210.0
 margin_top = -300.0
 margin_right = 212.0
@@ -1386,7 +1371,7 @@ __meta__ = {
 "_edit_use_anchors_": false
 }
 
-[node name="74-ArianaGrande" type="Sprite" parent="AnimContainer/Front" index="18"]
+[node name="74-ArianaGrande" type="Sprite" parent="AnimContainer/Front" index="19"]
 visible = false
 modulate = Color( 1, 1, 1, 0.341176 )
 position = Vector2( -3.57628e-06, 2 )
