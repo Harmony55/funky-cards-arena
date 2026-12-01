@@ -1513,7 +1513,7 @@ func conditional_effects(card, row):
 			effectCard(row, 1, 1)
 			
 	if card.data().get_category("creature_type") == "poisson":
-		for i in range(1, returnCards("105 - Crabe royal").size() + 1 - int(card.data().get_text("name") == "105 - Crabe royal")):
+		for i in range(1, returnCards("105 - Crabe royal").size() + 1 - int(card.data().get_text("name") == "105 - Crabe Royal")):
 			if not card.has_effect("crab_buff_" + str(i)):
 				card.add_effect("crab_buff_" + str(i))
 				effectCard(row, -1, 0)

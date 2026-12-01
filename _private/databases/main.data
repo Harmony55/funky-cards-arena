@@ -2848,7 +2848,7 @@ card_105={
 },
 "texts": {
 "desc": "Tous les autres poissons alliés gagnent 1 ATK et 1 PV s'ils sont posés avant ou en présence de Crabe royal.",
-"name": "105 - Crabe royal",
+"name": "105 - Crabe Royal",
 "reac": "/"
 },
 "values": {
@@ -3069,7 +3069,7 @@ card_123={
 },
 "texts": {
 "desc": "A la fin de chaque tour : perd 1 PV et gagne 2 ATK.",
-"name": "123 - Tour de L'Enfer",
+"name": "123 - Tour de l'enfer",
 "reac": "/"
 },
 "values": {
