@@ -1531,7 +1531,7 @@ func conditional_effects(card, row):
 			effectCard(row, -1, 0, 0, "bounceback")
 	
 	if has_card("19 - Kuikui china") and not card.data().get_text("name") == "19 - Kuikui china":
-		if not card.has_effect("china_buff"):
+		if not card.has_effect("china_buff") and mewtwo_pression == 0:
 			card.add_effect("china_buff")
 			effectCard(row, -1, -1)
 	else:
