@@ -54,13 +54,13 @@ const NO_DEF_BUFF = [
 ]
 
 func can_buff_atk(card_name: String) -> bool:
-	return not (card_name in NO_ATK_BUFF)
+	return not (card_name in NO_ATK_BUFF) and mewtwo_pression == 0
 
 func can_buff_hp(card_name: String) -> bool:
-	return not (card_name in NO_HP_BUFF)
+	return not (card_name in NO_HP_BUFF) and mewtwo_pression == 0
 
 func can_buff_def(card_name: String) -> bool:
-	return not (card_name in NO_DEF_BUFF)
+	return not (card_name in NO_DEF_BUFF) and mewtwo_pression == 0
 
 ##################################################
 
@@ -1735,7 +1735,6 @@ func removePassif(index: int) -> void:
 			
 	# j'ajt _x à la fin du nom pr désactiver tt les passifs basé sur le nom soit genre lowkey tt le monde sauf les deux zigoto en haut
 	get_data(index).set_text("name", get_data(index).get_text("name") + "_x")
-	get_data(index).set_text("desc", "Passif retiré.")
 	reload()
 	
 remote func removePassifRemote(index: int):

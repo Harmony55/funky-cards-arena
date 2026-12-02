@@ -3186,7 +3186,7 @@ card_030={
 },
 "texts": {
 "desc": "Ajoute 3 ATK à une carte mais retire le passif de la carte. Utilisé sur une carte ennemie, retire uniquement le passif.",
-"name": "Objet choix"
+"name": "Objet Choix"
 },
 "values": {
 "mana": 3,

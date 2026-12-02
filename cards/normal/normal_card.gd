@@ -135,6 +135,7 @@ func _update_data(data: CardData, default: CardData = null) -> void:
 	if data.has_text("name"):
 		if _name != null:
 			_name.text = data.get_text("name").trim_suffix("_x")
+		$AnimContainer/Front/cadena.visible = data.get_text("name").ends_with("_x")
 
 	if data.has_text("desc"):
 		if _desc != null:
