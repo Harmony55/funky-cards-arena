@@ -2588,7 +2588,7 @@ card_92={
 },
 "values": {
 "attack": 2,
-"def": 2,
+"def": 1,
 "hp": 2,
 "mana": 2,
 "tempAtk": 0,
@@ -2755,7 +2755,7 @@ card_99={
 card_101={
 "categories": {
 "class": "character",
-"creature_type": "null",
+"creature_type": "funky",
 "rarity": "ultra_rare"
 },
 "texts": {
@@ -2848,7 +2848,7 @@ card_105={
 },
 "texts": {
 "desc": "Tous les autres poissons alliés gagnent 1 ATK et 1 PV s'ils sont posés avant ou en présence de Crabe royal.",
-"name": "105 - Crabe Royal",
+"name": "105 - Crabe royal",
 "reac": "/"
 },
 "values": {
@@ -3069,7 +3069,7 @@ card_123={
 },
 "texts": {
 "desc": "A la fin de chaque tour : perd 1 PV et gagne 2 ATK.",
-"name": "123 - Tour de l'enfer",
+"name": "123 - Tour de l'Enfer",
 "reac": "/"
 },
 "values": {
@@ -3129,7 +3129,7 @@ card_027={
 },
 "texts": {
 "desc": "Inverse l'ordre d'attaque pendant 3 tours. Réutiliser ce sort annule l'effet.",
-"name": "CT - 92 Distortion"
+"name": "CT 92 - Distortion"
 },
 "values": {
 "mana": 1,
@@ -3186,7 +3186,7 @@ card_030={
 },
 "texts": {
 "desc": "Ajoute 3 ATK à une carte mais retire le passif de la carte. Utilisé sur une carte ennemie, retire uniquement le passif.",
-"name": "Object choix"
+"name": "Objet choix"
 },
 "values": {
 "mana": 3,

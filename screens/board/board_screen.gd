@@ -36,6 +36,34 @@ var bruteInvincible = true
 
 var poissons_sans_passif = ["22 - Truite","23 - Daurade", "24 - Espadon", "27 - Bar", "28 - Vivaneau"]
 
+#pour gerer les interdictions de buff + intélligemment
+
+const NO_ATK_BUFF = [
+	"31 - Requin Cerbère",
+	"16 - Dekeskui Cowboy",
+	"107 - Golem"
+]
+
+const NO_HP_BUFF = [
+	"93 - Munja"
+]
+
+const NO_DEF_BUFF = [
+	"108 - Ganondorf",
+	"77 - Papa Cerdito"
+]
+
+func can_buff_atk(card_name: String) -> bool:
+	return not (card_name in NO_ATK_BUFF)
+
+func can_buff_hp(card_name: String) -> bool:
+	return not (card_name in NO_HP_BUFF)
+
+func can_buff_def(card_name: String) -> bool:
+	return not (card_name in NO_DEF_BUFF)
+
+##################################################
+
 var dejachipper = false
 var jesus = []
 var orbe_def = 0
@@ -1345,10 +1373,9 @@ func _gardevoir_effect_remove(row: int) -> void:
 func _poutou_effect(placed_card) -> void:
 	for carte in _hand_store.cards():
 		if carte != placed_card and carte.data().get_category("class") == "character":
-			if not carte.has_effect("poutou_buff"):
+			if not carte.has_effect("poutou_buff") and can_buff_hp(carte.data().get_text("name")):
 				carte.add_effect("poutou_buff")
 				carte.data().set_value("hp", carte.data().get_value("hp") + 1)
-				carte.data().set_value("attack", carte.data().get_value("attack") + 1)
 				carte.emit_signal("need")
 				carte.card._update_data(carte.data())
 
@@ -1429,7 +1456,7 @@ func _on_pile_card_dropped(card: CardInstance, source: String, _on_card: CardIns
 	reload()
 
 func _can_cast_spell(card_name: String, index: int) -> bool:
-	var target_required_spells = ["Vaccin", "Jaxi", "Cucui Ganon", "Gilet Jaune", "Bob Omb", "Object choix"]
+	var target_required_spells = ["Vaccin", "Jaxi", "Cucui Ganon", "Gilet Jaune", "Bob Omb", "Objet Choix"]
 	
 	if card_name in target_required_spells:
 		if not get_data(index):
@@ -1513,7 +1540,7 @@ func conditional_effects(card, row):
 			effectCard(row, 1, 1)
 			
 	if card.data().get_category("creature_type") == "poisson":
-		for i in range(1, returnCards("105 - Crabe royal").size() + 1 - int(card.data().get_text("name") == "105 - Crabe Royal")):
+		for i in range(1, returnCards("105 - Crabe royal").size() + 1 - int(card.data().get_text("name") == "105 - Crabe royal")):
 			if not card.has_effect("crab_buff_" + str(i)):
 				card.add_effect("crab_buff_" + str(i))
 				effectCard(row, -1, 0)
@@ -1906,13 +1933,13 @@ func spell(card, row: int) -> void:
 		"Bob Omb":
 			effectCard(row, 0, 999, 0)
 			
-		"CT - 92 Distorsion":
+		"CT 92 - Distortion":
 			rpc("FausseDimension", 3)
 		
 		"Faibloball":
 			_add_cards_to_hand(Query.new().where(["mana <= 3"]).execute(CardEngine.db().get_database("main")), 2)
 			
-		"Object choix":
+		"Objet Choix":
 			if row < 20:
 				effectCard(row, -3, 0)
 				removePassif(row)
@@ -2105,7 +2132,7 @@ func _random_chimp_event() -> void:
 func _on_enemy_pile_dropped(card: CardInstance, source: String, _on_card: CardInstance, row: int) -> void:
 	if $Board/NextTurn.disabled: return
 	var strictly_blocked = ["Jaxi", "Cucui Ganon", "Gilet Jaune", "Bob Omb"] # carte tjr bloquer
-	var enemy_target_required = ["Banane Glissante", "Object choix", "Vaccin", "Pokéball"] # bloquer sauf s'il y a un mf sur la case
+	var enemy_target_required = ["Banane Glissante", "Objet Choix", "Vaccin", "Pokéball"] # bloquer sauf s'il y a un mf sur la case
 	
 	var card_data = card.data()
 	var mana_cost = card_data.get_value("mana")
@@ -2809,6 +2836,8 @@ func take_damage(target_row: int, attacker_row: int, damage: int, type: String =
 			return
 		if data.get_text("name") == "93 - Munja" and not type in ["spell", "magic"]: #bah eeee si c une attaque on fait rien sauf si c un sort ou requin lutin jpp iler trop drole ton code genre y'a une exception random juste pr requin lutin qui s'appel "magic"
 			return
+		if data.get_text("name") == "108 - Ganondorf" and damage < 5:
+			return
 		if type == "bouliste":
 			hurtOrbe(damage, attacker_row)
 			
@@ -3142,11 +3171,11 @@ func turnPass():
 				cardDef(i, -1*get_data(i).get_value("tempDef"))
 				get_data(i).set_value("tempHp", 0)
 				get_data(i).set_value("tempDef", 0)
-				get_data(i).set_value("tempAtk", 0)				
+				get_data(i).set_value("tempAtk", 0)
 				check_death()
 				reload()
 				
-	for row in returnCards("123 - Tour de l'enfer"):
+	for row in returnCards("123 - Tour de l'Enfer"):
 		effectCard(row, -2, 1)
 		
 	for i in returnCards("97 - Tyranocif"): #pour chaque tyranocif 
@@ -3377,29 +3406,20 @@ func effectCard(index: int, atk: int, hp: int, def: int = 0, type: String = "buf
 		if hp < 0: hp = 0
 		if def > 0: def = 0
 
-	# Les cartes qui peuvent pas buff leur attaque
-	if data.get_text("name") == "31 - Requin Cerbère" and atk < 0:
-		atk = 0
+	# On block les buff mieux
 	
-	# Les cartes qui peuvent pas buff leur attaque
-	if data.get_text("name") == "16 - Dekeskui Cowboy" and atk < 0:
+	var card_name = data.get_text("name")
+	
+	if atk < 0 and not can_buff_atk(card_name):
 		atk = 0
-		
-	# Les cartes qui peuvent pas buff leur pv
-	if data.get_text("name") == "93 - Munja" and hp < 0:
+	if hp < 0 and not can_buff_hp(card_name):
 		hp = 0
+	if def > 0 and not can_buff_def(card_name):
+		def = 0
 	
-	if data.get_text("name") == "107 - Golem" and atk < 0:
-		atk = 0
-		
-	if data.get_text("name") == "108 - Ganondorf" and hp > -4 and hp < 0:
+	# Règle spéciale de Ganondorf (ne bloque que les buffs de moins de 5 PV)
+	if card_name == "108 - Ganondorf" and hp > -5 and hp < 0:
 		hp = 0
-	
-	if data.get_text("name") == "108 - Ganondorf" and def > 0:
-		def = 0
-		
-	if data.get_text("name") == "77 - Papa Cerdito" and def > 0:
-		def = 0
 
 	# Applique les changements de stats (pas d'attaque en dessous de 0)
 	# Si Sans n'a pas deja été touiller
@@ -3450,10 +3470,27 @@ func effectCard(index: int, atk: int, hp: int, def: int = 0, type: String = "buf
 	
 	reload()
 	check_death()
-
+	
 func setCardStats(index: int, atk: int, hp: int, def: int = 0):
 	var data = get_data(index)
 	if data:
+		var card_name = data.get_text("name")
+		var current_atk = data.get_value("attack")
+		var current_hp = data.get_value("hp")
+		
+		# Si l'atk est superieur c'est un buff mais la carte interdit les buff d'atk
+		if atk > current_atk and not can_buff_atk(card_name):
+			atk = current_atk # On laisse l'atk d'origine
+			
+		# pareil pr les hp
+		if hp > current_hp and not can_buff_hp(card_name):
+			hp = current_hp
+			
+		# pareil pr la def
+		var current_def = data.get_value("def") if data.has_value("def") else 0
+		if def > current_def and not can_buff_def(card_name):
+			def = current_def
+			
 		data.set_value("attack", atk)
 		data.set_value("hp", hp)
 		if data.has_value("def"):
@@ -3461,6 +3498,7 @@ func setCardStats(index: int, atk: int, hp: int, def: int = 0):
 		elif def != 0:
 			data.add_value("def", def)
 	reload()
+
 
 remote func setCardStatsRemote(index: int, atk: int, hp: int, def: int = 0):
 	setCardStats(index, atk, hp, def)
@@ -3491,7 +3529,8 @@ func cardDef(index, def):
 	if mewtwo_pression > 0 and def > 0: #on skip si qlq met de la def alors que ya mewtwo
 		return
 		
-	if get_data(index) and get_data(index).get_text("name") == "108 - Ganondorf" and def > 0:
+	var data = get_data(index)
+	if data and def > 0 and not can_buff_def(data.get_text("name")):
 		return
 		
 	if _player_pile_stores[index-1].cards().size() > 0:

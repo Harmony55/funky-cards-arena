@@ -1,4 +1,4 @@
-[gd_scene load_steps=56 format=2]
+[gd_scene load_steps=57 format=2]
 
 [ext_resource path="res://addons/cardengine/card/abstract_card.tscn" type="PackedScene" id=1]
 [ext_resource path="res://cards/normal/normal_card.gd" type="Script" id=2]
@@ -31,6 +31,7 @@
 [ext_resource path="res://cards/74 - Ariana Grande.png" type="Texture" id=29]
 [ext_resource path="res://screens/board/Particle/bouclier.png" type="Texture" id=30]
 [ext_resource path="res://screens/board/Particle/anti_bouclier.png" type="Texture" id=31]
+[ext_resource path="res://screens/board/Particle/cadena.png" type="Texture" id=32]
 
 [sub_resource type="Shader" id=57]
 code = "/*
@@ -1280,7 +1281,15 @@ text = "1"
 align = 1
 valign = 1
 
-[node name="Element" type="Control" parent="AnimContainer/Front" index="15"]
+[node name="cadena" type="TextureRect" parent="AnimContainer/Front" index="15"]
+margin_left = -206.0
+margin_top = 77.0
+margin_right = 205.0
+margin_bottom = 217.0
+texture = ExtResource( 32 )
+expand = true
+
+[node name="Element" type="Control" parent="AnimContainer/Front" index="16"]
 margin_left = 4.0
 margin_top = -20.0
 margin_right = 4.0
@@ -1340,7 +1349,7 @@ __meta__ = {
 "_edit_use_anchors_": false
 }
 
-[node name="HealthParticle" type="Particles2D" parent="AnimContainer/Front" index="16"]
+[node name="HealthParticle" type="Particles2D" parent="AnimContainer/Front" index="17"]
 position = Vector2( 163, 259 )
 scale = Vector2( 0.6, 0.6 )
 emitting = false
@@ -1350,7 +1359,7 @@ randomness = 1.0
 process_material = SubResource( 22 )
 texture = ExtResource( 9 )
 
-[node name="AtkParticle" type="Particles2D" parent="AnimContainer/Front" index="17"]
+[node name="AtkParticle" type="Particles2D" parent="AnimContainer/Front" index="18"]
 position = Vector2( -166, 259 )
 scale = Vector2( 0.6, 0.6 )
 emitting = false
@@ -1360,7 +1369,7 @@ randomness = 1.0
 process_material = SubResource( 22 )
 texture = ExtResource( 28 )
 
-[node name="ColorRect" type="TextureRect" parent="AnimContainer/Front" index="18"]
+[node name="ColorRect" type="TextureRect" parent="AnimContainer/Front" index="19"]
 margin_left = -210.0
 margin_top = -300.0
 margin_right = 212.0
@@ -1371,7 +1380,7 @@ __meta__ = {
 "_edit_use_anchors_": false
 }
 
-[node name="74-ArianaGrande" type="Sprite" parent="AnimContainer/Front" index="19"]
+[node name="74-ArianaGrande" type="Sprite" parent="AnimContainer/Front" index="20"]
 visible = false
 modulate = Color( 1, 1, 1, 0.341176 )
 position = Vector2( -3.57628e-06, 2 )
