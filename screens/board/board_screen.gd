@@ -991,7 +991,6 @@ func card_placed(card: CardInstance, row: int, is_kvikant: bool = false) -> void
 	
 	var name: String = card.data().get_text("name")
 	var data = card.data()
-	var triggered = []
 	
 	effect_base = null
 	effect_card = null
@@ -1127,9 +1126,9 @@ func card_placed(card: CardInstance, row: int, is_kvikant: bool = false) -> void
 			if row > 1: effectCard(row - 1, 0, -2)
 
 		"44 - Kratos":
-			effectAllCard(2, 0)
-			buffKratos += 1
-			triggered.append("44 - Kratos")
+			if mewtwo_pression == 0:
+				effectAllCard(2, 0)
+				buffKratos += 1
 
 		"43 - Naruto":
 			var free = _get_free_slots(row)
@@ -1264,12 +1263,7 @@ func card_placed(card: CardInstance, row: int, is_kvikant: bool = false) -> void
 						effectCard(row, 0, -1)
 					elif neighbor_name == "114 - Dixie Kong":
 						draw()
-		
-		# Buff Kratos
-		for i in returnCards("44 - Kratos"):
-			if not "44 - Kratos" in triggered:
-				effectCard(row, -1, 0)
-	
+						
 	reload()
 	rpc("reloadRemote")
 
@@ -1512,7 +1506,7 @@ func reload():
 
 func conditional_effects(card, row):
 	if (has_card("38 - Poulet") or ennemie_has_card("38 - Poulet")) and card.data().get_text("name") == "32 - Juan":
-		if not card.has_effect("juan_chicken_buff"):
+		if not card.has_effect("juan_chicken_buff") and mewtwo_pression == 0:
 			card.add_effect("juan_chicken_buff")
 			effectCard(row, -2, -2)
 			
@@ -1544,6 +1538,16 @@ func conditional_effects(card, row):
 			if not card.has_effect("crab_buff_" + str(i)):
 				card.add_effect("crab_buff_" + str(i))
 				effectCard(row, -1, 0)
+				
+	for i in range(1, 6):
+		if i <= returnCards("44 - Kratos").size() - int(card.data().get_text("name") == "44 - Kratos"):
+			if not card.has_effect("kratos_buff_" + str(i)) and mewtwo_pression == 0:
+				card.add_effect("kratos_buff_" + str(i))
+				effectCard(row, -1, 0)
+		else:
+			if card.has_effect("kratos_buff_" + str(i)):
+				card.remove_effect("kratos_buff_" + str(i))
+				effectCard(row, 1, 0)
 
 func _on_DiscardBtn_pressed() -> void:
 	var card := _hand_store.get_last()
@@ -1725,11 +1729,9 @@ func removePassif(index: int) -> void:
 	if get_data(index).get_text("name").ends_with("_x"):
 		return
 		
-	match get_data(index).get_text("name"): # ici faut mettre tt les passifs qui doivent "annuler" le passif de la carte quand elle meurt
+	match get_data(index).get_text("name"): # ici faut mettre tt les passifs qui doivent "annuler" le passif de la carte quand elle meurt (fin les cartes mal coder quoi psk kuikui china ça va)
 		"58 - Harmony55": 
 			effectAllCardHand(0, 0, 1)
-		"44 - Kratos":
-			effectAllCardBut(index, -1, 0)
 		"87 - Gardevoir":
 			_gardevoir_effect_remove(index)
 			
@@ -1810,8 +1812,6 @@ func spell(card, row: int) -> void:
 				if cost < 9:
 					if get_data(row).get_text("name") == "58 - Harmony55":
 						effectAllCardHand(0, 0, 1)
-					if get_data(row).get_text("name") == "44 - Kratos":
-						effectAllCardBut(row, -1, 0)
 					var newCard: CardInstance = placeCardBobux(row, cost)
 					get_data(row).set_text("name", newCard.data().get_text("name"))
 					get_data(row).set_value("hp", newCard.data().get_value("hp"))
@@ -2598,10 +2598,6 @@ func death(card, row: int) -> void:
 		# Mental illness
 		"58 - Harmony55":
 			effectAllCardHand(0, 0, 1)
-
-		"44 - Kratos":
-			card.set_text("name", "adeu")
-			effectAllCardBut(row, -1, 0)
 			
 		"90 - Voltorbe":
 			card.set_text("name", "adeu") #jsp jfer comme harmony
