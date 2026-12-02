@@ -2777,7 +2777,7 @@ card_101={
 card_102={
 "categories": {
 "class": "character",
-"creature_type": "null",
+"creature_type": "sonic",
 "rarity": "rare"
 },
 "texts": {
@@ -2799,7 +2799,7 @@ card_102={
 card_103={
 "categories": {
 "class": "character",
-"creature_type": "null",
+"creature_type": "france",
 "rarity": "commun"
 },
 "texts": {
