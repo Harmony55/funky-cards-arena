@@ -1129,6 +1129,69 @@ card_53={
 "vague": 8
 }
 }
+card_54={
+"categories": {
+"class": "character",
+"creature_type": "nintendo",
+"rarity": "exclusif"
+},
+"texts": {
+"desc": "/",
+"name": "54 - Korbo"
+},
+"values": {
+"attack": 2,
+"hp": 1,
+"mana": 1,
+"tempAtk": 0,
+"tempDef": 0,
+"tempHp": 0,
+"timer": 0,
+"vague": 8
+}
+}
+card_55={
+"categories": {
+"class": "character",
+"creature_type": "nintendo",
+"rarity": "exclusif"
+},
+"texts": {
+"desc": "Joué : une carte aléatoire de la main adverse gagne 1 bobux",
+"name": "55 - Kiibo"
+},
+"values": {
+"attack": 1,
+"hp": 1,
+"mana": 1,
+"tempAtk": 0,
+"tempDef": 0,
+"tempHp": 0,
+"timer": 0,
+"vague": 8
+}
+}
+card_56={
+"categories": {
+"class": "character",
+"creature_type": "nintendo",
+"rarity": "exclusif"
+},
+"texts": {
+"desc": "/",
+"name": "56 - Kirb"
+},
+"values": {
+"attack": 1,
+"hp": 2,
+"mana": 1,
+"tempAtk": 0,
+"tempDef": 0,
+"tempHp": 0,
+"timer": 0,
+"vague": 8
+}
+}
 card_57={
 "categories": {
 "class": "character",
@@ -1533,487 +1596,6 @@ card_75={
 "vague": 10
 }
 }
-card_01={
-"categories": {
-"class": "sort",
-"creature_type": "null",
-"rarity": "ultra_rare"
-},
-"texts": {
-"desc": "Invoque 3 carte de type Monke sur le terrain.",
-"name": "Random Chimp Event"
-},
-"values": {
-"mana": 1,
-"tempAtk": 0,
-"tempDef": 0,
-"tempHp": 0,
-"timer": 0,
-"vague": 1
-}
-}
-card_02={
-"categories": {
-"class": "sort",
-"creature_type": "null",
-"rarity": "commun"
-},
-"texts": {
-"desc": "Inflige 2 dégâts à une carte adverse et aux lignes d'à coté.",
-"name": "Slugterra Air Elemental Ghoul"
-},
-"values": {
-"mana": 4,
-"tempAtk": 0,
-"tempDef": 0,
-"tempHp": 0,
-"timer": 0,
-"vague": 2
-}
-}
-card_03={
-"categories": {
-"class": "sort",
-"creature_type": "null",
-"rarity": "rare"
-},
-"texts": {
-"desc": "Les cartes adverses ne peuvent plus attaquer pour le tour suivant.",
-"name": "STOP"
-},
-"values": {
-"mana": 5,
-"tempAtk": 0,
-"tempDef": 0,
-"tempHp": 0,
-"timer": 0,
-"vague": 1
-}
-}
-card_04={
-"categories": {
-"class": "sort",
-"creature_type": "null",
-"rarity": "atypique"
-},
-"texts": {
-"desc": "Une carte alliée gagne +2PV et réduit les dégâts subits de 1.",
-"name": "Gilet Jaune"
-},
-"values": {
-"mana": 3,
-"tempAtk": 0,
-"tempDef": 0,
-"tempHp": 0,
-"timer": 0,
-"vague": 2
-}
-}
-card_05={
-"categories": {
-"class": "sort",
-"creature_type": "null",
-"rarity": "rare"
-},
-"texts": {
-"desc": "Renouvèle toutes les cartes de votre main.",
-"name": "nouvelle intro"
-},
-"values": {
-"mana": 1,
-"tempAtk": 0,
-"tempDef": 0,
-"tempHp": 0,
-"timer": 0,
-"vague": 1
-}
-}
-card_06={
-"categories": {
-"class": "sort",
-"creature_type": "poisson",
-"rarity": "atypique"
-},
-"texts": {
-"desc": "Invoque 2 poissons dans votre main.",
-"name": "!peche"
-},
-"values": {
-"mana": 2,
-"tempAtk": 0,
-"tempDef": 0,
-"tempHp": 0,
-"timer": 0,
-"vague": 4
-}
-}
-card_07={
-"categories": {
-"class": "sort",
-"creature_type": "null",
-"rarity": "rare"
-},
-"texts": {
-"desc": "Invoque une carte au hasard de tout le jeu dans la main.",
-"name": "Coffre au Trésor"
-},
-"values": {
-"mana": 1,
-"tempAtk": 0,
-"tempDef": 0,
-"tempHp": 0,
-"timer": 0,
-"vague": 4
-}
-}
-card_08={
-"categories": {
-"class": "sort",
-"creature_type": "null",
-"rarity": "exclusif"
-},
-"texts": {
-"desc": "Donne +1/+1 à toutes les cartes alliées.",
-"name": "OsJuan"
-},
-"values": {
-"mana": 2,
-"tempAtk": 0,
-"tempDef": 0,
-"tempHp": 0,
-"timer": 0,
-"vague": 0
-}
-}
-card_09={
-"categories": {
-"class": "sort",
-"creature_type": "null",
-"rarity": "rare"
-},
-"texts": {
-"desc": "Une carte gagne +1/+1 et effectue une attaque bonus.",
-"name": "Pizza Time"
-},
-"values": {
-"mana": 5,
-"tempAtk": 0,
-"tempDef": 0,
-"tempHp": 0,
-"timer": 0,
-"vague": 5
-}
-}
-card_010={
-"categories": {
-"class": "sort",
-"creature_type": "fortnite",
-"rarity": "commun"
-},
-"texts": {
-"desc": "Invoque 2 sorts et 1 carte dans la main (rare maximum)",
-"name": "Coffre"
-},
-"values": {
-"mana": 2,
-"tempAtk": 0,
-"tempDef": 0,
-"tempHp": 0,
-"timer": 0,
-"vague": 7
-}
-}
-card_011={
-"categories": {
-"class": "sort",
-"creature_type": "fortnite",
-"rarity": "ultra_rare"
-},
-"texts": {
-"desc": "Invoque 2 carte de rareté \"très rare\" ou plus.",
-"name": "Coffre Cosmique"
-},
-"values": {
-"mana": 3,
-"tempAtk": 0,
-"tempDef": 0,
-"tempHp": 0,
-"timer": 0,
-"vague": 7
-}
-}
-card_012={
-"categories": {
-"class": "sort",
-"creature_type": "fortnite",
-"rarity": "ultra_rare"
-},
-"texts": {
-"desc": "Invoque 3 cartes type Mec de Fortnite dans la main.",
-"name": "Passe de Combat"
-},
-"values": {
-"mana": 3,
-"tempAtk": 0,
-"tempDef": 0,
-"tempHp": 0,
-"timer": 0,
-"vague": 7
-}
-}
-card_013={
-"categories": {
-"class": "sort",
-"creature_type": "fortnite",
-"rarity": "rare"
-},
-"texts": {
-"desc": "Détruit une carte adverse avec 4 ATK ou plus.",
-"name": "Météorite de Fortnite"
-},
-"values": {
-"mana": 4,
-"tempAtk": 0,
-"tempDef": 0,
-"tempHp": 0,
-"timer": 0,
-"vague": 7
-}
-}
-card_54={
-"categories": {
-"class": "character",
-"creature_type": "nintendo",
-"rarity": "exclusif"
-},
-"texts": {
-"desc": "/",
-"name": "54 - Korbo"
-},
-"values": {
-"attack": 2,
-"hp": 1,
-"mana": 1,
-"tempAtk": 0,
-"tempDef": 0,
-"tempHp": 0,
-"timer": 0,
-"vague": 8
-}
-}
-card_55={
-"categories": {
-"class": "character",
-"creature_type": "nintendo",
-"rarity": "exclusif"
-},
-"texts": {
-"desc": "Joué : une carte aléatoire de la main adverse gagne 1 bobux",
-"name": "55 - Kiibo"
-},
-"values": {
-"attack": 1,
-"hp": 1,
-"mana": 1,
-"tempAtk": 0,
-"tempDef": 0,
-"tempHp": 0,
-"timer": 0,
-"vague": 8
-}
-}
-card_56={
-"categories": {
-"class": "character",
-"creature_type": "nintendo",
-"rarity": "exclusif"
-},
-"texts": {
-"desc": "/",
-"name": "56 - Kirb"
-},
-"values": {
-"attack": 1,
-"hp": 2,
-"mana": 1,
-"tempAtk": 0,
-"tempDef": 0,
-"tempHp": 0,
-"timer": 0,
-"vague": 8
-}
-}
-card_014={
-"categories": {
-"class": "sort",
-"creature_type": "nintendo",
-"rarity": "rare"
-},
-"texts": {
-"desc": "Pose 3 Kirby aléatoire.",
-"name": "Poyo Pals"
-},
-"values": {
-"mana": 3,
-"tempAtk": 0,
-"tempDef": 0,
-"tempHp": 0,
-"timer": 0,
-"vague": 8
-}
-}
-card_015={
-"categories": {
-"class": "sort",
-"creature_type": "nintendo",
-"rarity": "atypique"
-},
-"texts": {
-"desc": "Déplace une carte alliée puis celle ci effectue une attaque bonus.",
-"name": "Cucui Ganon"
-},
-"values": {
-"mana": 4,
-"tempAtk": 0,
-"tempDef": 0,
-"tempHp": 0,
-"timer": 0,
-"vague": 8
-}
-}
-card_016={
-"categories": {
-"class": "sort",
-"creature_type": "null",
-"rarity": "atypique"
-},
-"texts": {
-"desc": "L'adversaire a -2 bobux au prochain tour",
-"name": "FISC"
-},
-"values": {
-"mana": 2,
-"tempAtk": 0,
-"tempDef": 0,
-"tempHp": 0,
-"timer": 0,
-"vague": 0
-}
-}
-card_017={
-"categories": {
-"class": "sort",
-"creature_type": "funky",
-"rarity": "ultra_rare"
-},
-"texts": {
-"desc": "Transforme une carte alliées en une autre carte valant 1 bobux de plus.",
-"name": "Hérisson rouge"
-},
-"values": {
-"mana": 2,
-"tempAtk": 0,
-"tempDef": 0,
-"tempHp": 0,
-"timer": 0,
-"vague": 0
-}
-}
-card_018={
-"categories": {
-"class": "sort",
-"creature_type": "funky",
-"rarity": "rare"
-},
-"texts": {
-"desc": "Les 3 prochains sorts que vous utilisez vous coutent 2 bobux de moins.",
-"name": "Eau de Javel"
-},
-"values": {
-"mana": 3,
-"tempAtk": 0,
-"tempDef": 0,
-"tempHp": 0,
-"timer": 0,
-"vague": 0
-}
-}
-card_019={
-"categories": {
-"class": "sort",
-"creature_type": "funky",
-"rarity": "ultra_rare"
-},
-"texts": {
-"desc": "Renvoie une carte adverse dans sa main.",
-"name": "Retraçage d'IP"
-},
-"values": {
-"mana": 3,
-"tempAtk": 0,
-"tempDef": 0,
-"tempHp": 0,
-"timer": 0,
-"vague": 0
-}
-}
-card_020={
-"categories": {
-"class": "sort",
-"creature_type": "funky",
-"rarity": "rare"
-},
-"texts": {
-"desc": "Les cartes que vous envoyez ce tour sont masquer",
-"name": "Attaque DDOS"
-},
-"values": {
-"mana": 2,
-"tempAtk": 0,
-"tempDef": 0,
-"tempHp": 0,
-"timer": 0,
-"vague": 0
-}
-}
-card_021={
-"categories": {
-"class": "sort",
-"creature_type": "funky",
-"rarity": "ultra_rare"
-},
-"texts": {
-"desc": "Bloque un ennemie pendant 2 tours",
-"name": "Prison"
-},
-"values": {
-"mana": 4,
-"tempAtk": 0,
-"tempDef": 0,
-"tempHp": 0,
-"timer": 0,
-"vague": 0
-}
-}
-card_022={
-"categories": {
-"class": "sort",
-"creature_type": "null",
-"rarity": "commun"
-},
-"texts": {
-"desc": "Donne -1/4",
-"name": "Vaccin"
-},
-"values": {
-"mana": 2,
-"tempAtk": 0,
-"tempDef": 0,
-"tempHp": 0,
-"timer": 0,
-"vague": 10
-}
-}
 card_76={
 "categories": {
 "class": "character",
@@ -2189,214 +1771,6 @@ card_83={
 "tempHp": 0,
 "timer": 0,
 "vague": 11
-}
-}
-card_113={
-"categories": {
-"class": "character",
-"creature_type": "monke",
-"rarity": "atypique"
-},
-"texts": {
-"desc": "kong",
-"name": "113 - Donkey Kong",
-"reac": "/"
-},
-"values": {
-"attack": 4,
-"hp": 3,
-"mana": 4,
-"tempAtk": 0,
-"tempDef": 0,
-"tempHp": 0,
-"timer": 0,
-"vague": 14
-}
-}
-card_114={
-"categories": {
-"class": "character",
-"creature_type": "monke",
-"rarity": "commun"
-},
-"texts": {
-"desc": "kong",
-"name": "114 - Dixie Kong",
-"reac": "/"
-},
-"values": {
-"attack": 2,
-"hp": 2,
-"mana": 2,
-"tempAtk": 0,
-"tempDef": 0,
-"tempHp": 0,
-"timer": 0,
-"vague": 14
-}
-}
-card_115={
-"categories": {
-"class": "character",
-"creature_type": "monke",
-"rarity": "rare"
-},
-"texts": {
-"desc": "kong",
-"name": "115 - Ninja Kong",
-"reac": "/"
-},
-"values": {
-"attack": 2,
-"hp": 2,
-"mana": 5,
-"tempAtk": 0,
-"tempDef": 0,
-"tempHp": 0,
-"timer": 0,
-"vague": 14
-}
-}
-card_116={
-"categories": {
-"class": "character",
-"creature_type": "monke",
-"rarity": "rare"
-},
-"texts": {
-"desc": "kong",
-"name": "116 - Lanky Kong",
-"reac": "/"
-},
-"values": {
-"attack": 2,
-"hp": 2,
-"mana": 3,
-"tempAtk": 0,
-"tempDef": 0,
-"tempHp": 0,
-"timer": 0,
-"vague": 14
-}
-}
-card_117={
-"categories": {
-"class": "character",
-"creature_type": "monke",
-"rarity": "atypique"
-},
-"texts": {
-"desc": "kong",
-"name": "117 - Chunky Kong",
-"reac": "/"
-},
-"values": {
-"attack": 3,
-"hp": 3,
-"mana": 2,
-"tempAtk": 0,
-"tempDef": 0,
-"tempHp": 0,
-"timer": 0,
-"vague": 14
-}
-}
-card_118={
-"categories": {
-"class": "character",
-"creature_type": "monke",
-"rarity": "ultra_rare"
-},
-"texts": {
-"desc": "kong",
-"name": "118 - Karate Kong",
-"reac": "/"
-},
-"values": {
-"attack": 3,
-"hp": 3,
-"mana": 3,
-"tempAtk": 0,
-"tempDef": 0,
-"tempHp": 0,
-"timer": 0,
-"vague": 14
-}
-}
-card_119={
-"categories": {
-"class": "character",
-"creature_type": "monke",
-"rarity": "commun"
-},
-"texts": {
-"desc": "kong",
-"name": "119 - Diddy Kong",
-"reac": "/"
-},
-"values": {
-"attack": 2,
-"hp": 2,
-"mana": 2,
-"tempAtk": 0,
-"tempDef": 0,
-"tempHp": 0,
-"timer": 0,
-"vague": 14
-}
-}
-card_120={
-"categories": {
-"class": "character",
-"creature_type": "monke",
-"rarity": "divin"
-},
-"texts": {
-"desc": "kong",
-"name": "120 - Santa Funky",
-"reac": "/"
-},
-"values": {
-"attack": 5,
-"hp": 6,
-"mana": 5,
-"tempAtk": 0,
-"tempDef": 0,
-"tempHp": 0,
-"timer": 0,
-"vague": 14
-}
-}
-card_023={
-"categories": {
-"class": "sort",
-"creature_type": "null",
-"rarity": "commun"
-},
-"texts": {
-"desc": "Donne -1/4",
-"name": "Jaxi"
-},
-"values": {
-"mana": 2,
-"timer": 0,
-"vague": 9
-}
-}
-card_024={
-"categories": {
-"class": "sort",
-"creature_type": "null",
-"rarity": "commun"
-},
-"texts": {
-"desc": "Donne -1/4",
-"name": "Banane Glissante"
-},
-"values": {
-"mana": 2,
-"timer": 0,
-"vague": 14
 }
 }
 card_84={
@@ -3017,6 +2391,182 @@ card_112={
 "vague": 13
 }
 }
+card_113={
+"categories": {
+"class": "character",
+"creature_type": "monke",
+"rarity": "atypique"
+},
+"texts": {
+"desc": "kong",
+"name": "113 - Donkey Kong",
+"reac": "/"
+},
+"values": {
+"attack": 4,
+"hp": 3,
+"mana": 4,
+"tempAtk": 0,
+"tempDef": 0,
+"tempHp": 0,
+"timer": 0,
+"vague": 14
+}
+}
+card_114={
+"categories": {
+"class": "character",
+"creature_type": "monke",
+"rarity": "commun"
+},
+"texts": {
+"desc": "kong",
+"name": "114 - Dixie Kong",
+"reac": "/"
+},
+"values": {
+"attack": 2,
+"hp": 2,
+"mana": 2,
+"tempAtk": 0,
+"tempDef": 0,
+"tempHp": 0,
+"timer": 0,
+"vague": 14
+}
+}
+card_115={
+"categories": {
+"class": "character",
+"creature_type": "monke",
+"rarity": "rare"
+},
+"texts": {
+"desc": "kong",
+"name": "115 - Ninja Kong",
+"reac": "/"
+},
+"values": {
+"attack": 2,
+"hp": 2,
+"mana": 5,
+"tempAtk": 0,
+"tempDef": 0,
+"tempHp": 0,
+"timer": 0,
+"vague": 14
+}
+}
+card_116={
+"categories": {
+"class": "character",
+"creature_type": "monke",
+"rarity": "rare"
+},
+"texts": {
+"desc": "kong",
+"name": "116 - Lanky Kong",
+"reac": "/"
+},
+"values": {
+"attack": 2,
+"hp": 2,
+"mana": 3,
+"tempAtk": 0,
+"tempDef": 0,
+"tempHp": 0,
+"timer": 0,
+"vague": 14
+}
+}
+card_117={
+"categories": {
+"class": "character",
+"creature_type": "monke",
+"rarity": "atypique"
+},
+"texts": {
+"desc": "kong",
+"name": "117 - Chunky Kong",
+"reac": "/"
+},
+"values": {
+"attack": 3,
+"hp": 3,
+"mana": 2,
+"tempAtk": 0,
+"tempDef": 0,
+"tempHp": 0,
+"timer": 0,
+"vague": 14
+}
+}
+card_118={
+"categories": {
+"class": "character",
+"creature_type": "monke",
+"rarity": "ultra_rare"
+},
+"texts": {
+"desc": "kong",
+"name": "118 - Karate Kong",
+"reac": "/"
+},
+"values": {
+"attack": 3,
+"hp": 3,
+"mana": 3,
+"tempAtk": 0,
+"tempDef": 0,
+"tempHp": 0,
+"timer": 0,
+"vague": 14
+}
+}
+card_119={
+"categories": {
+"class": "character",
+"creature_type": "monke",
+"rarity": "commun"
+},
+"texts": {
+"desc": "kong",
+"name": "119 - Diddy Kong",
+"reac": "/"
+},
+"values": {
+"attack": 2,
+"hp": 2,
+"mana": 2,
+"tempAtk": 0,
+"tempDef": 0,
+"tempHp": 0,
+"timer": 0,
+"vague": 14
+}
+}
+card_120={
+"categories": {
+"class": "character",
+"creature_type": "monke",
+"rarity": "divin"
+},
+"texts": {
+"desc": "kong",
+"name": "120 - Santa Funky",
+"reac": "/"
+},
+"values": {
+"attack": 5,
+"hp": 6,
+"mana": 5,
+"tempAtk": 0,
+"tempDef": 0,
+"tempHp": 0,
+"timer": 0,
+"vague": 14
+}
+}
 card_121={
 "categories": {
 "class": "character",
@@ -3083,6 +2633,462 @@ card_123={
 "vague": 15
 }
 }
+card_01={
+"categories": {
+"class": "sort",
+"creature_type": "null",
+"rarity": "ultra_rare"
+},
+"texts": {
+"desc": "Invoque 3 carte de type Monke sur le terrain.",
+"name": "Random Chimp Event"
+},
+"values": {
+"mana": 1,
+"tempAtk": 0,
+"tempDef": 0,
+"tempHp": 0,
+"timer": 0,
+"vague": 1
+}
+}
+card_02={
+"categories": {
+"class": "sort",
+"creature_type": "null",
+"rarity": "rare"
+},
+"texts": {
+"desc": "Les cartes adverses ne peuvent plus attaquer pour le tour suivant.",
+"name": "STOP"
+},
+"values": {
+"mana": 5,
+"tempAtk": 0,
+"tempDef": 0,
+"tempHp": 0,
+"timer": 0,
+"vague": 1
+}
+}
+card_03={
+"categories": {
+"class": "sort",
+"creature_type": "null",
+"rarity": "commun"
+},
+"texts": {
+"desc": "Inflige 2 dégâts à une carte adverse et aux lignes d'à coté.",
+"name": "Slugterra Air Elemental Ghoul"
+},
+"values": {
+"mana": 4,
+"tempAtk": 0,
+"tempDef": 0,
+"tempHp": 0,
+"timer": 0,
+"vague": 2
+}
+}
+card_04={
+"categories": {
+"class": "sort",
+"creature_type": "null",
+"rarity": "atypique"
+},
+"texts": {
+"desc": "Une carte alliée gagne +2PV et réduit les dégâts subits de 1.",
+"name": "Gilet Jaune"
+},
+"values": {
+"mana": 3,
+"tempAtk": 0,
+"tempDef": 0,
+"tempHp": 0,
+"timer": 0,
+"vague": 2
+}
+}
+card_05={
+"categories": {
+"class": "sort",
+"creature_type": "null",
+"rarity": "rare"
+},
+"texts": {
+"desc": "Renouvèle toutes les cartes de votre main.",
+"name": "nouvelle intro"
+},
+"values": {
+"mana": 1,
+"tempAtk": 0,
+"tempDef": 0,
+"tempHp": 0,
+"timer": 0,
+"vague": 1
+}
+}
+card_06={
+"categories": {
+"class": "sort",
+"creature_type": "poisson",
+"rarity": "atypique"
+},
+"texts": {
+"desc": "Invoque 2 poissons dans votre main.",
+"name": "!peche"
+},
+"values": {
+"mana": 2,
+"tempAtk": 0,
+"tempDef": 0,
+"tempHp": 0,
+"timer": 0,
+"vague": 4
+}
+}
+card_07={
+"categories": {
+"class": "sort",
+"creature_type": "null",
+"rarity": "rare"
+},
+"texts": {
+"desc": "Invoque une carte au hasard de tout le jeu dans la main.",
+"name": "Coffre au Trésor"
+},
+"values": {
+"mana": 1,
+"tempAtk": 0,
+"tempDef": 0,
+"tempHp": 0,
+"timer": 0,
+"vague": 4
+}
+}
+card_08={
+"categories": {
+"class": "sort",
+"creature_type": "null",
+"rarity": "exclusif"
+},
+"texts": {
+"desc": "Donne +1/+1 à toutes les cartes alliées.",
+"name": "OsJuan"
+},
+"values": {
+"mana": 2,
+"tempAtk": 0,
+"tempDef": 0,
+"tempHp": 0,
+"timer": 0,
+"vague": 0
+}
+}
+card_09={
+"categories": {
+"class": "sort",
+"creature_type": "null",
+"rarity": "rare"
+},
+"texts": {
+"desc": "Une carte gagne +1/+1 et effectue une attaque bonus.",
+"name": "Pizza Time"
+},
+"values": {
+"mana": 5,
+"tempAtk": 0,
+"tempDef": 0,
+"tempHp": 0,
+"timer": 0,
+"vague": 5
+}
+}
+card_010={
+"categories": {
+"class": "sort",
+"creature_type": "fortnite",
+"rarity": "commun"
+},
+"texts": {
+"desc": "Invoque 2 sorts et 1 carte dans la main (rare maximum)",
+"name": "Coffre"
+},
+"values": {
+"mana": 2,
+"tempAtk": 0,
+"tempDef": 0,
+"tempHp": 0,
+"timer": 0,
+"vague": 7
+}
+}
+card_011={
+"categories": {
+"class": "sort",
+"creature_type": "fortnite",
+"rarity": "ultra_rare"
+},
+"texts": {
+"desc": "Invoque 2 carte de rareté \"très rare\" ou plus.",
+"name": "Coffre Cosmique"
+},
+"values": {
+"mana": 3,
+"tempAtk": 0,
+"tempDef": 0,
+"tempHp": 0,
+"timer": 0,
+"vague": 7
+}
+}
+card_012={
+"categories": {
+"class": "sort",
+"creature_type": "fortnite",
+"rarity": "ultra_rare"
+},
+"texts": {
+"desc": "Invoque 3 cartes type Mec de Fortnite dans la main.",
+"name": "Passe de Combat"
+},
+"values": {
+"mana": 3,
+"tempAtk": 0,
+"tempDef": 0,
+"tempHp": 0,
+"timer": 0,
+"vague": 7
+}
+}
+card_013={
+"categories": {
+"class": "sort",
+"creature_type": "fortnite",
+"rarity": "rare"
+},
+"texts": {
+"desc": "Détruit une carte adverse avec 4 ATK ou plus.",
+"name": "Météorite de Fortnite"
+},
+"values": {
+"mana": 4,
+"tempAtk": 0,
+"tempDef": 0,
+"tempHp": 0,
+"timer": 0,
+"vague": 7
+}
+}
+card_014={
+"categories": {
+"class": "sort",
+"creature_type": "nintendo",
+"rarity": "rare"
+},
+"texts": {
+"desc": "Pose 3 Kirby aléatoire.",
+"name": "Poyo Pals"
+},
+"values": {
+"mana": 3,
+"tempAtk": 0,
+"tempDef": 0,
+"tempHp": 0,
+"timer": 0,
+"vague": 8
+}
+}
+card_015={
+"categories": {
+"class": "sort",
+"creature_type": "nintendo",
+"rarity": "atypique"
+},
+"texts": {
+"desc": "Déplace une carte alliée puis celle ci effectue une attaque bonus.",
+"name": "Cucui Ganon"
+},
+"values": {
+"mana": 4,
+"tempAtk": 0,
+"tempDef": 0,
+"tempHp": 0,
+"timer": 0,
+"vague": 8
+}
+}
+card_016={
+"categories": {
+"class": "sort",
+"creature_type": "null",
+"rarity": "atypique"
+},
+"texts": {
+"desc": "L'adversaire a -2 bobux au prochain tour",
+"name": "FISC"
+},
+"values": {
+"mana": 2,
+"tempAtk": 0,
+"tempDef": 0,
+"tempHp": 0,
+"timer": 0,
+"vague": 0
+}
+}
+card_017={
+"categories": {
+"class": "sort",
+"creature_type": "funky",
+"rarity": "ultra_rare"
+},
+"texts": {
+"desc": "Transforme une carte alliées en une autre carte valant 1 bobux de plus.",
+"name": "Hérisson rouge"
+},
+"values": {
+"mana": 2,
+"tempAtk": 0,
+"tempDef": 0,
+"tempHp": 0,
+"timer": 0,
+"vague": 0
+}
+}
+card_018={
+"categories": {
+"class": "sort",
+"creature_type": "funky",
+"rarity": "rare"
+},
+"texts": {
+"desc": "Les 3 prochains sorts que vous utilisez vous coutent 2 bobux de moins.",
+"name": "Eau de Javel"
+},
+"values": {
+"mana": 3,
+"tempAtk": 0,
+"tempDef": 0,
+"tempHp": 0,
+"timer": 0,
+"vague": 0
+}
+}
+card_019={
+"categories": {
+"class": "sort",
+"creature_type": "funky",
+"rarity": "ultra_rare"
+},
+"texts": {
+"desc": "Renvoie une carte adverse dans sa main.",
+"name": "Retraçage d'IP"
+},
+"values": {
+"mana": 3,
+"tempAtk": 0,
+"tempDef": 0,
+"tempHp": 0,
+"timer": 0,
+"vague": 0
+}
+}
+card_020={
+"categories": {
+"class": "sort",
+"creature_type": "funky",
+"rarity": "rare"
+},
+"texts": {
+"desc": "Les cartes que vous envoyez ce tour sont masquer",
+"name": "Attaque DDOS"
+},
+"values": {
+"mana": 2,
+"tempAtk": 0,
+"tempDef": 0,
+"tempHp": 0,
+"timer": 0,
+"vague": 0
+}
+}
+card_021={
+"categories": {
+"class": "sort",
+"creature_type": "funky",
+"rarity": "ultra_rare"
+},
+"texts": {
+"desc": "Bloque un ennemie pendant 2 tours",
+"name": "Prison"
+},
+"values": {
+"mana": 4,
+"tempAtk": 0,
+"tempDef": 0,
+"tempHp": 0,
+"timer": 0,
+"vague": 0
+}
+}
+card_022={
+"categories": {
+"class": "sort",
+"creature_type": "null",
+"rarity": "commun"
+},
+"texts": {
+"desc": "Donne -1/4",
+"name": "Jaxi"
+},
+"values": {
+"mana": 2,
+"tempAtk": 0,
+"tempDef": 0,
+"tempHp": 0,
+"timer": 0,
+"vague": 9
+}
+}
+card_023={
+"categories": {
+"class": "sort",
+"creature_type": "null",
+"rarity": "commun"
+},
+"texts": {
+"desc": "Donne -1/4",
+"name": "Vaccin"
+},
+"values": {
+"mana": 2,
+"tempAtk": 0,
+"tempDef": 0,
+"tempHp": 0,
+"timer": 0,
+"vague": 10
+}
+}
+card_024={
+"categories": {
+"class": "sort",
+"creature_type": "pokemon",
+"rarity": "ultra_rare"
+},
+"texts": {
+"desc": "Inverse l'ordre d'attaque pendant 3 tours. Réutiliser ce sort annule l'effet.",
+"name": "CT 92 - Distortion"
+},
+"values": {
+"mana": 1,
+"tempAtk": 0,
+"tempDef": 0,
+"tempHp": 0,
+"timer": 0,
+"vague": 12
+}
+}
 card_025={
 "categories": {
 "class": "sort",
@@ -3105,34 +3111,15 @@ card_025={
 card_026={
 "categories": {
 "class": "sort",
-"creature_type": "null",
-"rarity": "atypique"
-},
-"texts": {
-"desc": "Détruit une carte alliée.",
-"name": "Bob Omb"
-},
-"values": {
-"mana": 0,
-"tempAtk": 0,
-"tempDef": 0,
-"tempHp": 0,
-"timer": 0,
-"vague": 13
-}
-}
-card_027={
-"categories": {
-"class": "sort",
 "creature_type": "pokemon",
 "rarity": "ultra_rare"
 },
 "texts": {
-"desc": "Inverse l'ordre d'attaque pendant 3 tours. Réutiliser ce sort annule l'effet.",
-"name": "CT 92 - Distortion"
+"desc": "Ajoute 3 ATK à une carte mais retire le passif de la carte. Utilisé sur une carte ennemie, retire uniquement le passif.",
+"name": "Objet Choix"
 },
 "values": {
-"mana": 1,
+"mana": 3,
 "tempAtk": 0,
 "tempDef": 0,
 "tempHp": 0,
@@ -3140,26 +3127,7 @@ card_027={
 "vague": 12
 }
 }
-card_028={
-"categories": {
-"class": "sort",
-"creature_type": "pokemon",
-"rarity": "commun"
-},
-"texts": {
-"desc": "Invoque 2 cartes coûtant 3 bobux ou moins dans la main.",
-"name": "Faibloball"
-},
-"values": {
-"mana": 2,
-"tempAtk": 0,
-"tempDef": 0,
-"tempHp": 0,
-"timer": 0,
-"vague": 15
-}
-}
-card_029={
+card_027={
 "categories": {
 "class": "sort",
 "creature_type": "null",
@@ -3178,22 +3146,60 @@ card_029={
 "vague": 13
 }
 }
-card_030={
+card_028={
 "categories": {
 "class": "sort",
-"creature_type": "pokemon",
-"rarity": "ultra_rare"
+"creature_type": "null",
+"rarity": "atypique"
 },
 "texts": {
-"desc": "Ajoute 3 ATK à une carte mais retire le passif de la carte. Utilisé sur une carte ennemie, retire uniquement le passif.",
-"name": "Objet Choix"
+"desc": "Détruit une carte alliée.",
+"name": "Bob Omb"
 },
 "values": {
-"mana": 3,
+"mana": 0,
 "tempAtk": 0,
 "tempDef": 0,
 "tempHp": 0,
 "timer": 0,
-"vague": 12
+"vague": 13
+}
+}
+card_029={
+"categories": {
+"class": "sort",
+"creature_type": "null",
+"rarity": "commun"
+},
+"texts": {
+"desc": "Donne -1/4",
+"name": "Banane Glissante"
+},
+"values": {
+"mana": 2,
+"tempAtk": 0,
+"tempDef": 0,
+"tempHp": 0,
+"timer": 0,
+"vague": 14
+}
+}
+card_030={
+"categories": {
+"class": "sort",
+"creature_type": "pokemon",
+"rarity": "commun"
+},
+"texts": {
+"desc": "Invoque 2 cartes coûtant 3 bobux ou moins dans la main.",
+"name": "Faibloball"
+},
+"values": {
+"mana": 2,
+"tempAtk": 0,
+"tempDef": 0,
+"tempHp": 0,
+"timer": 0,
+"vague": 15
 }
 }
