@@ -3078,7 +3078,7 @@ card_024={
 },
 "texts": {
 "desc": "Inverse l'ordre d'attaque pendant 3 tours. Réutiliser ce sort annule l'effet.",
-"name": "CT 92 - Distortion"
+"name": "CT 92 - Distorsion"
 },
 "values": {
 "mana": 1,

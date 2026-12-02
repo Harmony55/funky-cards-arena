@@ -1932,7 +1932,7 @@ func spell(card, row: int) -> void:
 		"Bob Omb":
 			effectCard(row, 0, 999, 0)
 			
-		"CT 92 - Distortion":
+		"CT 92 - Distorsion":
 			rpc("FausseDimension", 3)
 		
 		"Faibloball":
