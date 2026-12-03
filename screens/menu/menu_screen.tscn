@@ -2239,7 +2239,8 @@ margin_top = 4.0
 margin_right = 179.0
 margin_bottom = 47.0
 custom_fonts/font = SubResource( 69 )
-text = "Ver. 1.1.0.6"
+text = "Ver. 1.1.1
+"
 align = 1
 
 [node name="BuilderBtn" parent="." instance=ExtResource( 3 )]

@@ -1,4 +1,4 @@
-[gd_scene load_steps=144 format=2]
+[gd_scene load_steps=148 format=2]
 
 [ext_resource path="res://screens/board/board_screen.gd" type="Script" id=1]
 [ext_resource path="res://widgets/small_button/small_button.tscn" type="PackedScene" id=2]
@@ -112,6 +112,8 @@
 [ext_resource path="res://screens/board/orbe_goku.png" type="Texture" id=110]
 [ext_resource path="res://screens/board/skin_masquarade.png" type="Texture" id=111]
 [ext_resource path="res://screens/board/unit_test.gd" type="Script" id=112]
+[ext_resource path="res://screens/board/Particle/bouclier.png" type="Texture" id=113]
+[ext_resource path="res://screens/board/Particle/anti_bouclier.png" type="Texture" id=114]
 
 [sub_resource type="Animation" id=25]
 resource_name = "Hover"
@@ -243,6 +245,18 @@ animations = [ {
 "name": "default",
 "speed": 24.0
 } ]
+
+[sub_resource type="DynamicFont" id=33]
+size = 100
+outline_size = 8
+outline_color = Color( 0, 0, 0, 1 )
+font_data = ExtResource( 10 )
+
+[sub_resource type="DynamicFont" id=34]
+size = 100
+outline_size = 8
+outline_color = Color( 0, 0, 0, 1 )
+font_data = ExtResource( 10 )
 
 [sub_resource type="DynamicFont" id=4]
 size = 70
@@ -1070,6 +1084,70 @@ material = SubResource( 7 )
 position = Vector2( 373.625, 57.475 )
 scale = Vector2( 0.35, 0.35 )
 texture = ExtResource( 38 )
+
+[node name="OrbeDefIcon" type="Sprite" parent="Board"]
+visible = false
+position = Vector2( 683, 653 )
+scale = Vector2( 0.35, 0.35 )
+texture = ExtResource( 113 )
+
+[node name="Label" type="Label" parent="Board/OrbeDefIcon"]
+margin_left = -45.0
+margin_top = -68.0
+margin_right = 45.0
+margin_bottom = 51.0
+custom_fonts/font = SubResource( 33 )
+text = "2"
+align = 1
+valign = 1
+
+[node name="OrbeDefIcon2" type="Sprite" parent="Board"]
+visible = false
+position = Vector2( 683, 653 )
+scale = Vector2( 0.35, 0.35 )
+texture = ExtResource( 114 )
+
+[node name="Label" type="Label" parent="Board/OrbeDefIcon2"]
+margin_left = -45.0
+margin_top = -68.0
+margin_right = 45.0
+margin_bottom = 51.0
+custom_fonts/font = SubResource( 33 )
+text = "2"
+align = 1
+valign = 1
+
+[node name="OrbeDefIconEnnemie" type="Sprite" parent="Board"]
+visible = false
+position = Vector2( 664, 49 )
+scale = Vector2( 0.35, 0.35 )
+texture = ExtResource( 113 )
+
+[node name="Label" type="Label" parent="Board/OrbeDefIconEnnemie"]
+margin_left = -45.0
+margin_top = -68.0
+margin_right = 45.0
+margin_bottom = 51.0
+custom_fonts/font = SubResource( 34 )
+text = "2"
+align = 1
+valign = 1
+
+[node name="OrbeDefIconEnnemie2" type="Sprite" parent="Board"]
+visible = false
+position = Vector2( 664, 49 )
+scale = Vector2( 0.35, 0.35 )
+texture = ExtResource( 114 )
+
+[node name="Label" type="Label" parent="Board/OrbeDefIconEnnemie2"]
+margin_left = -45.0
+margin_top = -68.0
+margin_right = 45.0
+margin_bottom = 51.0
+custom_fonts/font = SubResource( 34 )
+text = "2"
+align = 1
+valign = 1
 
 [node name="NameYou" type="Sprite" parent="Board"]
 position = Vector2( 120.5, 597 )

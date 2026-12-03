@@ -81,6 +81,9 @@ func death():
 	$AnimContainer/Front/Mana.visible = false
 	$AnimContainer/Front/BackgroundCommun/AnimationPlayer.play("Fade")
 	yield(get_tree().create_timer(1), "timeout")
+	
+	$AnimContainer/Front/Def.visible = false
+	$AnimContainer/Front/Def2.visible = false
 	queue_free()
 
 func attack():
@@ -131,7 +134,8 @@ func _update_data(data: CardData, default: CardData = null) -> void:
 
 	if data.has_text("name"):
 		if _name != null:
-			_name.text = data.get_text("name")
+			_name.text = data.get_text("name").trim_suffix("_x")
+		$AnimContainer/Front/cadena.visible = data.get_text("name").ends_with("_x")
 
 	if data.has_text("desc"):
 		if _desc != null:
@@ -163,10 +167,17 @@ func _update_data(data: CardData, default: CardData = null) -> void:
 		var val = data.get_value("def")
 		if val > 0:
 			$AnimContainer/Front/Def.visible = true
+			$AnimContainer/Front/Def3.visible = false
 			$AnimContainer/Front/Def2.visible = true
-			$AnimContainer/Front/Def2.text = "+"+str(data.get_value("def"))
+			$AnimContainer/Front/Def2.text = str(val)
+		elif val < 0: #pr que la defense négative devienne visible engros
+			$AnimContainer/Front/Def.visible = true
+			$AnimContainer/Front/Def3.visible = true
+			$AnimContainer/Front/Def2.visible = true
+			$AnimContainer/Front/Def2.text = str(abs(val))
 		else:
 			$AnimContainer/Front/Def.visible = false
+			$AnimContainer/Front/Def3.visible = false
 			$AnimContainer/Front/Def2.visible = false
 
 	if default != null:
@@ -188,6 +199,8 @@ func putCover(texture):
 
 func _update_picture(data: CardData) -> void:
 	if _picture_group == null:
+		return
+	if data.get_text("name").ends_with("_x"):
 		return
 	for child in _picture_group.get_children():
 		child.visible = false

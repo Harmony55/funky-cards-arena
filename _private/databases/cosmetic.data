@@ -3440,3 +3440,71 @@ emote_61={
 "size": 0.4
 }
 }
+emote_62={
+"categories": {
+"type": "Emote",
+"type_magasin": "emote"
+},
+"texts": {
+"desc_casier": "Papa always told me : « Your bananakat is gone » but then i realized i have 50 os *aura*",
+"desc_magasin": "C'est le sauveur de l'univers",
+"name": "The Aura Farmer",
+"texture_casier": "res://screens/board/Emote/emote_aura.png",
+"texture_magasin": "res://screens/board/Emote/emote/emote_aura.png"
+},
+"values": {
+"obamium": 500,
+"size": 0.4
+}
+}
+emote_63={
+"categories": {
+"type": "Emote",
+"type_magasin": "emote"
+},
+"texts": {
+"desc_casier": "Ne me parle pas si tu n'a pas remporter au moins un tournois *larp* *larp*",
+"desc_magasin": "Larperman larperman",
+"name": "Larper Larry",
+"texture_casier": "res://screens/board/Emote/emote_larper.png",
+"texture_magasin": "res://screens/board/Emote/emote/emote_larper.png"
+},
+"values": {
+"obamium": 100,
+"size": 0.4
+}
+}
+emote_64={
+"categories": {
+"type": "Emote",
+"type_magasin": "emote"
+},
+"texts": {
+"desc_casier": "Le vrai héro c'est cette Ariana Grande du quotidien qui sauve l'orbe à 1hp",
+"desc_magasin": "C'est un oiseau... c'est un avion... C'est papa cerdito qui sauve Peppa",
+"name": "Starman",
+"texture_casier": "res://screens/board/Emote/emote_starman.png",
+"texture_magasin": "res://screens/board/Emote/emote/emote_starman.png"
+},
+"values": {
+"obamium": 300,
+"size": 0.4
+}
+}
+emote_65={
+"categories": {
+"type": "Emote",
+"type_magasin": "emote"
+},
+"texts": {
+"desc_casier": "Il faut se battre pour vos idéaux et la justice contre le mal *les deux jouent israelien*",
+"desc_magasin": "Deux joueurs que tout oppose, et pourtant si semblables",
+"name": "Versus",
+"texture_casier": "res://screens/board/Emote/emote_versus.png",
+"texture_magasin": "res://screens/board/Emote/emote/emote_versus.png"
+},
+"values": {
+"obamium": 350,
+"size": 0.4
+}
+}
