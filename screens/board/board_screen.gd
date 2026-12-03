@@ -185,9 +185,10 @@ func _process(delta):
 	
 	$Board/DrawBtn.disabled = !can_pick
 	
-	reload()
-	check_death()
-	_sync_remote_cards()
+#	Pk c'était la ?
+#	reload()
+#	check_death()
+#	_sync_remote_cards()
 
 func is_after_combat(turn):
 	for i in combat:

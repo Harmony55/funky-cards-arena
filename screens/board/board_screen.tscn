@@ -580,7 +580,6 @@ __meta__ = {
 }
 
 [node name="Board" type="Control" parent="."]
-visible = false
 anchor_right = 1.0
 anchor_bottom = 1.0
 script = ExtResource( 3 )
@@ -820,6 +819,8 @@ card_visual = ExtResource( 6 )
 show_behind_parent = true
 anchor_right = 1.0
 anchor_bottom = 1.0
+margin_top = -46.0
+margin_bottom = -46.0
 mouse_filter = 2
 texture = ExtResource( 31 )
 expand = true
@@ -869,10 +870,10 @@ anchor_left = 1.0
 anchor_top = 0.5
 anchor_right = 1.0
 anchor_bottom = 0.5
-margin_left = 1237.0
-margin_top = 502.0
-margin_right = 1462.0
-margin_bottom = 551.0
+margin_left = -43.0
+margin_top = 142.0
+margin_right = 182.0
+margin_bottom = 191.0
 texture_normal = ExtResource( 26 )
 texture_pressed = ExtResource( 28 )
 texture_disabled = ExtResource( 29 )
@@ -1453,12 +1454,14 @@ size_flags_horizontal = 3
 size_flags_vertical = 0
 
 [node name="Bande" type="TextureRect" parent="."]
+visible = false
 margin_right = 1280.0
 margin_bottom = 720.0
 texture = ExtResource( 68 )
 expand = true
 
 [node name="coeur" type="TextureRect" parent="."]
+visible = false
 margin_right = 1280.0
 margin_bottom = 720.0
 texture = ExtResource( 69 )
@@ -1485,6 +1488,7 @@ expand = true
 stretch_mode = 5
 
 [node name="EnnemieIcon" type="TextureRect" parent="."]
+visible = false
 margin_left = -26.0
 margin_top = -3.0
 margin_right = 1254.0
@@ -1514,6 +1518,7 @@ scale = Vector2( 0.35, 0.35 )
 texture = ExtResource( 42 )
 
 [node name="YouIcon" type="TextureRect" parent="."]
+visible = false
 margin_left = -29.0
 margin_top = 10.0
 margin_right = 1251.0
@@ -1546,6 +1551,7 @@ scale = Vector2( 0.35, 0.35 )
 texture = ExtResource( 111 )
 
 [node name="EnnemieName" type="Label" parent="."]
+visible = false
 margin_left = 195.0
 margin_top = 482.0
 margin_right = 396.0
@@ -1553,6 +1559,7 @@ margin_bottom = 547.0
 custom_fonts/font = SubResource( 22 )
 
 [node name="YourName" type="Label" parent="."]
+visible = false
 margin_left = 195.0
 margin_top = 247.0
 margin_right = 443.0
@@ -1560,6 +1567,7 @@ margin_bottom = 312.0
 custom_fonts/font = SubResource( 22 )
 
 [node name="MenuButton" parent="." instance=ExtResource( 2 )]
+visible = false
 margin_left = 18.0
 margin_top = 654.0
 margin_right = 271.0
@@ -1571,6 +1579,7 @@ texture_hover = ExtResource( 82 )
 stretch_mode = 4
 
 [node name="Network_setup" type="Control" parent="."]
+visible = false
 margin_left = 992.0
 margin_right = 1032.0
 margin_bottom = 40.0
