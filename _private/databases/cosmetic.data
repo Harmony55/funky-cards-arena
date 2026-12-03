@@ -3474,3 +3474,37 @@ emote_63={
 "size": 0.4
 }
 }
+emote_64={
+"categories": {
+"type": "Emote",
+"type_magasin": "emote"
+},
+"texts": {
+"desc_casier": "Le vrai héro c'est cette Ariana Grande du quotidien qui sauve l'orbe à 1hp",
+"desc_magasin": "C'est un oiseau... c'est un avion... C'est papa cerdito qui sauve Peppa",
+"name": "Starman",
+"texture_casier": "res://screens/board/Emote/emote_starman.png",
+"texture_magasin": "res://screens/board/Emote/emote/emote_starman.png"
+},
+"values": {
+"obamium": 300,
+"size": 0.4
+}
+}
+emote_65={
+"categories": {
+"type": "Emote",
+"type_magasin": "emote"
+},
+"texts": {
+"desc_casier": "Il faut se battre pour vos idéaux et la justice contre le mal *les deux jouent israelien*",
+"desc_magasin": "Deux joueurs que tout oppose, et pourtant si semblables",
+"name": "Versus",
+"texture_casier": "res://screens/board/Emote/emote_versus.png",
+"texture_magasin": "res://screens/board/Emote/emote/emote_versus.png"
+},
+"values": {
+"obamium": 350,
+"size": 0.4
+}
+}
