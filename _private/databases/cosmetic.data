@@ -3446,7 +3446,7 @@ emote_62={
 "type_magasin": "emote"
 },
 "texts": {
-"desc_casier": "Papa always told me : « You're bananakat is gone » but than i realize i have 50 os *aura*",
+"desc_casier": "Papa always told me : « Your bananakat is gone » but then i realized i have 50 os *aura*",
 "desc_magasin": "C'est le sauveur de l'univers",
 "name": "The Aura Farmer",
 "texture_casier": "res://screens/board/Emote/emote_aura.png",
