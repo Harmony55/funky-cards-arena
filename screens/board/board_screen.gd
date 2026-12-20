@@ -19,6 +19,7 @@ var effect_card
 var is_animation = false
 var playing = false
 var hidenRows = []
+var dejadinosaure = false
 
 var buffKratos = 0
 var cardKilled = 0
@@ -33,6 +34,7 @@ var dead = false
 var doubleLife = false
 
 var bruteInvincible = true
+var mando_used = false
 
 var poissons_sans_passif = ["22 - Truite","23 - Daurade", "24 - Espadon", "27 - Bar", "28 - Vivaneau"]
 
@@ -75,6 +77,10 @@ remote func Pression(turns: int): #dsl d'avoir mis une fonction ici :euh: si tu 
 var distorsion = 0
 remotesync func FausseDimension(turns: int):
 	distorsion = turns
+	if distorsion > 0:
+		$Board/indicteurSens.texture = load("res://screens/board/hud/sens_dattaque2.png")
+	else:
+		$Board/indicteurSens.texture = load("res://screens/board/hud/sens_dattaque1.png")
 
 var squelette = [null, null, null, null, null]
 var spots_squelette = [null, null, null, null, null]
@@ -237,17 +243,19 @@ func _process(delta):
 	
 	if is_bobux_turn(Global.real_turn):
 		bobux = play_turn - fisc
+		$Board/indicteurTour/Tour.text = "Tour "+str(play_turn)
 		fisc = 0
 		totalBobux += bobux
 		play_turn += 1
+		update_turn_phase(Global.real_turn)
 		
-				
 		bobux_turn.append(Global.real_turn)
 	
 	
 	$Board/DrawBtn.disabled = !can_pick
 	
 #	Pk c'était la ?
+#	c'était pr tester
 #	reload()
 #	check_death()
 #	_sync_remote_cards()
@@ -257,7 +265,29 @@ func is_after_combat(turn):
 		if turn == i+1:
 			return true
 	return false
-	
+
+func is_my_turn(turn) -> bool:
+	return play_1(turn) if is_network_master() else play_2(turn)
+
+func update_turn_phase(turn) -> void:
+	var my_turn = is_my_turn(turn)
+	var is_combat = combat_turn(turn)
+
+	if my_turn and is_combat:
+		$Board/indicteurAttaque.texture = load("res://screens/board/hud/votreAttaque.png")
+		$Board/indicteurAttaque/Attaque.text = "Vous attaquez"
+	elif my_turn and not is_combat:
+		$Board/indicteurAttaque.texture = load("res://screens/board/hud/votreDefense.png")
+		$Board/indicteurAttaque/Attaque.text = "Vous défendez"
+	elif not my_turn and is_combat:
+		$Board/indicteurAttaque.texture = load("res://screens/board/hud/adversaireAttaque.png")
+		$Board/indicteurAttaque/Attaque.text = "Votre adversaire attaque"
+	else:
+		$Board/indicteurAttaque.texture = load("res://screens/board/hud/adversaireDefense.png")
+		$Board/indicteurAttaque/Attaque.text = "Votre adversaire défend"
+
+
+
 remote func fisc(index):
 	fisc += index
 
@@ -316,6 +346,7 @@ func playSound(title):
 			
 	yield($Board/bruh, "finished")
 	$Board/EmoteCard/AnimationPlayer.play("Despawn")
+
 
 func changeRich(title: String, description: String) -> void:
 	var activity = Discord.Activity.new()
@@ -415,6 +446,8 @@ func _ready() -> void:
 		if i.get_text("name") == Global.arenaSelected:
 			$TextureRect.texture = load(i.get_text("texture_casier"))
 			$coeur/YourArena.texture = load(i.get_text("texture_casier"))
+			if i.get_text("name") == "Feu de camp":
+				$campfire.visible = true
 	
 	if Global.orbeSelected == "Orbama":
 		$YouIcon/Obamasphere.visible = true
@@ -553,22 +586,35 @@ func _on_MenuButton_pressed() -> void:
 	emit_signal("next_screen", "menu")
 
 #Change les stats d'un certain nombre de carte dans la main
-func changeRandomHandCard(number, hp, atk, def, bobux):
-	for i in range(0,number):
-		var hand = _hand_store.cards()
-		if hand.size() < 1:
-			return
-		hand.shuffle()
-		if hand[0].data().has_value("hp"):
-			hand[0].data().set_value("hp", hand[0].data().get_value("hp")+hp)
-		if hand[0].data().has_value("attack"):
-			hand[0].data().set_value("attack", hand[0].data().get_value("attack")+atk)
-		hand[0].data().set_value("mana", hand[0].data().get_value("mana")+bobux)
-		hand[0].emit_signal("need")
-		hand[0].card._update_data(hand[0].data())
+func changeRandomHandCard(number, hp, atk, def, bobux, ignore_spells: bool = false):
+	var hand = _hand_store.cards()
+	if hand.size() < 1:
+		return
+	
+	var hand2 = []
+	for card in hand:
+		if not (ignore_spells and card.data().get_category("class") == "sort"):
+			hand2.append(card)
+	
+	if hand2.size() < 1:
+		return
+	
+	hand2.shuffle()
+	var count = min(number, hand2.size())
+	
+	for i in range(0, count):
+		var target = hand2[i]
+		if target.data().has_value("hp"):
+			target.data().set_value("hp", max(0, target.data().get_value("hp") + hp))
+		if target.data().has_value("attack"):
+			target.data().set_value("attack", max(0, target.data().get_value("attack") + atk))
+		if target.data().has_value("mana"):
+			target.data().set_value("mana", max(0, target.data().get_value("mana") + bobux))
+		target.emit_signal("need")
+		target.card._update_data(target.data())
 
-remote func changeRandomHandCardRemote(number, hp, atk, def, bobux_cost):
-	changeRandomHandCard(number, hp, atk, def, bobux_cost)
+remote func changeRandomHandCardRemote(number, hp, atk, def, bobux_cost, ignore_spells: bool = false):
+	changeRandomHandCard(number, hp, atk, def, bobux_cost, ignore_spells)
 
 func get_hand_cards():
 	return _hand_store.cards()
@@ -1039,8 +1085,9 @@ func card_placed(card: CardInstance, row: int, is_kvikant: bool = false) -> void
 			choice(row, 3)
 		
 		"55 - Kiibo":
-			changeRandomHandCard(1, 1, 0, 0, 0)
-			
+			changeRandomHandCard(1, 1, 0, 0, 0, true)
+		
+		
 		"71 - Eddy-Malou":
 			choice(row, 1)
 		
@@ -1054,7 +1101,7 @@ func card_placed(card: CardInstance, row: int, is_kvikant: bool = false) -> void
 						effectCard(row, 0, -1)
 		
 		"82 - Lisa Simpson":
-			rpc("changeRandomHandCardRemote", 2, 0, -1, 0, 0)
+			rpc("changeRandomHandCardRemote", 2, 0, -1, 0, 0, true)
 		
 		"119 - Diddy Kong":
 			choice(row, 2)
@@ -1067,12 +1114,14 @@ func card_placed(card: CardInstance, row: int, is_kvikant: bool = false) -> void
 			rpc("hurtOtherOrbe", getTypeNumber("monke") - 1, row)
 		
 		"79 - Bebe George":
-			for i in range(1, 6):
-				if _player_pile_stores[i-1].cards().size() > 0 and get_data(i).get_value("mana") >= 5:
-					yield(get_tree().create_timer(0.1), "timeout")
-					bonusAttack(i)
-					yield(get_tree().create_timer(0.1), "timeout")
-					reload()
+			if not dejadinosaure:
+				for i in range(1, 6):
+					if _player_pile_stores[i - 1].cards().size() > 0 and get_data(i).get_value("mana") >= 5:
+						yield(get_tree().create_timer(0.1), "timeout")
+						bonusAttack(i)
+						yield(get_tree().create_timer(0.1), "timeout")
+						reload()
+				dejadinosaure = true
 
 		"49 - B.R.U.T.E.":
 			bruteInvincible = false
@@ -1119,7 +1168,9 @@ func card_placed(card: CardInstance, row: int, is_kvikant: bool = false) -> void
 			if row > 1: effectCard(row - 1, -1, -1)
 
 		"48 - Le Mandalorien":
-			rpc("effectAllCardRemote", 0, -1)
+			if not mando_used:
+				rpc("effectAllCardRemote", 0, -1)
+				mando_used = true
 
 		"46 - Marshmello":
 			yield(get_tree().create_timer(0.1), "timeout")
@@ -1354,16 +1405,18 @@ func _felin_effect(row: int) -> void:
 func _gardevoir_effect_remove(row: int) -> void:
 	if _player_pile_stores[row - 1].cards().size() == 0:
 		return
-	
+
 	if _player_pile_stores[row - 1].cards()[0].has_effect("protection"):
 		_player_pile_stores[row - 1].cards()[0].remove_effect("protection")
 		if not has_card_with_effect("87 - Gardevoir", "protection"):
 			orbe_def -= 2
-			
+
 	if _player_pile_stores[row - 1].cards()[0].has_effect("choc mental"):
 		_player_pile_stores[row - 1].cards()[0].remove_effect("choc mental")
 		if not has_card_with_effect("87 - Gardevoir", "choc mental"):
 			rpc("_orbe_def", 2)
+
+	reload()
 	
 func _poutou_effect(placed_card) -> void:
 	for carte in _hand_store.cards():
@@ -1491,6 +1544,7 @@ func powerSound(card):
 			rpc_id(1, "playPowerm")
 
 func reload():
+	update_turn_phase(Global.real_turn)
 	rpc("en_orbe", Global.orbe)
 	rpc("en_orbe_def", orbe_def)
 	_update_def_icons("Board/OrbeDefIcon", "Board/OrbeDefIcon2", orbe_def)
@@ -1594,7 +1648,8 @@ func draw():
 			$SuccesAnim.play("Slideup")
 			$succes.play()
 
-func _on_DrawBtn_pressed() -> void:
+func _on_DrawBtn_pressed() -> void :
+	$Board/DrawBtn / AnimationPlayer.play_backwards("Enlarge")
 	$Board/click.play()
 	$Board/draw.play()
 	draw()
@@ -1622,7 +1677,9 @@ func hurtOrbe(hp, attacker_row: int):
 	else:
 		if hp - orbe_def > 0: Global.orbe -= hp - orbe_def
 		UserStores.save_item("StatDamageTaken",hp)
+
 	changeRich("Joue contre "+$EnnemieName.text, "PV de l'orbe : "+str(Global.orbe))
+
 	reload()
 		
 remote func hurtOtherOrbe(hp: int, attacker_row: int):
@@ -1808,29 +1865,15 @@ func spell(card, row: int) -> void:
 			bleach += 3
 		
 		"Hérisson rouge":
-			if _player_pile_stores[row-1].cards().size() > 0:
-				var cost = get_data(row).get_value("mana") + 1
-				if cost < 9:
-					if get_data(row).get_text("name") == "58 - Harmony55":
-						effectAllCardHand(0, 0, 1)
-					var newCard: CardInstance = placeCardBobux(row, cost)
-					get_data(row).set_text("name", newCard.data().get_text("name"))
-					get_data(row).set_value("hp", newCard.data().get_value("hp"))
-					if newCard.data().has_value("def"):
-						var def = newCard.data().get_value("def")
-						if get_data(row).has_value("def"):
-							get_data(row).set_value("def", def)
-						else:
-							get_data(row).add_value("def", def)
-					else:
-						var def = 0
-						if get_data(row).has_value("def"):
-							get_data(row).set_value("def", def)
-						else:
-							get_data(row).add_value("def", def)
-					get_data(row).set_value("attack", newCard.data().get_value("attack"))
-					get_data(row).set_value("mana", cost)
-					get_data(row).set_category("rarity", newCard.data().get_category("rarity"))
+			var target_data = get_data(row)
+			if target_data == null:
+				return
+			var cost = target_data.get_value("mana") + 1
+			if cost < 9:
+				removePassif(row)
+				_clear_slot(row)
+				placeCardBobux(row, cost)
+				if get_store(row).cards().size() > 0:
 					card_placed(get_store(row).cards()[0], row)
 
 		"FISC":
@@ -1934,7 +1977,10 @@ func spell(card, row: int) -> void:
 			effectCard(row, 0, 999, 0)
 			
 		"CT 92 - Distorsion":
-			rpc("FausseDimension", 3)
+			if distorsion > 0:
+				rpc("FausseDimension", 0)
+			else:
+				rpc("FausseDimension", 3)
 		
 		"Faibloball":
 			_add_cards_to_hand(Query.new().where(["mana <= 3"]).execute(CardEngine.db().get_database("main")), 2)
@@ -2168,6 +2214,7 @@ func connect_real():
 	if is_network_master():
 		real_turn += 1
 		Global.real_turn += 1
+		update_turn_phase(Global.real_turn)
 		rpc("remoteRealTurn")
 
 remote func wOrba():
@@ -2544,7 +2591,7 @@ func death(card, row: int) -> void:
 			if ally.data().get_text("name") == "110 - Mipha" and ally.data().get_value("hp") > 0:
 				if not ally.has_effect("prière"):
 					ally.add_effect("prière")
-					jesus.append(name)
+					jesus.append({"name": name, "row": row})
 					break
 	
 	rpc("deathEnnemie", name, row)
@@ -2818,7 +2865,7 @@ func ouille(row, damage, type):
 		if hp == 1 and ennemie_has_card("63 - Herokin"):
 			effectCard(row, 0, 1000)
 
-func take_damage(target_row: int, attacker_row: int, damage: int, type: String = "physique") -> void:
+func take_damage(target_row: int, attacker_row: int, damage: int, type: String = "physique", attacker_name: String = "") -> void:
 	if target_row > 5 or target_row < 1:
 		return
 		
@@ -2828,7 +2875,7 @@ func take_damage(target_row: int, attacker_row: int, damage: int, type: String =
 	# Si il y a une carte, faire des dégats a la carte
 	if data:
 		if has_card("77 - Papa Cerdito") and data.get_category("creature_type") == "peppapig" and data.get_text("name") != "77 - Papa Cerdito":
-			take_damage(returnCards("77 - Papa Cerdito")[0], attacker_row, damage, type)
+			take_damage(returnCards("77 - Papa Cerdito")[0], attacker_row, damage, type, attacker_name)
 			return
 		if data.get_text("name") == "93 - Munja" and not type in ["spell", "magic"]: #bah eeee si c une attaque on fait rien sauf si c un sort ou requin lutin jpp iler trop drole ton code genre y'a une exception random juste pr requin lutin qui s'appel "magic"
 			return
@@ -2877,46 +2924,44 @@ func take_damage(target_row: int, attacker_row: int, damage: int, type: String =
 			for row in returnCards("37 - Lego Batman"):
 				attack_animation(row)
 				_damage(attacker_row, get_data(row).get_value("attack"), row, "justice")
-			rpc("receive_damage_result", target_row, true, attacker_row, type)
+			rpc("receive_damage_result", target_row, true, attacker_row, type, data.get_text("name"), attacker_name)
 			return
-	rpc("receive_damage_result", target_row, false, attacker_row, type)
+	rpc("receive_damage_result", target_row, false, attacker_row, type, "", attacker_name)
 	return
 
-remote func deal_damage(row: int, attacker_row:int, damage: int, type: String = "physique"):
-	take_damage(row, attacker_row, damage, type)
+remote func deal_damage(row: int, attacker_row: int, damage: int, type: String = "physique", attacker_name: String = ""):
+	take_damage(row, attacker_row, damage, type, attacker_name)
 
-# L'ennemie a été attacker
-remote func receive_damage_result(target_row: int, is_dead: bool, attacker_row: int, type: String):
+# L'ennemie a été attacker				
+remote func receive_damage_result(target_row: int, is_dead: bool, attacker_row: int, type: String, dead_card_name: String = "", attacker_name: String = ""):
 	# Si on la tuer
 	if is_dead:
 		# Avec le sort de batman
 		if type == "justice":
 			# Donner succès
 			giveJustice()
-		# Si c'était pas un sort
-		if attacker_row > 0 and get_data(attacker_row):
-			# Avec Master Chief
-			if get_data(attacker_row).get_text("name") == "47 - Master Chief":
-					# Buff une carte random
-				effectCardRandom(1, 1)
+		
+		var final_attacker_name = attacker_name
+		if final_attacker_name == "" and attacker_row > 0 and get_data(attacker_row):
+			final_attacker_name = get_data(attacker_row).get_text("name")
+		
+		if attacker_row > 0:
+			if final_attacker_name == "122 - Freddy Fazbear":
+				rpc("hurtOtherOrbe", 2, attacker_row)
+			elif get_data(attacker_row):
+				match get_data(attacker_row).get_text("name"):
+					"47 - Master Chief":
+						effectCardRandom(1, 1, attacker_row)
+					"66 - Future Geno":
+						if dead_card_name != "" and dead_card_name != "adeu":
+							giveCard(dead_card_name.trim_suffix("_x"), 1)
 				
-		# Avec Future Geno
-		elif get_data(attacker_row).get_text("name") == "66 - Future Geno":
-			if get_data_ennemie(target_row):
-				giveCard(get_data_ennemie(target_row).get_text("name"), 1)
-				
-		# Avec Freddy Fazbear
-		elif get_data(attacker_row).get_text("name") == "122 - Freddy Fazbear":
-			rpc("hurtOtherOrbe", 2, attacker_row)
-			
-		if get_data_ennemie(target_row):
-		# Un requin lutin
-			if get_data_ennemie(target_row).get_text("name") == "26 - Requin Lutin":
+		if dead_card_name == "26 - Requin Lutin":
 			# Avec un sort
-				if type == "spell":
-					hurtOrbe(2, target_row)
-				else:
-					take_damage(attacker_row, target_row, 2, "magic")
+			if type == "spell":
+				hurtOrbe(2, target_row)
+			else:
+				take_damage(attacker_row, target_row, 2, "magic")
 
 func locate_card_on_board(card: CardInstance) -> int:
 	for i in range(5):
@@ -3027,10 +3072,14 @@ func _assert_row(row: int) -> void:
 	assert(row >= 1 and row <= 5, "Row out of bounds (expected 1-5): " + str(row))
 
 func _damage(target_row: int, damage: int, attacker_row: int, type: String = ""):
+	var attacker_name = ""
+	if attacker_row >= 1 and attacker_row <= 5 and get_data(attacker_row):
+		attacker_name = get_data(attacker_row).get_text("name")
+		
 	if type == "":
-		rpc("deal_damage", target_row, attacker_row, damage)
+		rpc("deal_damage", target_row, attacker_row, damage, "physique", attacker_name)
 	else:
-		rpc("deal_damage", target_row, attacker_row, damage, type)
+		rpc("deal_damage", target_row, attacker_row, damage, type, attacker_name)
 		
 	# Vengence de Herokin
 	for herokin in returnCardsEnnemie("63 - Herokin"):
@@ -3159,7 +3208,8 @@ remotesync func attack():
 
 func turnPass():
 	dejachipper = false
-	dejasqueletter = false	
+	dejasqueletter = false
+	dejadinosaure = false
 	for i in range(1,6):
 		if _player_pile_stores[i-1].cards().size() > 0:
 			if get_data(i).get_value("tempHp") > 0 or get_data(i).get_value("tempAtk") > 0 or get_data(i).get_value("tempDef") > 0:
@@ -3200,18 +3250,28 @@ func turnPass():
 		var free = _get_free_slots(-1)
 		if free.size() == 0:
 			break
-		free.shuffle()
-		var revived_name = jesus.pop_front()
-		var revived = placeCard(free[0], revived_name)
+		var entry = jesus.pop_front()
+		var revived_name = entry["name"]
+		var target_row = entry["row"]
+		
+		if not free.has(target_row):
+			free.shuffle()
+			target_row = free[0]
+			
+		var revived = placeCard(target_row, revived_name)
 		if revived:
 			revived.data().set_value("hp", 4)
 			if revived_name == "110 - Mipha":
 				revived.add_effect("prière")
+			if revived_name == "58 - Harmony55":
+				effectAllCardHand(0, 0, - 1)
 		reload()
 		rpc("reloadRemote")
 		
 	if distorsion > 0:
 		distorsion -= 1
+	if distorsion == 0:
+		$Board/indicteurSens.texture = load("res://screens/board/hud/sens_dattaque1.png")
 	
 
 func check_deathWA():
@@ -3424,19 +3484,19 @@ func effectCard(index: int, atk: int, hp: int, def: int = 0, type: String = "buf
 	else:
 		data.set_value("hp", data.get_value("hp") - hp)
 	data.set_value("attack", data.get_value("attack") - atk)
-	if data.get_value("attack") - atk < 0:
+	if data.get_value("attack") < 0:
 		data.set_value("attack", 0) 
 	particle(index, atk, hp)
 	
 	#Cartes qui redirigent les buffs
 	if type == "buff":
 		# Buff de Ninja Kong (si c'était un buff)
-		if atk <= 0 or hp <= 0:
+		if atk < 0 or hp < 0:
 			if data.get_text("name") != "115 - Ninja Kong":
 				for i in returnCards("115 - Ninja Kong"):
 					if i != index:
 						effectCard(i, -1, -1)
-
+		
 		# Redirection de Peppa (il doit y avoir au moins une stat buff
 		if atk <= 0 or hp <= 0 or def >= 0:
 			if data.get_text("name") == "81 - Peppa Pig":
@@ -3467,7 +3527,7 @@ func effectCard(index: int, atk: int, hp: int, def: int = 0, type: String = "buf
 	reload()
 	check_death()
 	
-func setCardStats(index: int, atk: int, hp: int, def: int = 0):
+func setCardStats(index: int, atk: int, hp: int, def: int = -1):
 	var data = get_data(index)
 	if data:
 		var card_name = data.get_text("name")
@@ -3483,20 +3543,22 @@ func setCardStats(index: int, atk: int, hp: int, def: int = 0):
 			hp = current_hp
 			
 		# pareil pr la def
-		var current_def = data.get_value("def") if data.has_value("def") else 0
-		if def > current_def and not can_buff_def(card_name):
-			def = current_def
-			
 		data.set_value("attack", atk)
 		data.set_value("hp", hp)
-		if data.has_value("def"):
-			data.set_value("def", def)
-		elif def != 0:
-			data.add_value("def", def)
+			
+		if def > -1:
+			var current_def = data.get_value("def") if data.has_value("def") else 0
+			if def > current_def and not can_buff_def(card_name):
+				def = current_def
+				
+			if data.has_value("def"):
+				data.set_value("def", def)
+			elif def != 0:
+				data.add_value("def", def)
 	reload()
 
 
-remote func setCardStatsRemote(index: int, atk: int, hp: int, def: int = 0):
+remote func setCardStatsRemote(index: int, atk: int, hp: int, def: int = -1):
 	setCardStats(index, atk, hp, def)
 	
 func tempStat(index, atk, hp, def):
@@ -3538,14 +3600,17 @@ func cardDef(index, def):
 			defParticle(index)
 	reload()
 	
-func effectCardRandom(atk, hp):
+func effectCardRandom(atk, hp, row: int = -1):
 	atk *= -1
 	hp *= -1
 	var cards = []
-	for i in range(1,6):
-		if _player_pile_stores[i-1].cards().size() > 0:
+
+	for i in range(1, 6):
+		if i != row and _player_pile_stores[i - 1].cards().size() > 0:
 			cards.append(i)
-	effectCard(cards[randi() % cards.size()], atk, hp)
+
+	if cards.size() > 0:
+		effectCard(cards[randi() % cards.size()], atk, hp)
 	
 func effectAllCardHand(atk, hp, bobux):
 	for carte in _hand_store.cards():	 	
@@ -3650,9 +3715,11 @@ func combat_turn(num):
 remotesync func remoteRealTurn():
 	reload()
 	Global.real_turn += 1
-	
+
+	update_turn_phase(Global.real_turn)
+
 	doubleLife = ($Board/HPEnnemie.value * 2 > $Board/TextureProgress.value)
-	
+
 	_sync_remote_cards()
 
 	var is_my_turn = false
@@ -3705,6 +3772,8 @@ func _on_NextTurn_pressed():
 	if is_spot_on() or not Global.canPlay:
 		return
 	
+	$Board/NextTurn/AnimationPlayer.play_backwards("Enlarge")
+	
 	$Board/FakeCard.visible = false
 	
 	var current_total_cards = 0
@@ -3728,6 +3797,8 @@ func _on_NextTurn_pressed():
 	rpc("remoteRealTurn")
 	
 	cant_spell = false
+	
+	mando_used = false
 	
 	# Cyprien (le mongolien)
 	for i in _hand_store.cards():
@@ -3809,7 +3880,7 @@ func _on_spot_pressed(spot_index: int) -> void:
 				if row > 1: rpc("cardDefRemote", row - 1, -1)
 				if row < 5: rpc("cardDefRemote", row + 1, -1)
 			"monsieur":
-				rpc("setCardStatsRemote", row, 3, 3)
+				rpc("setCardStatsRemote", row, 3, 3, 0)
 			"conversion Z":
 				rpc("setCardStatsRemote",row, get_data_ennemie(row).get_value("hp"), get_data_ennemie(row).get_value("attack"))
 			"rayon lego":
@@ -4170,6 +4241,7 @@ remote func bandeOther():
 	$Board/NameEnnemie.texture = RedOwner
 
 func _on_launch_game_pressed():
+	update_turn_phase(Global.real_turn)
 	if $Network_setup.player_number != 2 and not OS.is_debug_build():
 		return
 	rpc("startGame")
@@ -4179,24 +4251,29 @@ func _on_launch_game_pressed():
 
 
 func _on_NextTurn_mouse_entered():
-	$Board/NextTurn/AnimationPlayer.play("Hover")
+	if not $Board/NextTurn.disabled:
+		$Board/NextTurn/AnimationPlayer.play("Enlarge")
 
 
 func _on_NextTurn_mouse_exited():
-	$Board/NextTurn/AnimationPlayer.play_backwards("Hover")
+	if not $Board/NextTurn.disabled:
+		$Board/NextTurn/AnimationPlayer.play_backwards("Enlarge")
 
 func _on_DrawBtn_mouse_entered():
-	$Board/DrawBtn/AnimationPlayer.play("Hover")
+	if not $Board/DrawBtn.disabled:
+		$Board/DrawBtn/AnimationPlayer.play("Enlarge")
 
 
 func _on_DrawBtn_mouse_exited():
-	$Board/DrawBtn/AnimationPlayer.play_backwards("Hover")
+	if not $Board/DrawBtn.disabled:
+		$Board/DrawBtn/AnimationPlayer.play_backwards("Enlarge")
 
 var freeSpell = 0
 var freeBanana = 0
 
 remote func _orbe_def(value: int) -> void:
 	orbe_def += value
+	reload()
 
 func _on_Choix1_pressed(argument):
 	$Choix1.visible = false
@@ -4223,7 +4300,7 @@ func _on_Choix1_pressed(argument):
 	if currentChoice.y == 4: # c tartard
 		if argument == 1:
 			effectCard(currentChoice.x, -4, 0) # jajt 4 atk
-			tempStat(currentChoice.x, -4, 0, 0) # je retire 4atk à la fin du tour oe
+			tempStat(currentChoice.x, 4, 0, 0) # je retire 4atk à la fin du tour oe
 		if argument == 2:
 			effectCard(currentChoice.x, -1, 0)
 			effect_click = "hurt"
@@ -4235,7 +4312,12 @@ func _on_Choix1_pressed(argument):
 			bonusAttack(currentChoice.x)
 			bonusAttack(currentChoice.x)
 		if argument == 2:
-			effectAllCardsEnnemie(0, -2)
+			rpc("effectCardRemote", currentChoice.x, 0, 2)
+			if currentChoice.x > 1:
+				rpc("effectCardRemote", currentChoice.x - 1, 0, 2)
+			if currentChoice.x < 5:
+				rpc("effectCardRemote", currentChoice.x + 1, 0, 2)
+			#effectAllCardsEnnemie(0, -2)
 			
 	if currentChoice.y == 6: # pr gardevoir
 		if argument == 1:
@@ -4246,6 +4328,7 @@ func _on_Choix1_pressed(argument):
 			if not has_card_with_effect("87 - Gardevoir", "choc mental"):
 				rpc("_orbe_def", -2)
 			get_store(currentChoice.x).cards()[0].add_effect("choc mental")
+	reload()
 
 func _on_hand_card_dropped(card: CardInstance, source: String, _on_card: CardInstance) -> void:
 	if $Board/NextTurn.disabled or not Global.canPlay:

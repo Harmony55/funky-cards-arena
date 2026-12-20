@@ -1,4 +1,4 @@
-[gd_scene load_steps=208 format=2]
+[gd_scene load_steps=222 format=2]
 
 [ext_resource path="res://screens/menu/menu_screen.gd" type="Script" id=1]
 [ext_resource path="res://screens/menu/background.png" type="Texture" id=2]
@@ -142,6 +142,16 @@
 [ext_resource path="res://screens/menu/FCA24Mai.png" type="Texture" id=140]
 [ext_resource path="res://screens/menu/FCA21Mars.png" type="Texture" id=141]
 [ext_resource path="res://screens/menu/FCA5Juin.png" type="Texture" id=142]
+[ext_resource path="res://screens/menu/extra/chaletSlop.png" type="Texture" id=143]
+[ext_resource path="res://screens/casier/ban.png" type="Texture" id=144]
+[ext_resource path="res://widgets/menu_button/QuitterJeu_Hover.png" type="Texture" id=145]
+[ext_resource path="res://widgets/menu_button/QuitterJeu_Pressed.png" type="Texture" id=146]
+[ext_resource path="res://widgets/menu_button/QuitterJeu_Base.png" type="Texture" id=147]
+[ext_resource path="res://screens/menu/tournois/Juin2.png" type="Texture" id=148]
+[ext_resource path="res://screens/menu/tournois/Juin1.png" type="Texture" id=149]
+[ext_resource path="res://screens/menu/tournois/tournoijuin.png" type="Texture" id=150]
+[ext_resource path="res://screens/menu/FCA13Decembre.png" type="Texture" id=151]
+[ext_resource path="res://screens/menu/FCA19Decembre.png" type="Texture" id=152]
 
 [sub_resource type="Shader" id=15]
 code = "shader_type canvas_item;
@@ -990,6 +1000,78 @@ tracks/1/keys = {
 "transitions": PoolRealArray( 1, 1 ),
 "update": 0,
 "values": [ Vector2( 836, 341 ), Vector2( 826, 331 ) ]
+}
+
+[sub_resource type="Animation" id=70]
+resource_name = "QuitUpsize"
+length = 2.0
+loop = true
+tracks/0/type = "value"
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = false
+tracks/0/keys = {
+"times": PoolRealArray( 0, 1, 2 ),
+"transitions": PoolRealArray( 1, 1, 1 ),
+"update": 0,
+"values": [ Color( 1, 1, 1, 1 ), Color( 1, 0.576471, 0.576471, 1 ), Color( 1, 1, 1, 1 ) ]
+}
+
+[sub_resource type="Animation" id=71]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/path = NodePath(".:rect_position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 0,
+"values": [ Vector2( 151, 530 ) ]
+}
+tracks/1/type = "value"
+tracks/1/path = NodePath(".:rect_size")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 0,
+"values": [ Vector2( 924, 179 ) ]
+}
+tracks/2/type = "value"
+tracks/2/path = NodePath(".:rect_scale")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 0,
+"values": [ Vector2( 1, 1 ) ]
+}
+
+[sub_resource type="Animation" id=72]
+resource_name = "Resize"
+length = 0.2
+tracks/0/type = "value"
+tracks/0/path = NodePath(".:rect_scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 0, 0.2 ),
+"transitions": PoolRealArray( 1, 1 ),
+"update": 0,
+"values": [ Vector2( 1, 1 ), Vector2( 1.1, 1.1 ) ]
 }
 
 [sub_resource type="Animation" id=40]
@@ -2104,6 +2186,11 @@ tracks/2/keys = {
 "values": [ 2.901 ]
 }
 
+[sub_resource type="DynamicFont" id=73]
+size = 60
+outline_color = Color( 0, 0, 0, 1 )
+font_data = ExtResource( 19 )
+
 [node name="MenuScreen" type="Control"]
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -2239,7 +2326,7 @@ margin_top = 4.0
 margin_right = 179.0
 margin_bottom = 47.0
 custom_fonts/font = SubResource( 69 )
-text = "Ver. 1.1.1
+text = "Ver. 1.1.1.1
 "
 align = 1
 
@@ -2549,6 +2636,26 @@ anims/QuitUpsize = SubResource( 37 )
 anims/RESET = SubResource( 38 )
 anims/Resize = SubResource( 39 )
 
+[node name="ChaletBtn" parent="Control" instance=ExtResource( 3 )]
+margin_left = 151.0
+margin_top = 530.0
+margin_right = 1075.0
+margin_bottom = 709.0
+rect_min_size = Vector2( 0, 0 )
+rect_pivot_offset = Vector2( 462, 40 )
+texture_normal = ExtResource( 143 )
+texture_pressed = null
+texture_hover = null
+texture_disabled = null
+texture_focused = null
+stretch_mode = 4
+button_text = ""
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Control/ChaletBtn"]
+anims/QuitUpsize = SubResource( 70 )
+anims/RESET = SubResource( 71 )
+anims/Resize = SubResource( 72 )
+
 [node name="Return" type="TextureButton" parent="Control"]
 margin_left = 1061.0
 margin_top = 649.0
@@ -2598,6 +2705,20 @@ margin_top = -48.0
 margin_right = 224.0
 margin_bottom = 174.0
 texture_normal = ExtResource( 132 )
+expand = true
+stretch_mode = 4
+
+[node name="TournoiJuin" type="TextureButton" parent="Archi"]
+visible = false
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+margin_left = -226.0
+margin_top = 64.0
+margin_right = 224.0
+margin_bottom = 286.0
+texture_normal = ExtResource( 150 )
 expand = true
 stretch_mode = 4
 
@@ -3172,6 +3293,7 @@ __meta__ = {
 visible = false
 anchor_right = 1.0
 anchor_bottom = 1.0
+mouse_filter = 2
 texture = ExtResource( 78 )
 expand = true
 stretch_mode = 1
@@ -3443,6 +3565,48 @@ texture_pressed = ExtResource( 40 )
 texture_hover = ExtResource( 39 )
 stretch_mode = 5
 
+[node name="Juin" type="Control" parent="Archi"]
+visible = false
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="ScrollContainer" type="ScrollContainer" parent="Archi/Juin"]
+margin_right = 1280.0
+margin_bottom = 718.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Archi/Juin/ScrollContainer"]
+margin_right = 1280.0
+margin_bottom = 1444.0
+rect_min_size = Vector2( 1270, 0 )
+
+[node name="Cartes14" type="TextureRect" parent="Archi/Juin/ScrollContainer/VBoxContainer"]
+margin_right = 1280.0
+margin_bottom = 720.0
+rect_min_size = Vector2( 1280, 720 )
+texture = ExtResource( 149 )
+expand = true
+stretch_mode = 5
+
+[node name="Cartes24" type="TextureRect" parent="Archi/Juin/ScrollContainer/VBoxContainer"]
+margin_top = 724.0
+margin_right = 1280.0
+margin_bottom = 1444.0
+rect_min_size = Vector2( 1280, 720 )
+texture = ExtResource( 148 )
+expand = true
+stretch_mode = 5
+
+[node name="BackBtnTournois" parent="Archi/Juin" instance=ExtResource( 37 )]
+margin_left = 1034.0
+margin_top = 1.0
+margin_right = 1264.0
+margin_bottom = 81.0
+rect_min_size = Vector2( 200, 80 )
+texture_normal = ExtResource( 38 )
+texture_pressed = ExtResource( 40 )
+texture_hover = ExtResource( 39 )
+stretch_mode = 5
+
 [node name="Nouveauté" type="TextureRect" parent="."]
 visible = false
 anchor_right = 1.0
@@ -3467,101 +3631,119 @@ margin_bottom = 718.0
 
 [node name="VBoxContainer" type="VBoxContainer" parent="Nouveauté/ScrollContainer"]
 margin_right = 1270.0
-margin_bottom = 5302.0
+margin_bottom = 5781.0
 rect_min_size = Vector2( 1270, 0 )
 
-[node name="5Juin" type="TextureRect" parent="Nouveauté/ScrollContainer/VBoxContainer"]
+[node name="19Decembre" type="TextureRect" parent="Nouveauté/ScrollContainer/VBoxContainer"]
 margin_right = 1270.0
 margin_bottom = 475.0
+rect_min_size = Vector2( 0, 475 )
+texture = ExtResource( 152 )
+expand = true
+stretch_mode = 5
+
+[node name="13Decembre" type="TextureRect" parent="Nouveauté/ScrollContainer/VBoxContainer"]
+margin_right = 1270.0
+margin_bottom = 475.0
+rect_min_size = Vector2( 0, 475 )
+texture = ExtResource( 151 )
+expand = true
+stretch_mode = 5
+
+[node name="5Juin" type="TextureRect" parent="Nouveauté/ScrollContainer/VBoxContainer"]
+margin_top = 479.0
+margin_right = 1270.0
+margin_bottom = 954.0
 rect_min_size = Vector2( 0, 475 )
 texture = ExtResource( 142 )
 expand = true
 stretch_mode = 5
 
 [node name="24Mai" type="TextureRect" parent="Nouveauté/ScrollContainer/VBoxContainer"]
+margin_top = 958.0
 margin_right = 1270.0
-margin_bottom = 475.0
+margin_bottom = 1433.0
 rect_min_size = Vector2( 0, 475 )
 texture = ExtResource( 140 )
 expand = true
 stretch_mode = 5
 
 [node name="21Mars" type="TextureRect" parent="Nouveauté/ScrollContainer/VBoxContainer"]
-margin_top = 479.0
+margin_top = 1437.0
 margin_right = 1270.0
-margin_bottom = 954.0
+margin_bottom = 1912.0
 rect_min_size = Vector2( 0, 475 )
 texture = ExtResource( 141 )
 expand = true
 stretch_mode = 5
 
 [node name="25Octobre" type="TextureRect" parent="Nouveauté/ScrollContainer/VBoxContainer"]
-margin_top = 958.0
+margin_top = 1916.0
 margin_right = 1270.0
-margin_bottom = 1433.0
+margin_bottom = 2391.0
 rect_min_size = Vector2( 0, 475 )
 texture = ExtResource( 131 )
 expand = true
 stretch_mode = 5
 
 [node name="18Juillet2" type="TextureRect" parent="Nouveauté/ScrollContainer/VBoxContainer"]
-margin_top = 1437.0
+margin_top = 2395.0
 margin_right = 1270.0
-margin_bottom = 1912.0
+margin_bottom = 2870.0
 rect_min_size = Vector2( 0, 475 )
 texture = ExtResource( 77 )
 expand = true
 stretch_mode = 5
 
 [node name="11JUillet" type="TextureRect" parent="Nouveauté/ScrollContainer/VBoxContainer"]
-margin_top = 1916.0
+margin_top = 2874.0
 margin_right = 1270.0
-margin_bottom = 2391.0
+margin_bottom = 3349.0
 rect_min_size = Vector2( 0, 475 )
 texture = ExtResource( 107 )
 expand = true
 stretch_mode = 5
 
 [node name="5Aout" type="TextureRect" parent="Nouveauté/ScrollContainer/VBoxContainer"]
-margin_top = 2395.0
+margin_top = 3353.0
 margin_right = 1270.0
-margin_bottom = 2870.0
+margin_bottom = 3828.0
 rect_min_size = Vector2( 0, 475 )
 texture = ExtResource( 93 )
 expand = true
 stretch_mode = 5
 
 [node name="29Juillet" type="TextureRect" parent="Nouveauté/ScrollContainer/VBoxContainer"]
-margin_top = 2874.0
+margin_top = 3832.0
 margin_right = 1270.0
-margin_bottom = 3351.0
+margin_bottom = 4309.0
 rect_min_size = Vector2( 0, 477 )
 texture = ExtResource( 94 )
 expand = true
 stretch_mode = 5
 
 [node name="25Juillet" type="TextureRect" parent="Nouveauté/ScrollContainer/VBoxContainer"]
-margin_top = 3355.0
+margin_top = 4313.0
 margin_right = 1270.0
-margin_bottom = 3845.0
+margin_bottom = 4803.0
 rect_min_size = Vector2( 0, 490 )
 texture = ExtResource( 92 )
 expand = true
 stretch_mode = 5
 
 [node name="22Juillet" type="TextureRect" parent="Nouveauté/ScrollContainer/VBoxContainer"]
-margin_top = 3849.0
+margin_top = 4807.0
 margin_right = 1270.0
-margin_bottom = 4339.0
+margin_bottom = 5297.0
 rect_min_size = Vector2( 0, 490 )
 texture = ExtResource( 91 )
 expand = true
 stretch_mode = 5
 
 [node name="25Juin" type="TextureRect" parent="Nouveauté/ScrollContainer/VBoxContainer"]
-margin_top = 4343.0
+margin_top = 5301.0
 margin_right = 1270.0
-margin_bottom = 4823.0
+margin_bottom = 5781.0
 rect_min_size = Vector2( 0, 480 )
 rect_pivot_offset = Vector2( 2432, 248 )
 texture = ExtResource( 90 )
@@ -3576,9 +3758,6 @@ rect_pivot_offset = Vector2( 141, 375 )
 texture = ExtResource( 58 )
 expand = true
 stretch_mode = 5
-__meta__ = {
-"_edit_use_anchors_": false
-}
 
 [node name="Label" type="Label" parent="Ban"]
 margin_left = 664.0
@@ -3586,11 +3765,19 @@ margin_top = 346.0
 margin_right = 864.0
 margin_bottom = 399.0
 custom_fonts/font = SubResource( 43 )
-text = "128 jours"
+text = "Mettez une save légal"
 align = 1
-__meta__ = {
-"_edit_use_anchors_": false
-}
+
+[node name="BanBtn" parent="Ban" instance=ExtResource( 37 )]
+margin_left = 423.0
+margin_top = 450.0
+margin_right = 864.0
+margin_bottom = 541.0
+rect_min_size = Vector2( 200, 0 )
+texture_normal = ExtResource( 147 )
+texture_pressed = ExtResource( 146 )
+texture_hover = ExtResource( 145 )
+stretch_mode = 5
 
 [node name="Son" type="TextureRect" parent="."]
 visible = false
@@ -4048,6 +4235,22 @@ margin_bottom = 909.0
 
 [node name="HTTPRequest" type="HTTPRequest" parent="."]
 
+[node name="Ban2" type="TextureRect" parent="."]
+visible = false
+anchor_right = 1.0
+anchor_bottom = 1.0
+texture = ExtResource( 144 )
+expand = true
+
+[node name="BanText" type="Label" parent="Ban2"]
+margin_left = 671.0
+margin_top = 340.0
+margin_right = 997.0
+margin_bottom = 400.0
+custom_colors/font_color = Color( 1, 0.968627, 0.968627, 1 )
+custom_fonts/font = SubResource( 73 )
+text = "jusqu'à la pire saison"
+
 [connection signal="pressed" from="ButtonsLayout/NewGameBtn" to="." method="_on_NewGameBtn_pressed"]
 [connection signal="mouse_entered" from="QuitBtn" to="." method="_on_QuitBtn_mouse_entered"]
 [connection signal="mouse_exited" from="QuitBtn" to="." method="_on_QuitBtn_mouse_exited"]
@@ -4076,9 +4279,13 @@ margin_bottom = 909.0
 [connection signal="mouse_entered" from="Control/ParamBtn" to="." method="_on_ParamBtn_mouse_entered"]
 [connection signal="mouse_exited" from="Control/ParamBtn" to="." method="_on_ParamBtn_mouse_exited"]
 [connection signal="pressed" from="Control/ParamBtn" to="." method="_on_ParamBtn_pressed"]
+[connection signal="mouse_entered" from="Control/ChaletBtn" to="." method="_on_ChaletBtn_mouse_entered"]
+[connection signal="mouse_exited" from="Control/ChaletBtn" to="." method="_on_ChaletBtn_mouse_exited"]
+[connection signal="pressed" from="Control/ChaletBtn" to="." method="_on_ChaletBtn_pressed"]
 [connection signal="pressed" from="Control/Return" to="." method="_on_Return_pressed"]
 [connection signal="pressed" from="Archi/TournoiSeptembre" to="." method="_on_TournoiSeptembre_pressed"]
 [connection signal="pressed" from="Archi/TournoiOctobre" to="." method="_on_TournoiOctobre_pressed"]
+[connection signal="pressed" from="Archi/TournoiJuin" to="." method="_on_TournoiJuin_pressed"]
 [connection signal="pressed" from="Archi/TournoiMai" to="." method="_on_TournoiMai_pressed"]
 [connection signal="pressed" from="Archi/StatsButton" to="." method="_on_StatsButton_pressed"]
 [connection signal="pressed" from="Archi/Tournois" to="." method="_on_Tournois_pressed"]
@@ -4088,7 +4295,9 @@ margin_bottom = 909.0
 [connection signal="pressed" from="Archi/Septembre/BackBtnTournois" to="." method="_on_BackBtnTournois_pressed"]
 [connection signal="pressed" from="Archi/November/BackBtnTournois" to="." method="_on_BackBtnTournois_pressed"]
 [connection signal="pressed" from="Archi/Mai/BackBtnTournois" to="." method="_on_BackBtnTournois_pressed"]
+[connection signal="pressed" from="Archi/Juin/BackBtnTournois" to="." method="_on_BackBtnTournois_pressed"]
 [connection signal="pressed" from="Nouveauté/BackBtnNouvo" to="." method="_on_BackBtnNouvo_pressed"]
+[connection signal="pressed" from="Ban/BanBtn" to="." method="_on_QuitBtn_pressed"]
 [connection signal="value_changed" from="Son/HSlider" to="." method="_on_HSlider_value_changed"]
 [connection signal="value_changed" from="Son/HSliderMusique" to="." method="_on_HSliderMusique_value_changed"]
 [connection signal="value_changed" from="Son/HSliderEffect" to="." method="_on_HSliderEffect_value_changed"]

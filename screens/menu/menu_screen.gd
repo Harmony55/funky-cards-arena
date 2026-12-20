@@ -11,6 +11,8 @@ var ballons = []
 
 func _ready():
 	
+
+	
 	if Global.onExtra:
 		$Control.rect_position = Vector2(0,0)
 		$Control.modulate = Color(1.0, 1.0, 1.0, 1.0)
@@ -28,6 +30,34 @@ func _ready():
 	var db = CardEngine.db().get_database("main")
 	var q = Query.new()
 	var store = CardPile.new()
+	
+	# Anti-cheat
+
+	var cards12 = q.where(["vague = 12"]).execute(db)
+	var cards13 = q.where(["vague = 13"]).execute(db)
+	var cards15 = q.where(["vague = 15"]).execute(db)
+
+	var banned = false
+
+	print("banned cards :")
+	if not UserStores._get_items().has("noCheat1.1"):
+		for card in Global.cardsHad.keys():
+			if card in cards12:
+				print(card)
+				$Ban.visible = true
+				banned = true
+			if card in cards13:
+				$Ban.visible = true
+				banned = true
+			if card in cards15:
+				$Ban.visible = true
+				banned = true
+	if not banned:
+		UserStores.save_item("noCheat1.1", 0)
+	else:
+		activate_creepy()
+	
+	
 	
 	$ColorRect/AnimationPlayer.play("FadeOut")
 	
@@ -88,14 +118,7 @@ func _ready():
 		UserStores.set_item("volumeMusique",100)
 	
 	if hour == Global.thatTime or hour == 3:
-		$ParallaxBackground/ParallaxLayer/Ribanbelle2.texture = texture
-		$ParallaxBackground/ParallaxLayer/Ribanbelle4.texture = texture
-		$ParallaxBackground/ParallaxLayer2/Logo.texture = carty
-		$ParallaxBackground/ParallaxLayer3/Bande.texture = bg3am
-		$AudioStreamPlayer.stream = audio3am
-		$AudioStreamPlayer.volume_db = -20
-		$AudioStreamPlayer.pitch_scale = 0.9
-		$AudioStreamPlayer.play()
+		activate_creepy()
 	
 	
 	if aniv == true:
@@ -135,7 +158,8 @@ func _ready():
 	$HTTPRequest.connect("request_completed", self, "_on_request_completed")
 	$HTTPRequest.request("http://worldtimeapi.org/api/timezone/Europe/Andorra")
 	
-	var cards = q.from(["rarity:ultra_rare"]).execute(db)
+	
+	
 #	$BuilderBtn.set_position(Vector2(841, 269))
 #	$QuitBtn.set_position(Vector2(818, 422))
 #	$BoardGameBtn.set_position(Vector2(829, 110))
@@ -160,6 +184,9 @@ func _process(delta):
 
 func _on_NewGameBtn_pressed() -> void:
 	emit_signal("next_screen", "game")
+
+func _on_ChaletBtn_pressed():
+	emit_signal("next_screen", "winter")
 
 
 func _on_BoardGameBtn_pressed() -> void:
@@ -249,6 +276,15 @@ func _on_CalendrierBouton_pressed():
 	var calendrier = load("res://screens/magasin/calendrier/FunkySummer2022/FunkySummer2022l.tscn").instance()
 	add_child(calendrier)
 
+func activate_creepy():
+	$ParallaxBackground/ParallaxLayer/Ribanbelle2.texture = texture
+	$ParallaxBackground/ParallaxLayer/Ribanbelle4.texture = texture
+	$ParallaxBackground/ParallaxLayer2/Logo.texture = carty
+	$ParallaxBackground/ParallaxLayer3/Bande.texture = bg3am
+	$AudioStreamPlayer.stream = audio3am
+	$AudioStreamPlayer.volume_db = -20
+	$AudioStreamPlayer.pitch_scale = 0.9
+	$AudioStreamPlayer.play()
 
 func _on_DeckBtn_pressed():
 	var timeDict = OS.get_time();
@@ -473,517 +509,152 @@ func reverse_list(list):
 	return reversed_list
 
 func _on_Historique_pressed():
-	
-	$Archi/Stats.visible = false
-	$Archi/TournoiSeptembre.visible = false
-	$Archi/TournoiOctobre.visible = false
-	$Archi/TournoiMai.visible = false
-
-	
-	
-	for i in $Archi/HistoryContainers/GridContainer.get_children():
-		$Archi/HistoryContainers/GridContainer.remove_child(i)
-	$Archi/ScrollContainer.visible = false
-	$Archi/Label.visible = false
+	for panel in [$Archi/Stats, $Archi/TournoiSeptembre, $Archi/TournoiOctobre,
+			$Archi/TournoiMai, $Archi/TournoiJuin, $Archi/ScrollContainer, $Archi/Label]:
+		panel.visible = false
 	$Archi/HistoryContainers.visible = true
-	
+
+	var container = $Archi/HistoryContainers/GridContainer
+	for child in container.get_children():
+		container.remove_child(child)
+		child.queue_free()
+
+	var fonts = {
+		"normal": _make_font(36),
+		"big": _make_font(45),
+		"result": _make_font(60, false),
+	}
+
 	var games = reverse_list(UserStores._get_items()["games"])
 	var favorites = reverse_list(UserStores._get_items()["favorites"])
-	
-	for i in favorites:
-		
-		games.erase(i)
-		
-		var game = TextureRect.new()
-		
-		game.rect_min_size = Vector2(930, 300)
-		game.expand = true
-		game.texture = load("res://screens/menu/history/GameHistory.png")
-		game.stretch_mode = 5
-		
-		#Ajoute le label du nombre de matches
-		var matches = Label.new()
-		
-		game.add_child(matches)
-		
-		matches.text = "Match "  + i[0]
-		var ogText = i
-		matches.rect_position = Vector2(62, 46)
-		matches.rect_size = Vector2(403, 53)
-		matches.rect_pivot_offset = Vector2(102, 21)
-		
-		var font = DynamicFont.new()
-		font.font_data = load("res://fonts/SuperMario.ttf")
-		font.size = 36
-		font.outline_size = 2
-		font.outline_color = Color(0.0, 0.0, 0.0, 1.0)
-		font.use_filter = true
-		
-		matches.set("custom_fonts/font", font)
-		
-		#Crée le label de date 
-		var date = Label.new()
-		
-		game.add_child(date)
-		
-		date.text = ""
-		date.text += i[1]
-		date.text += i[2]
-		date.text += "/"
-		date.text += i[3]
-		date.text += i[4]
-		date.text += "/"
-		date.text += i[5]
-		date.text += i[6]
-		date.text += i[7]
-		date.text += i[8]
-		date.align = Label.ALIGN_RIGHT
-		date.rect_position = Vector2(478, 47)
-		date.rect_size = Vector2(403, 53)
-		date.rect_pivot_offset = Vector2(102, 21)
-		
-		date.set("custom_fonts/font", font)
-		
-		i = i.right(9)
-#		var split = i.split("|", true, 0)
-		
-		var vie
-		#Crée le label HP
-		var hp = Label.new()
-		
-		game.add_child(hp)
-		
-		hp.text = ""
-		vie = int(i[1]+i[2])
-		if i[0] == "1":
-			vie *= -1
-		hp.text += str(vie)
-		hp.text += "PV"
-		hp.rect_position = Vector2(200, 125)
-		hp.rect_size = Vector2(403, 53)
-		hp.rect_pivot_offset = Vector2(102, 21)
-		
-		var font2 = DynamicFont.new()
-		font2.font_data = load("res://fonts/SuperMario.ttf")
-		font2.size = 45
-		font2.outline_size = 2
-		font2.outline_color = Color(0.0, 0.0, 0.0, 1.0)
-		font2.use_filter = true
-		
-		hp.set("custom_fonts/font", font2)
-	
-	
-		#Crée le label HP
-		var hpEnnemie = Label.new()
-		
-		game.add_child(hpEnnemie)
-		
-		hpEnnemie.text = ""
-		vie = int(i[4]+i[5])
-		if i[3] == "1":
-			vie *= -1
-		hpEnnemie.text += str(vie)
-		hpEnnemie.text += "PV"
-		hpEnnemie.rect_position = Vector2(623, 125)
-		hpEnnemie.rect_size = Vector2(403, 53)
-		hpEnnemie.rect_pivot_offset = Vector2(102, 21)
-	
-		hpEnnemie.set("custom_fonts/font", font2)
-		
-		i = i.right(6)
-		var split = i.split("|", true, 0)
-		
-		
-		#Crée le label Nom
-		var nom = Label.new()
-		
-		game.add_child(nom)
-		
-		nom.text += split[0]
-		nom.rect_position = Vector2(195, 97)
-		nom.rect_size = Vector2(403, 53)
-		nom.rect_pivot_offset = Vector2(102, 21)
-		
-		nom.set("custom_fonts/font", font)
-		
-		#Crée le label Nom Ennemie
-		var nomEnnemie = Label.new()
-		
-		game.add_child(nomEnnemie)
-		
-		nomEnnemie.text += split[1]
-		nomEnnemie.align = Label.ALIGN_RIGHT
-		nomEnnemie.rect_position = Vector2(332, 97)
-		nomEnnemie.rect_size = Vector2(403, 53)
-		nomEnnemie.rect_pivot_offset = Vector2(102, 21)
-		
-		nomEnnemie.set("custom_fonts/font", font)
-		
-		#Crée le sprite pour l'orbe
-		var orbe = Sprite.new()
-		#Créer le sprite pour le skin
-		var skin = Sprite.new()
-		
-		#Crée le sprite pour l'orbeEnnemie
-		var orbeEnnemie = Sprite.new()
-		#Créer le sprite pour le skinEnnemie
-		var skinEnnemie = Sprite.new()
-		
-		for k in Global.dataBaseCosmetics:
-			if k.get_text("name") == split[2]:
-				orbe.texture = load(k.get_text("texture_casier"))
-			if k.get_text("name") == split[3]:
-				orbeEnnemie.texture = load(k.get_text("texture_casier"))
-			if k.get_text("name") == split[4]:
-				skin.texture = load(k.get_text("texture_casier"))
-			if k.get_text("name") == split[5]:
-				skinEnnemie.texture = load(k.get_text("texture_casier"))
-				
-		orbe.position = Vector2(98, 136)
-		orbe.scale = Vector2(0.35, 0.35)
-		
-		skin.position = Vector2(97, 130)
-		skin.scale = Vector2(0.35, 0.35)
-		
-		orbeEnnemie.position = Vector2(832, 136)
-		orbeEnnemie.scale = Vector2(0.35, 0.35)
-		
-		skinEnnemie.position = Vector2(831, 130)
-		skinEnnemie.scale = Vector2(0.35, 0.35)
-		
-		game.add_child(orbe)
-		game.add_child(skin)
-		
-		game.add_child(orbeEnnemie)
-		game.add_child(skinEnnemie)
-		
-		
-		
-		#Crée le label victory
-		var victory = Label.new()
-		
-		game.add_child(victory)
-		
-		victory.text = "W"
-		victory.rect_size = Vector2(43, 60)
-		
-		var fontW = DynamicFont.new()
-		fontW.font_data = load("res://fonts/SuperMario.ttf")
-		fontW.size = 60
-		fontW.use_filter = true
-		
-		victory.set("custom_fonts/font", fontW)
-		victory.set("custom_colors/font_color", Color(0.05, 1.0, 0.0, 1.0))
-		
-		#Crée le label lose
-		var lose = Label.new()
-		
-		game.add_child(lose)
-		
-		lose.text = "L"
-		lose.rect_size = Vector2(43, 60)
-		
-		lose.set("custom_fonts/font", fontW)
-		lose.set("custom_colors/font_color", Color(1.0, 0.0, 0.0, 1.0))
 
-		lose.rect_position = Vector2(378, 44)
-		victory.rect_position = Vector2(532, 44)
-		
-		if int(hp.text) > int(hpEnnemie.text):
-			lose.rect_position = Vector2(532, 44)
-			victory.rect_position = Vector2(378, 44)
-		
-		if int(hp.text) < 1 and int(hpEnnemie.text) < 1:
-			lose.text = "É"
-			victory.text = "É"
-			victory.set("custom_colors/font_color", Color(0.6, 0.6, 0.6))
-			lose.set("custom_colors/font_color", Color(0.6, 0.6, 0.6))
-		
-		var poubelle = TextureButton.new()
-		
-		poubelle.texture_normal = load("res://screens/menu/history/Poubelle.png")
-		poubelle.rect_position = Vector2(910, 123)
-		
-		var favoris = TextureButton.new()
-		
-		favoris.texture_normal = load("res://screens/menu/history/FavorisOn.png")
-		favoris.rect_position = Vector2(910, 51)
-		
-		game.add_child(poubelle)
-		game.add_child(favoris)
-		
-		poubelle.connect("pressed", self, "delete", [ogText])
-		favoris.connect("pressed", self, "like", [ogText, favoris])
-		
-		
-		
-		
-		$Archi/HistoryContainers/GridContainer.add_child(game)
-		
-	
+	for text in favorites:
+		games.erase(text)
+		container.add_child(_make_game_card(text, 1, true, fonts))
+
 	var game_number = games.size()
-	
-	for i in games:
-		
-		var game = TextureRect.new()
-		
-		game.rect_min_size = Vector2(930, 300)
-		game.expand = true
-		game.texture = load("res://screens/menu/history/GameHistory.png")
-		game.stretch_mode = 5
-		
-		#Ajoute le label du nombre de matches
-		var matches = Label.new()
-		
-		game.add_child(matches)
-		
-		matches.text = "Match "  + i[0]
-		if game_number > 9:
-			i.erase(0, 1)
-			matches.text += i[0]
-		if game_number > 99:
-			i.erase(0, 1)
-			matches.text += i[0]
-		if game_number > 999:
-			i.erase(0, 1)
-			matches.text += i[0]
+	for text in games:
+		container.add_child(_make_game_card(text, str(game_number).length(), false, fonts))
 		game_number -= 1
-		var ogText = i
-		matches.rect_position = Vector2(62, 46)
-		matches.rect_size = Vector2(403, 53)
-		matches.rect_pivot_offset = Vector2(102, 21)
-		
-		var font = DynamicFont.new()
-		font.font_data = load("res://fonts/SuperMario.ttf")
-		font.size = 36
-		font.outline_size = 2
-		font.outline_color = Color(0.0, 0.0, 0.0, 1.0)
-		font.use_filter = true
-		
-		matches.set("custom_fonts/font", font)
-		
-		#Crée le label de date 
-		var date = Label.new()
-		
-		game.add_child(date)
-		
-		date.text = ""
-		date.text += i[1]
-		date.text += i[2]
-		date.text += "/"
-		date.text += i[3]
-		date.text += i[4]
-		date.text += "/"
-		date.text += i[5]
-		date.text += i[6]
-		date.text += i[7]
-		date.text += i[8]
-		date.align = Label.ALIGN_RIGHT
-		date.rect_position = Vector2(478, 47)
-		date.rect_size = Vector2(403, 53)
-		date.rect_pivot_offset = Vector2(102, 21)
-		
-		date.set("custom_fonts/font", font)
-		
-		i = i.right(9)
-#		var split = i.split("|", true, 0)
-		
-		var vie
-		#Crée le label HP
-		var hp = Label.new()
-		
-		game.add_child(hp)
-		
-		hp.text = ""
-		vie = int(i[1]+i[2])
-		if i[0] == "1":
-			vie *= -1
-		hp.text += str(vie)
-		hp.text += "PV"
-		hp.rect_position = Vector2(200, 125)
-		hp.rect_size = Vector2(403, 53)
-		hp.rect_pivot_offset = Vector2(102, 21)
-		
-		var font2 = DynamicFont.new()
-		font2.font_data = load("res://fonts/SuperMario.ttf")
-		font2.size = 45
-		font2.outline_size = 2
-		font2.outline_color = Color(0.0, 0.0, 0.0, 1.0)
-		font2.use_filter = true
-		
-		hp.set("custom_fonts/font", font2)
-	
-	
-		#Crée le label HP
-		var hpEnnemie = Label.new()
-		
-		game.add_child(hpEnnemie)
-		
-		hpEnnemie.text = ""
-		vie = int(i[4]+i[5])
-		if i[3] == "1":
-			vie *= -1
-		hpEnnemie.text += str(vie)
-		hpEnnemie.text += "PV"
-		hpEnnemie.rect_position = Vector2(623, 125)
-		hpEnnemie.rect_size = Vector2(403, 53)
-		hpEnnemie.rect_pivot_offset = Vector2(102, 21)
-	
-		hpEnnemie.set("custom_fonts/font", font2)
-		
-		i = i.right(6)
-		var split = i.split("|", true, 0)
-		
-		
-		#Crée le label Nom
-		var nom = Label.new()
-		
-		game.add_child(nom)
-		
-		nom.text += split[0]
-		nom.rect_position = Vector2(195, 97)
-		nom.rect_size = Vector2(403, 53)
-		nom.rect_pivot_offset = Vector2(102, 21)
-		
-		nom.set("custom_fonts/font", font)
-		
-		#Crée le label Nom Ennemie
-		var nomEnnemie = Label.new()
-		
-		game.add_child(nomEnnemie)
-		
-		nomEnnemie.text += split[1]
-		nomEnnemie.align = Label.ALIGN_RIGHT
-		nomEnnemie.rect_position = Vector2(332, 97)
-		nomEnnemie.rect_size = Vector2(403, 53)
-		nomEnnemie.rect_pivot_offset = Vector2(102, 21)
-		
-		nomEnnemie.set("custom_fonts/font", font)
-		
-		#Crée le sprite pour l'orbe
-		var orbe = Sprite.new()
-		#Créer le sprite pour le skin
-		var skin = Sprite.new()
-		
-		#Crée le sprite pour l'orbeEnnemie
-		var orbeEnnemie = Sprite.new()
-		#Créer le sprite pour le skinEnnemie
-		var skinEnnemie = Sprite.new()
-		
-		for k in Global.dataBaseCosmetics:
-			if k.get_text("name") == split[2]:
-				orbe.texture = load(k.get_text("texture_casier"))
-			if k.get_text("name") == split[3]:
-				orbeEnnemie.texture = load(k.get_text("texture_casier"))
-			if k.get_text("name") == split[4]:
-				skin.texture = load(k.get_text("texture_casier"))
-			if k.get_text("name") == split[5]:
-				skinEnnemie.texture = load(k.get_text("texture_casier"))
-				
-		orbe.position = Vector2(98, 136)
-		orbe.scale = Vector2(0.35, 0.35)
-		
-		skin.position = Vector2(97, 130)
-		skin.scale = Vector2(0.35, 0.35)
-		
-		orbeEnnemie.position = Vector2(832, 136)
-		orbeEnnemie.scale = Vector2(0.35, 0.35)
-		
-		skinEnnemie.position = Vector2(831, 130)
-		skinEnnemie.scale = Vector2(0.35, 0.35)
-		
-		game.add_child(orbe)
-		game.add_child(skin)
-		
-		game.add_child(orbeEnnemie)
-		game.add_child(skinEnnemie)
-		
-		
-		
-		#Crée le label victory
-		var victory = Label.new()
-		
-		game.add_child(victory)
-		
-		victory.text = "W"
-		victory.rect_size = Vector2(43, 60)
-		
-		var fontW = DynamicFont.new()
-		fontW.font_data = load("res://fonts/SuperMario.ttf")
-		fontW.size = 60
-		fontW.use_filter = true
-		
-		victory.set("custom_fonts/font", fontW)
-		victory.set("custom_colors/font_color", Color(0.05, 1.0, 0.0, 1.0))
-		
-		#Crée le label lose
-		var lose = Label.new()
-		
-		game.add_child(lose)
-		
-		lose.text = "L"
-		lose.rect_size = Vector2(43, 60)
-		
-		lose.set("custom_fonts/font", fontW)
-		lose.set("custom_colors/font_color", Color(1.0, 0.0, 0.0, 1.0))
 
-		lose.rect_position = Vector2(378, 44)
-		victory.rect_position = Vector2(532, 44)
-		
-		if int(hp.text) > int(hpEnnemie.text):
-			lose.rect_position = Vector2(532, 44)
-			victory.rect_position = Vector2(378, 44)
-		
-		if int(hp.text) < 1 and int(hpEnnemie.text) < 1:
-			lose.text = "É"
-			victory.text = "É"
-			victory.set("custom_colors/font_color", Color(0.6, 0.6, 0.6))
-			lose.set("custom_colors/font_color", Color(0.6, 0.6, 0.6))
-			
-			
-		
-		var poubelle = TextureButton.new()
-		
-		poubelle.texture_normal = load("res://screens/menu/history/Poubelle.png")
-		poubelle.rect_position = Vector2(910, 123)
-		
-		var favoris = TextureButton.new()
-		
-		favoris.texture_normal = load("res://screens/menu/history/FavorisOff.png")
-		favoris.rect_position = Vector2(910, 51)
-		
-		game.add_child(poubelle)
-		game.add_child(favoris)
-		
-		poubelle.connect("pressed", self, "delete", [ogText])
-		favoris.connect("pressed", self, "like", [ogText, favoris])
-		
-		
-		
-		
-		$Archi/HistoryContainers/GridContainer.add_child(game)
-		
-	
-	if games.size() == 0 and favorites.size() == 0:
-		var matches = Label.new()
-		
-		$Archi/HistoryContainers/GridContainer.add_child(matches)
-		
-		matches.text = "Faites une game pour qu'elle soit affichée ici"
-		matches.rect_position = Vector2(62, 46)
-		matches.rect_size = Vector2(403, 53)
-		matches.rect_pivot_offset = Vector2(102, 21)
-		
-		var font = DynamicFont.new()
-		font.font_data = load("res://fonts/SuperMario.ttf")
-		font.size = 36
+	if games.empty() and favorites.empty():
+		_add_label(container, "Faites une game pour qu'elle soit affichée ici", Vector2(62, 46), fonts.normal)
+
+	print(UserStores._get_items()["games"])
+
+
+func _parse_game(text, match_digits):
+	var rest = text.right(match_digits)
+	var date = rest.left(8)
+	var stats = rest.right(8)
+	var split = stats.right(6).split("|", true, 0)
+	return {
+		"match": text.left(match_digits),
+		"date": date.substr(0, 2) + "/" + date.substr(2, 2) + "/" + date.substr(4, 4),
+		"hp": _parse_hp(stats, 0),
+		"hp_enemy": _parse_hp(stats, 3),
+		"name": split[0],
+		"name_enemy": split[1],
+		"orbe": split[2],
+		"orbe_enemy": split[3],
+		"skin": split[4],
+		"skin_enemy": split[5],
+	}
+
+func _parse_hp(stats, offset):
+	var hp = int(stats.substr(offset + 1, 2))
+	if stats[offset] == "1":
+		hp *= -1
+	return hp
+
+
+func _make_game_card(text, match_digits, is_favorite, fonts):
+	var data = _parse_game(text, match_digits)
+
+	var game = TextureRect.new()
+	game.rect_min_size = Vector2(930, 300)
+	game.expand = true
+	game.texture = load("res://screens/menu/history/GameHistory.png")
+	game.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT
+
+	_add_label(game, "Match " + data.match, Vector2(62, 46), fonts.normal)
+	_add_label(game, data.date, Vector2(478, 47), fonts.normal, Label.ALIGN_RIGHT)
+	_add_label(game, str(data.hp) + "PV", Vector2(200, 125), fonts.big)
+	_add_label(game, str(data.hp_enemy) + "PV", Vector2(623, 125), fonts.big)
+	_add_label(game, data.name, Vector2(195, 97), fonts.normal)
+	_add_label(game, data.name_enemy, Vector2(332, 97), fonts.normal, Label.ALIGN_RIGHT)
+
+	_add_cosmetic(game, data.orbe, Vector2(98, 136))
+	_add_cosmetic(game, data.skin, Vector2(97, 130))
+	_add_cosmetic(game, data.orbe_enemy, Vector2(832, 136))
+	_add_cosmetic(game, data.skin_enemy, Vector2(831, 130))
+
+	_add_result_labels(game, data.hp, data.hp_enemy, fonts.result)
+
+	var poubelle = _add_texture_button(game, "res://screens/menu/history/Poubelle.png", Vector2(910, 123))
+	var favoris = _add_texture_button(game, "res://screens/menu/history/FavorisOn.png" if is_favorite else "res://screens/menu/history/FavorisOff.png", Vector2(910, 51))
+	poubelle.connect("pressed", self, "delete", [text])
+	favoris.connect("pressed", self, "like", [text, favoris])
+
+	return game
+
+
+func _make_font(size, outline = true):
+	var font = DynamicFont.new()
+	font.font_data = load("res://fonts/SuperMario.ttf")
+	font.size = size
+	if outline:
 		font.outline_size = 2
 		font.outline_color = Color(0.0, 0.0, 0.0, 1.0)
-		font.use_filter = true
-		
-		matches.set("custom_fonts/font", font)
-	
-	print(UserStores._get_items()["games"])
+	font.use_filter = true
+	return font
+
+func _add_label(parent, text, pos, font, align = Label.ALIGN_LEFT, size = Vector2(403, 53)):
+	var label = Label.new()
+	label.text = text
+	label.align = align
+	label.rect_position = pos
+	label.rect_size = size
+	label.rect_pivot_offset = Vector2(102, 21)
+	label.set("custom_fonts/font", font)
+	parent.add_child(label)
+	return label
+
+const result_colors = {
+	"W": Color(0.05, 1.0, 0.0, 1.0),
+	"L": Color(1.0, 0.0, 0.0, 1.0),
+	"É": Color(0.6, 0.6, 0.6),
+}
+
+func _add_result_labels(game, hp, hp_enemy, font):
+	var left = "W" if hp > hp_enemy else "L"
+	var right = "L" if hp > hp_enemy else "W"
+	if hp < 1 and hp_enemy < 1:
+		left = "É"
+		right = "É"
+	for result in [[left, Vector2(378, 44)], [right, Vector2(532, 44)]]:
+		var label = _add_label(game, result[0], result[1], font, Label.ALIGN_LEFT, Vector2(43, 60))
+		label.set("custom_colors/font_color", result_colors[result[0]])
+
+func _add_cosmetic(parent, cosmetic_name, pos):
+	var sprite = Sprite.new()
+	sprite.texture = _cosmetic_texture(cosmetic_name)
+	sprite.position = pos
+	sprite.scale = Vector2(0.35, 0.35)
+	parent.add_child(sprite)
+
+func _cosmetic_texture(cosmetic_name):
+	for k in Global.dataBaseCosmetics:
+		if k.get_text("name") == cosmetic_name:
+			return load(k.get_text("texture_casier"))
+	return null
+
+func _add_texture_button(parent, texture, pos):
+	var button = TextureButton.new()
+	button.texture_normal = load(texture)
+	button.rect_position = pos
+	parent.add_child(button)
+	return button
 
 func like(text, button):
 	if button.texture_normal == load("res://screens/menu/history/FavorisOff.png"):
@@ -1003,6 +674,7 @@ func _on_Succes_pressed():
 	$Archi/TournoiSeptembre.visible = false
 	$Archi/TournoiOctobre.visible = false
 	$Archi/TournoiMai.visible = false
+	$Archi/TournoiJuin.visible = false
 	$Archi/ScrollContainer.visible = true
 	$Archi/Stats.visible = false
 	$Archi/Label.visible = true
@@ -1053,6 +725,12 @@ func _on_ParamBtn_mouse_entered():
 func _on_ParamBtn_mouse_exited():
 	$Control/ParamBtn/AnimationPlayer.play_backwards("Resize")
 
+func _on_ChaletBtn_mouse_entered():
+	$Control/ChaletBtn/AnimationPlayer.play("Resize")
+	$Control.move_child($Control/ChaletBtn, 9)
+
+func _on_ChaletBtn_mouse_exited():
+	$Control/ChaletBtn/AnimationPlayer.play_backwards("Resize")
 
 func _on_Return_pressed():
 	$click.play()
@@ -1068,6 +746,7 @@ func _on_StatsButton_pressed():
 	$Archi/TournoiSeptembre.visible = false
 	$Archi/TournoiOctobre.visible = false
 	$Archi/TournoiMai.visible = false
+	$Archi/TournoiJuin.visible = false
 
 var numberBloons = 0
 
@@ -1207,9 +886,6 @@ func _on_HTTPRequest_request_completed(result, response_code, headers, body):
 	$Control/Shadow.visible = true
 	$Control/Vague24.visible = true
 	
-	print(json.result)
-	print(json.result["datetime"])
-	
 	var date = json.result["datetime"]
 	
 	date = date.left(10)
@@ -1346,6 +1022,7 @@ func _on_Tournois_pressed():
 	$Archi/TournoiSeptembre.visible = true
 	$Archi/TournoiOctobre.visible = true
 	$Archi/TournoiMai.visible = true
+	$Archi/TournoiJuin.visible = true
 	
 
 
@@ -1355,6 +1032,7 @@ func _on_BackBtnTournois_pressed():
 	$Archi/Septembre.visible = false
 	$Archi/November.visible = false
 	$Archi/Mai.visible = false
+	$Archi/Juin.visible = false
 
 
 func _on_TournoiSeptembre_pressed():
@@ -1367,3 +1045,20 @@ func _on_TournoiOctobre_pressed():
 
 func _on_TournoiMai_pressed():
 	$Archi/Mai.visible = true
+
+
+
+
+
+
+
+
+
+
+
+func _on_BanBtn_pressed():
+	pass # Replace with function body.
+
+
+func _on_TournoiJuin_pressed():
+	$Archi/Juin.visible = true

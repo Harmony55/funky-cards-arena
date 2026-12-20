@@ -238,6 +238,19 @@ func reset():
 	cards2.erase("orbe_5")
 	cards.erase("orbe_49")
 	cards2.erase("orbe_49")
+	
+	cards.erase("orbe_50")
+	cards2.erase("orbe_50")
+	cards.erase("orbe_51")
+	cards2.erase("orbe_51")
+	cards.erase("orbe_52")
+	cards2.erase("orbe_52")
+	cards.erase("orbe_53")
+	cards2.erase("orbe_53")
+	cards.erase("orbe_54")
+	cards2.erase("orbe_54")
+
+	
 	store2.populate(db, exclusion(cards, cardsUne))
 	store2.shuffle()
 	store2.keep(1)
@@ -268,9 +281,15 @@ func reset():
 	var skin2 = q.where(["obamium < 400"]).execute(db)
 	var skinUne = q.where(["obamium < 400"]).execute(db)
 	skin.erase("skin_7")
-	skin.erase("skin_43")
 	skin2.erase("skin_7")
+	skin.erase("skin_43")
 	skin2.erase("skin_43")
+	skin.erase("skin_44")
+	skin2.erase("skin_44")
+	skin.erase("skin_45")
+	skin2.erase("skin_45")
+	skin.erase("skin_46")
+	skin2.erase("skin_46")
 	var store3 = CardPile.new()
 	store3.populate(db, exclusion(skin, skinUne))
 	store3.shuffle()
@@ -306,8 +325,14 @@ func reset():
 	var arena = q.from(["type_magasin:arena"]).execute(db)
 	
 	# On enlèves les arrênes qu'on peut pas drop
-	arena.erase("arene_48")
+	
 	arena.erase("arene_42")
+	arena.erase("arene_48")
+	arena.erase("arene_49")
+	arena.erase("arene_50")
+	arena.erase("arene_51")
+	arena.erase("arene_52")
+	arena.erase("arene_58")
 	
 	var store5 = CardPile.new()
 	store5.populate(db, arena)
@@ -373,6 +398,11 @@ func reset():
 	emote.erase("emote_47")
 	emote.erase("emote_48")
 	emote.erase("emote_59")
+	emote.erase("emote_66")
+	emote.erase("emote_68")
+	emote.erase("emote_69")
+	emote.erase("emote_73")
+	emote.erase("emote_74")
 	
 	# Bon ça marche pareil que les arènes brf
 	var store6 = CardPile.new()
@@ -431,7 +461,7 @@ func _on_ColorRect4_pressed():
 	$click.play()
 	yield($click, "finished")
 	var opening = load("res://screens/magasin/WindowBuy.tscn").instance()
-	opening.setUp(load("res://screens/casier/UpdatePackIcon.png"), 300, "commun", "Funky Pack 1.1", "Ce pack contient seulement 3 cartes, mais vous avez une garanti que 100% de ses cartes soient de la vague 11 ou 14, les nouvelles vague de la 1.1 ! En plus le premier est gratos", 0.6, screen)
+	opening.setUp(load("res://screens/casier/FunkyPack1.1.1.png"), 650, "commun", "Funky Pack 1.1.1", "Ce pack contient seulement 5 cartes, mais vous avez une garanti que 100% de ses cartes soient de la vague 12, 13 ou 15, les nouvelles vague de la 1.1.1 ! En plus le premier est gratos", 0.6, screen)
 	add_child(opening)
 
 
@@ -451,6 +481,9 @@ func _on_OrbeButton_pressed():
 	
 	$Temporaire7.visible = false
 	$Temporaire8.visible = false
+	
+	for i in [$PainEpice, $SucreObre, $Sapin, $Glace]:
+		i.visible = false
 	
 	$Temporaire4.texture_normal = load("res://screens/magasin/buttons/Illustration/OrbeBase.png")
 	$Temporaire5.texture_normal = load("res://screens/magasin/buttons/Illustration/OrbeBase.png")
@@ -579,6 +612,9 @@ func _on_FunkyPackButton_pressed():
 	$Temporaire6.visible = false
 	$Temporaire7.visible = false
 	$Temporaire8.visible = false
+	
+	for i in [$PainEpice, $SucreObre, $Sapin, $Glace]:
+		i.visible = false
 
 
 func _on_Temporaire5_pressed():
@@ -691,6 +727,9 @@ func _on_SkinOrbeButton_pressed():
 	$Temporaire5.visible = true
 	$Temporaire7.visible = false
 	$Temporaire8.visible = false
+	
+	for i in [$PainEpice, $SucreObre, $Sapin, $Glace]:
+		i.visible = false
 	
 	$Temporaire4.texture_normal = load("res://screens/magasin/buttons/Illustration/SkinOrbeBase.png")
 	$Temporaire5.texture_normal = load("res://screens/magasin/buttons/Illustration/SkinOrbeBase.png")
@@ -826,6 +865,9 @@ func _on_ArenaButton_pressed():
 	$Temporaire5.visible = true
 	$Temporaire7.visible = true
 	$Temporaire8.visible = true
+	
+	for i in [$PainEpice, $SucreObre, $Sapin, $Glace]:
+		i.visible = false
 	
 	$Temporaire4.texture_normal = load("res://screens/magasin/buttons/Illustration/AreneBase.png")
 	$Temporaire5.texture_normal = load("res://screens/magasin/buttons/Illustration/AreneBase.png")
@@ -969,6 +1011,9 @@ func _on_EmoteButton_pressed():
 	$Temporaire7.visible = true
 	$Temporaire8.visible = true
 	
+	for i in [$PainEpice, $SucreObre, $Sapin, $Glace]:
+		i.visible = false
+	
 	$Temporaire4.texture_normal = load("res://screens/magasin/buttons/Illustration/EmoteBase.png")
 	$Temporaire5.texture_normal = load("res://screens/magasin/buttons/Illustration/EmoteBase.png")
 	$Temporaire3.texture_normal = load("res://screens/magasin/buttons/Illustration/EmoteBase.png")
@@ -995,8 +1040,6 @@ func _on_EmoteButton_pressed():
 			$Temporaire3/Posede.visible = true
 		else:
 			$Temporaire3/Posede.visible = false
-	
-	print(threeEmote.get_text("texture_magasin"))
 	
 	$Temporaire4/Sprite.texture = load(threeEmote.get_text("texture_magasin"))
 	$Temporaire4/Sprite.scale = Vector2(threeEmote.get_value("size"),threeEmote.get_value("size"))
@@ -1046,6 +1089,25 @@ func _on_EmoteButton_pressed():
 	$Temporaire7.rect_position = Vector2(282, 235)
 	$Temporaire8.rect_position = Vector2(282, 437)
 
+func _on_NoelleButton_pressed():
+	screen = "noelle"
+	
+	var hasEmote = false
+	
+	$Statique.visible = false
+	$SpecialPack.visible = false
+	$TemporairePack.visible = false
+	
+	$Temporaire.visible = false
+	$Temporaire2.visible = false
+	$Temporaire3.visible = false
+	$Temporaire4.visible = false
+	$Temporaire5.visible = false
+	$Temporaire7.visible = false
+	$Temporaire8.visible = false
+	
+	for i in [$PainEpice, $SucreObre, $Sapin, $Glace]:
+		i.visible = true
 
 func _on_Expiration1Text_text_changed(new_text):
 	if $CB/Expiration1Text.text.length() == 2:
@@ -1171,9 +1233,6 @@ func _on_ConfirmeAchat_pressed():
 #	number = int(number)
 	var checkedLuhn = checkLuhn(number)
 	
-	print(str(month)+"/"+str(year))
-	print(str(current_month)+"/"+str(current_year))
-	
 	var checkedYear = compare_dates(current_month, current_year, month, year)
 #	if current_year < year:
 #		print("expiration en dessous de ans")
@@ -1239,7 +1298,6 @@ func _on_ObamiumContainer_pressed():
 
 
 func _on_Obamium_pressed(extra_arg_0):
-	print(extra_arg_0)
 	if extra_arg_0 == 1:
 		var achat = load("res://screens/magasin/buttons/Obamium/Achatx1.png")
 		$CB/AchatDex.texture = achat
@@ -1325,15 +1383,10 @@ func _on_HTTPRequest_request_completed(result, response_code, headers, body):
 #		$Loading.text = "Erreur, vérifiez votre co \net essayez de nouveau"
 		return
 	$Chargement.visible = false
-	print(json.result)
-	print(json.result["datetime"])
 	
 	var date = json.result["datetime"]
 	
 #	date = "2023-07-02T10:00"
-	print("current date : ",date)
-	print("current date store : ", date.left(10))
-	print("current date store 2 : ",date.left(16))
 	
 	if UserStores._get_items().has("shopDate"):
 		var hours = is_expired(UserStores._get_items()["shopDate"], date.left(16))
@@ -1358,3 +1411,32 @@ func _on_GiveItem_pressed():
 func _on_Return_pressed():
 	$AchatObamium.visible = false
 	$CB.visible = false
+
+
+
+func _on_PainEpice_pressed():
+	$click.play()
+	var opening = load("res://screens/magasin/WindowBuy.tscn").instance()
+	opening.setUp(load("res://screens/board/orbe_painepice.png"), 511, "commun", "Pain d'épice", "Ça a l'air bon n'est-ce pas? ça mérite vos obamium hein?", 1, "orbe")
+	add_child(opening)
+
+
+func _on_SucreObre_pressed():
+	$click.play()
+	var opening = load("res://screens/magasin/WindowBuy.tscn").instance()
+	opening.setUp(load("res://screens/casier/icon/skin/skin_sucreorbe.png"), 525, "commun", "Sucre d'orbe", "Trop mignon un max de sucre pour avoir un joli mal de ventre", 1, "orbeSkin")
+	add_child(opening)
+
+
+func _on_Sapin_pressed():
+	$click.play()
+	var opening = load("res://screens/magasin/WindowBuy.tscn").instance()
+	opening.setUp(load("res://screens/casier/icon/arena/arene_sapin.png"), 425, "commun", "Sapin de New York", "Les united states of america ont décidé de fêter Noël avec nous", 1, "arena")
+	add_child(opening)
+
+
+func _on_Glace_pressed():
+	$click.play()
+	var opening = load("res://screens/magasin/WindowBuy.tscn").instance()
+	opening.setUp(load("res://screens/casier/icon/arena/arene_glace.png"), 400, "commun", "Glace", "Il est dit qu'on peut voir son reflet dedans", 1, "arena")
+	add_child(opening)

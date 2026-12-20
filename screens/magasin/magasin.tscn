@@ -1,4 +1,4 @@
-[gd_scene load_steps=119 format=2]
+[gd_scene load_steps=124 format=2]
 
 [ext_resource path="res://audio/Effect/click-sound.wav" type="AudioStream" id=1]
 [ext_resource path="res://audio/Effect/hover1.wav" type="AudioStream" id=2]
@@ -56,7 +56,7 @@
 [ext_resource path="res://screens/casier/obamium/frame_14_delay-0.03s.png" type="Texture" id=54]
 [ext_resource path="res://screens/casier/obamium/frame_39_delay-0.03s.png" type="Texture" id=55]
 [ext_resource path="res://screens/casier/obamium/frame_01_delay-0.03s.png" type="Texture" id=56]
-[ext_resource path="res://screens/magasin/buttons/Illustration/UpdatePack.png" type="Texture" id=57]
+[ext_resource path="res://screens/magasin/buttons/Illustration/FunkyPack1.1.1.png" type="Texture" id=57]
 [ext_resource path="res://widgets/small_button/small_button.tscn" type="PackedScene" id=58]
 [ext_resource path="res://fonts/SuperMario.ttf" type="DynamicFontData" id=59]
 [ext_resource path="res://screens/magasin/magasin2.png" type="Texture" id=60]
@@ -100,6 +100,11 @@
 [ext_resource path="res://screens/magasin/buttons/Illustration/AreneBase.png" type="Texture" id=98]
 [ext_resource path="res://screens/magasin/buttons/Illustration/LockedPack.png" type="Texture" id=99]
 [ext_resource path="res://screens/magasin/posede.png" type="Texture" id=100]
+[ext_resource path="res://screens/magasin/buttons/categories/Noelle.png" type="Texture" id=101]
+[ext_resource path="res://screens/casier/icon/arena/arene_sapin.png" type="Texture" id=102]
+[ext_resource path="res://screens/magasin/une/Sucre d'orbe.png" type="Texture" id=103]
+[ext_resource path="res://screens/casier/icon/arena/Pain d'épice.png" type="Texture" id=104]
+[ext_resource path="res://screens/casier/icon/arena/arene_glace.png" type="Texture" id=105]
 
 [sub_resource type="DynamicFont" id=29]
 size = 46
@@ -338,7 +343,7 @@ margin_top = 356.0
 margin_right = 242.0
 margin_bottom = 386.0
 custom_fonts/font = SubResource( 26 )
-text = "300"
+text = "650"
 valign = 1
 
 [node name="TemporairePack" type="TextureButton" parent="."]
@@ -549,9 +554,6 @@ margin_bottom = 431.0
 texture_normal = ExtResource( 70 )
 expand = true
 stretch_mode = 5
-__meta__ = {
-"_edit_use_anchors_": false
-}
 
 [node name="Sprite" type="Sprite" parent="Temporaire4"]
 position = Vector2( 120, 71 )
@@ -708,6 +710,185 @@ __meta__ = {
 "_edit_use_anchors_": false
 }
 
+[node name="PainEpice" type="TextureButton" parent="."]
+visible = false
+margin_left = 48.0
+margin_top = 237.0
+margin_right = 487.0
+margin_bottom = 635.0
+texture_normal = ExtResource( 104 )
+expand = true
+stretch_mode = 5
+
+[node name="Nom" type="Label" parent="PainEpice"]
+margin_left = 4.0
+margin_top = 309.0
+margin_right = 238.0
+margin_bottom = 359.0
+rect_pivot_offset = Vector2( 112, -43 )
+custom_fonts/font = SubResource( 28 )
+text = "Pain d'épice"
+align = 1
+valign = 1
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Prix" type="Label" parent="PainEpice"]
+margin_left = 72.0
+margin_top = 355.0
+margin_right = 263.0
+margin_bottom = 398.0
+custom_fonts/font = SubResource( 27 )
+text = "511"
+valign = 1
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Posede" type="Sprite" parent="PainEpice"]
+visible = false
+position = Vector2( 357, 375 )
+texture = ExtResource( 100 )
+
+[node name="SucreObre" type="TextureButton" parent="."]
+visible = false
+margin_left = 520.0
+margin_top = 237.0
+margin_right = 959.0
+margin_bottom = 635.0
+texture_normal = ExtResource( 103 )
+expand = true
+stretch_mode = 5
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Nom" type="Label" parent="SucreObre"]
+margin_left = 4.0
+margin_top = 309.0
+margin_right = 238.0
+margin_bottom = 359.0
+rect_pivot_offset = Vector2( 112, -43 )
+custom_fonts/font = SubResource( 28 )
+text = "Sucre d'orbe"
+align = 1
+valign = 1
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Prix" type="Label" parent="SucreObre"]
+margin_left = 72.0
+margin_top = 355.0
+margin_right = 263.0
+margin_bottom = 398.0
+custom_fonts/font = SubResource( 27 )
+text = "525"
+valign = 1
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Posede" type="Sprite" parent="SucreObre"]
+visible = false
+position = Vector2( 357, 375 )
+texture = ExtResource( 100 )
+
+[node name="Sapin" type="TextureButton" parent="."]
+visible = false
+margin_left = 994.0
+margin_top = 240.0
+margin_right = 1231.0
+margin_bottom = 436.0
+texture_normal = ExtResource( 98 )
+expand = true
+stretch_mode = 5
+
+[node name="Sprite" type="Sprite" parent="Sapin"]
+position = Vector2( 120, 71 )
+scale = Vector2( 0.5, 0.5 )
+texture = ExtResource( 102 )
+
+[node name="Nom" type="Label" parent="Sapin"]
+margin_left = 2.0
+margin_top = 135.0
+margin_right = 236.0
+margin_bottom = 165.0
+rect_pivot_offset = Vector2( 112, -43 )
+custom_fonts/font = SubResource( 26 )
+text = "Sapin de New York"
+align = 1
+valign = 1
+
+[node name="Prix" type="Label" parent="Sapin"]
+margin_left = 48.0
+margin_top = 165.0
+margin_right = 239.0
+margin_bottom = 195.0
+custom_fonts/font = SubResource( 26 )
+text = "425"
+valign = 1
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Posede" type="Sprite" parent="Sapin"]
+visible = false
+position = Vector2( 171, 180 )
+scale = Vector2( 0.9, 0.9 )
+texture = ExtResource( 100 )
+
+[node name="Glace" type="TextureButton" parent="."]
+visible = false
+margin_left = 994.0
+margin_top = 439.0
+margin_right = 1231.0
+margin_bottom = 635.0
+texture_normal = ExtResource( 98 )
+expand = true
+stretch_mode = 5
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Sprite" type="Sprite" parent="Glace"]
+position = Vector2( 120, 71 )
+scale = Vector2( 0.5, 0.5 )
+texture = ExtResource( 105 )
+
+[node name="Nom" type="Label" parent="Glace"]
+margin_left = 2.0
+margin_top = 135.0
+margin_right = 236.0
+margin_bottom = 165.0
+rect_pivot_offset = Vector2( 112, -43 )
+custom_fonts/font = SubResource( 26 )
+text = "Glace"
+align = 1
+valign = 1
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Prix" type="Label" parent="Glace"]
+margin_left = 48.0
+margin_top = 165.0
+margin_right = 239.0
+margin_bottom = 195.0
+custom_fonts/font = SubResource( 26 )
+text = "400"
+valign = 1
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Posede" type="Sprite" parent="Glace"]
+visible = false
+position = Vector2( 171, 180 )
+scale = Vector2( 0.9, 0.9 )
+texture = ExtResource( 100 )
+
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
 stream = ExtResource( 4 )
 volume_db = -4.0
@@ -797,6 +978,16 @@ texture_normal = ExtResource( 67 )
 expand = true
 stretch_mode = 4
 
+[node name="NoelleButton" type="TextureButton" parent="."]
+margin_left = 1145.0
+margin_top = 132.0
+margin_right = 1253.0
+margin_bottom = 230.0
+rect_pivot_offset = Vector2( 54, 49 )
+texture_normal = ExtResource( 101 )
+expand = true
+stretch_mode = 4
+
 [node name="ObamiumContainer" type="TextureButton" parent="."]
 margin_left = 35.0
 margin_top = 631.0
@@ -868,6 +1059,7 @@ margin_bottom = 720.0
 placeholder_text = "nom"
 
 [node name="Chargement" type="TextureRect" parent="."]
+visible = false
 anchor_right = 1.0
 anchor_bottom = 1.0
 texture = ExtResource( 96 )
@@ -1265,12 +1457,17 @@ stretch_mode = 5
 [connection signal="pressed" from="Temporaire7" to="." method="_on_Temporaire7_pressed"]
 [connection signal="pressed" from="Temporaire8" to="." method="_on_Temporaire8_pressed"]
 [connection signal="pressed" from="Temporaire6" to="." method="_on_Temporaire6_pressed"]
+[connection signal="pressed" from="PainEpice" to="." method="_on_PainEpice_pressed"]
+[connection signal="pressed" from="SucreObre" to="." method="_on_SucreObre_pressed"]
+[connection signal="pressed" from="Sapin" to="." method="_on_Sapin_pressed"]
+[connection signal="pressed" from="Glace" to="." method="_on_Glace_pressed"]
 [connection signal="timeout" from="Timer" to="." method="_on_Timer_timeout"]
 [connection signal="pressed" from="FunkyPackButton" to="." method="_on_FunkyPackButton_pressed"]
 [connection signal="pressed" from="OrbeButton" to="." method="_on_OrbeButton_pressed"]
 [connection signal="pressed" from="SkinOrbeButton" to="." method="_on_SkinOrbeButton_pressed"]
 [connection signal="pressed" from="ArenaButton" to="." method="_on_ArenaButton_pressed"]
 [connection signal="pressed" from="EmoteButton" to="." method="_on_EmoteButton_pressed"]
+[connection signal="pressed" from="NoelleButton" to="." method="_on_NoelleButton_pressed"]
 [connection signal="pressed" from="ObamiumContainer" to="." method="_on_ObamiumContainer_pressed"]
 [connection signal="request_completed" from="HTTPRequest" to="." method="_on_HTTPRequest_request_completed"]
 [connection signal="pressed" from="ResetButton" to="." method="_on_Button_pressed"]

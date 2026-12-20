@@ -11,7 +11,9 @@ var _screens = {
 	"casier": preload("res://screens/casier/casier.tscn"),
 	"opening": preload("res://screens/opening/opening.tscn"),
 	"magasin": preload("res://screens/magasin/magasin.tscn"),
-	"extra": preload("res://screens/menu/extra.tscn")
+	"extra": preload("res://screens/menu/extra.tscn"),
+	"winter": preload("res://screens/magasin/calendrier/FunkyWinter2026/FunkyWinter2026.tscn"),
+	"tree": preload("res://screens/magasin/calendrier/FunkyWinter2026/tree.tscn")
 }
 
 
@@ -203,10 +205,10 @@ func _ready():
 	
 	UserStores.remove_card("card_08")
 	
-	print(UserStores._get_items())
-	print(UserStores._get_cards())
-	print(UserStores._get_file())
-	print(UserStores._get_stores())
+#	print(UserStores._get_items())
+#	print(UserStores._get_cards())
+#	print(UserStores._get_file())
+#	print(UserStores._get_stores())
 	
 #	UserStores.removeItemFromList("games","13062022030106texxit|harmony|Tomatorbe|Tomatorbe| | |")
 	

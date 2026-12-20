@@ -1759,9 +1759,6 @@ margin_left = -9.0
 margin_top = -838.0
 margin_right = 636.0
 margin_bottom = -94.0
-__meta__ = {
-"_edit_use_anchors_": false
-}
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="ColorRect"]
 "anims/Line change" = SubResource( 19 )

@@ -828,7 +828,7 @@ orbe_49={
 },
 "texts": {
 "desc_casier": "Fun fact : c'est la noix qui a tourner dans Coco de Dreamworks.",
-"desc_magasin": "Suicide toi",
+"desc_magasin": "NE REGARDE PAS CETTE NOIX DE COCO QUITTE C PAS ACHETABLE NORMALEMENT",
 "name": "Noix de coco",
 "texture_casier": "res://screens/board/Orbe_Coco.png",
 "texture_magasin": "res://screens/board/Orbe_Coco.png"
@@ -836,6 +836,91 @@ orbe_49={
 "values": {
 "obamium": 34,
 "size": 0.5
+}
+}
+orbe_50={
+"categories": {
+"type": "Orbe",
+"type_magasin": "orbe"
+},
+"texts": {
+"desc_casier": "Voilà ce qu'il se passe quand j'utilise un sort que je ne connais pas !",
+"desc_magasin": "REGARDE PAS CET ORBE EXISTE PAS",
+"name": "Flocon",
+"texture_casier": "res://screens/board/orbe_flocon.png",
+"texture_magasin": "res://screens/board/orbe_flocon.png"
+},
+"values": {
+"obamium": 6453,
+"size": 0
+}
+}
+orbe_51={
+"categories": {
+"type": "Orbe",
+"type_magasin": "orbe"
+},
+"texts": {
+"desc_casier": "Dernières saveurs de pezza : Commun, banane, Noël, Bob-omb, double Noël, Jaaxiis, et plus !",
+"desc_magasin": "Il s'est échapper.",
+"name": "ICE-E",
+"texture_casier": "res://screens/board/orbe_icee.png",
+"texture_magasin": "res://screens/board/orbe_icee.png"
+},
+"values": {
+"obamium": 6453,
+"size": 0
+}
+}
+orbe_52={
+"categories": {
+"type": "Orbe",
+"type_magasin": "orbe"
+},
+"texts": {
+"desc_casier": "Ce n'est pas Noël sans un conifère adapté à toute température !",
+"desc_magasin": "Lost and lost and lost girl",
+"name": "Sapin",
+"texture_casier": "res://screens/board/orbe_sapin.png",
+"texture_magasin": "res://screens/board/orbe_sapin.png"
+},
+"values": {
+"obamium": 1225,
+"size": 0
+}
+}
+orbe_53={
+"categories": {
+"type": "Orbe",
+"type_magasin": "orbe"
+},
+"texts": {
+"desc_casier": "Si vous la croquez vous perdez des pv faites gaffe",
+"desc_magasin": "Ça a l'air bon n'est-ce pas? ça mérite vos obamium hein?",
+"name": "Pain d'épice",
+"texture_casier": "res://screens/board/orbe_painepice.png",
+"texture_magasin": "res://screens/board/orbe_painepice.png"
+},
+"values": {
+"obamium": 555,
+"size": 0
+}
+}
+orbe_54={
+"categories": {
+"type": "Orbe",
+"type_magasin": "orbe"
+},
+"texts": {
+"desc_casier": "MORT A L'ENTROPIE",
+"desc_magasin": "Est ce que tu ressent des remords pour les orbes que tu achète ?",
+"name": "Orbe Kyubey",
+"texture_casier": "res://screens/board/orbe_kyubey.png",
+"texture_magasin": "res://screens/board/orbe_kyubey.png"
+},
+"values": {
+"obamium": 6597423,
+"size": 0
 }
 }
 skin_1={
@@ -1561,7 +1646,7 @@ skin_43={
 "type_magasin": "skinOrbe"
 },
 "texts": {
-"desc_casier": "Une orbe invisible.",
+"desc_casier": "Un skin invisible.",
 "desc_magasin": "Pend toi",
 "name": ":lovide:",
 "texture_casier": "",
@@ -1570,6 +1655,57 @@ skin_43={
 "values": {
 "obamium": 34,
 "size": 0.5
+}
+}
+skin_44={
+"categories": {
+"type": "Skin d'orbe",
+"type_magasin": "skinOrbe"
+},
+"texts": {
+"desc_casier": "Quelle drôle d'idée, se déguiser en animal",
+"desc_magasin": "Où... Où suis-je ? Bonjour...? Quelqu'un...? Est-ce... est-ce qu'il y a quelqu'un...? Quelqu'un !? Est-ce que quelqu'un m'entend !? ... C'est sombre. Il fait si sombre ici. Quelqu'un, qui que ce soit, si vous m'entendez... Dites quelque chose... par pitié...",
+"name": "Bois",
+"texture_casier": "res://screens/board/Orbe/Skin/Bois.png",
+"texture_magasin": "res://screens/casier/icon/skin/skin_bois.png"
+},
+"values": {
+"obamium": 1225,
+"size": 0
+}
+}
+skin_45={
+"categories": {
+"type": "Skin d'orbe",
+"type_magasin": "skinOrbe"
+},
+"texts": {
+"desc_casier": "Le plus beau des cadeaux est parfois tout simplement un bonnet rouge",
+"desc_magasin": "Où... Où suis-je ? Bonjour...? Quelqu'un...? Est-ce... est-ce qu'il y a quelqu'un...? Quelqu'un !? Est-ce que quelqu'un m'entend !? ... C'est sombre. Il fait si sombre ici. Quelqu'un, qui que ce soit, si vous m'entendez... Dites quelque chose... par pitié...",
+"name": "Bonnet de noel",
+"texture_casier": "res://screens/board/Orbe/Skin/Bonet.png",
+"texture_magasin": "res://screens/casier/icon/skin/skin_bonet.png"
+},
+"values": {
+"obamium": 1225,
+"size": 0
+}
+}
+skin_46={
+"categories": {
+"type": "Skin d'orbe",
+"type_magasin": "skinOrbe"
+},
+"texts": {
+"desc_casier": "Allez quand même vérifier si vous êtes pas diabétique après",
+"desc_magasin": "Trop mignon un max de sucre pour avoir un joli mal de ventre",
+"name": "Sucre d'orbe",
+"texture_casier": "res://screens/board/Orbe/Skin/SucreOrbe.png",
+"texture_magasin": "res://screens/casier/icon/skin/skin_sucreorbe.png"
+},
+"values": {
+"obamium": 525,
+"size": 0
 }
 }
 arene_1={
@@ -2400,6 +2536,178 @@ arene_48={
 "values": {
 "obamium": 27,
 "size": 0.5
+}
+}
+arene_49={
+"categories": {
+"type": "Arène",
+"type_magasin": "arena"
+},
+"texts": {
+"desc_casier": "Il faut voir ça une fois dans sa vie, sauf si on est aveugle, dans ce cas là pas besoin
+",
+"desc_magasin": "Il n'y a pas une arène ici.",
+"name": "Neige",
+"texture_casier": "res://screens/board/Arena/arene_neige.png",
+"texture_magasin": "res://screens/casier/icon/arena/arene_neige.png"
+},
+"values": {
+"obamium": 6453,
+"size": 0
+}
+}
+arene_50={
+"categories": {
+"type": "Arène",
+"type_magasin": "arena"
+},
+"texts": {
+"desc_casier": "En espérant que Zohran Mamdani pourra planter des arbres à Barbecue Island
+",
+"desc_magasin": "Les united states of america ont décidé de fêter Noël avec nous",
+"name": "Sapin de New York",
+"texture_casier": "res://screens/board/Arena/arene_sapin.png",
+"texture_magasin": "res://screens/casier/icon/arena/arene_sapin.png"
+},
+"values": {
+"obamium": 225,
+"size": 0
+}
+}
+arene_51={
+"categories": {
+"type": "Arène",
+"type_magasin": "arena"
+},
+"texts": {
+"desc_casier": "Il est dit qu'on peut voir son reflet dedans",
+"desc_magasin": "Attention ça coupe ces trucs",
+"name": "Glace",
+"texture_casier": "res://screens/board/Arena/arene_glace.png",
+"texture_magasin": "res://screens/casier/icon/arena/arene_glace.png"
+},
+"values": {
+"obamium": 211,
+"size": 0
+}
+}
+arene_52={
+"categories": {
+"type": "Arène",
+"type_magasin": "arena"
+},
+"texts": {
+"desc_casier": "Ne mettez pas la main dedans attention ! non je déconne c'est pas un vrai feu de camp",
+"desc_magasin": "C'est tellement cozy j'aime bcp",
+"name": "Feu de camp",
+"texture_casier": "res://screens/board/Arena/feu_camp/feudecamp_1.jpg",
+"texture_magasin": "res://screens/casier/icon/arena/arene_feudecamp.png"
+},
+"values": {
+"obamium": 6597423,
+"size": 0
+}
+}
+arene_53={
+"categories": {
+"type": "Arène",
+"type_magasin": "arena"
+},
+"texts": {
+"desc_casier": "Gardevoir SHINY ultralove",
+"desc_magasin": "Ne demandez pas pourquoi elle est bleue",
+"name": "Gardevoir",
+"texture_casier": "res://screens/board/Arena/arena_gardevoir.png",
+"texture_magasin": "res://screens/casier/icon/arena/arene_gardevoir.png"
+},
+"values": {
+"obamium": 282,
+"size": 0.4
+}
+}
+arene_54={
+"categories": {
+"type": "Arène",
+"type_magasin": "arena"
+},
+"texts": {
+"desc_casier": "Vous ferez gaffe je crois que Jim Carrey vous pourchasse",
+"desc_magasin": "Sonic et Tails en avant pour une super aventure !",
+"name": "Sonic film",
+"texture_casier": "res://screens/board/Arena/arena_sonicfilm.png",
+"texture_magasin": "res://screens/casier/icon/arena/arene_sonicfilm.png"
+},
+"values": {
+"obamium": 300,
+"size": 0.4
+}
+}
+arene_55={
+"categories": {
+"type": "Arène",
+"type_magasin": "arena"
+},
+"texts": {
+"desc_casier": "Bro est légèrement énervé",
+"desc_magasin": "Ah oui il est vraiment gros en fait",
+"name": "Bowser",
+"texture_casier": "res://screens/board/Arena/arene_bower_fury.png",
+"texture_magasin": "res://screens/casier/icon/arena/arene_bowser_fury.png"
+},
+"values": {
+"obamium": 350,
+"size": 0.4
+}
+}
+arene_56={
+"categories": {
+"type": "Arène",
+"type_magasin": "arena"
+},
+"texts": {
+"desc_casier": "Qui l'eut cru, le dieu des Pokémon est super moche",
+"desc_magasin": "Vous ne saurez pas ce qu'on a dû faire pour obtenir cette arène",
+"name": "Arceus",
+"texture_casier": "res://screens/board/Arena/arene_arceus.png",
+"texture_magasin": "res://screens/casier/icon/arena/arene_arceus.png"
+},
+"values": {
+"obamium": 493,
+"size": 0.4
+}
+}
+arene_57={
+"categories": {
+"type": "Arène",
+"type_magasin": "arena"
+},
+"texts": {
+"desc_casier": "Quel joli domaine, j'esprèe que rien de mal ne lui arrivera",
+"desc_magasin": "Le domaine Zora de nuit brille des merveilleuses lumières bleues",
+"name": "Domaine Zora",
+"texture_casier": "res://screens/board/Arena/arene_domaine_zora.png",
+"texture_magasin": "res://screens/casier/icon/arena/arene_domaine_zora.png"
+},
+"values": {
+"obamium": 340,
+"size": 0.4
+}
+}
+arene_58={
+"categories": {
+"type": "Arène",
+"type_magasin": "arena"
+},
+"texts": {
+"desc_casier": "KYUBEYYYYYYY",
+"desc_magasin": "Si tu veut sacrifier tes obamiums pour sauver l'univers, achète cet arène",
+"name": "Arene Kyubey",
+"texture_casier": "res://screens/board/Arena/arena_kyubey.png",
+"texture_magasin": "res://screens/casier/icon/arena/arene_kyubey.png"
+},
+"values": {
+"obamium": 6597423,
+"size": 0.4
 }
 }
 emote_1={
@@ -3505,6 +3813,159 @@ emote_65={
 },
 "values": {
 "obamium": 350,
+"size": 0.4
+}
+}
+emote_66={
+"categories": {
+"type": "Emote",
+"type_magasin": "emote"
+},
+"texts": {
+"desc_casier": "Pas trop important, pas trop inimportant.",
+"desc_magasin": "Il n'y a pas un oeuf ici.",
+"name": "oeuf",
+"texture_casier": "res://screens/board/Emote/emote_sapin.png",
+"texture_magasin": "res://screens/board/Emote/emote/emote_sapin.png"
+},
+"values": {
+"obamium": 66,
+"size": 0
+}
+}
+emote_67={
+"categories": {
+"type": "Emote",
+"type_magasin": "emote"
+},
+"texts": {
+"desc_casier": "Préparez vous a contrôller la voie lactée.",
+"desc_magasin": "Je rêve d'un noël blanc, tout comme ceux d'autrefois.",
+"name": "Goon God",
+"texture_casier": "res://screens/board/Emote/emote_goon.png",
+"texture_magasin": "res://screens/board/Emote/emote/emote_goon.png"
+},
+"values": {
+"obamium": 369,
+"size": 0.4
+}
+}
+emote_68={
+"categories": {
+"type": "Emote",
+"type_magasin": "emote"
+},
+"texts": {
+"desc_casier": "Et soyez sages les enfants !",
+"desc_magasin": "Vous méritez du charbon si vous voyez ça",
+"name": "Ho Ho Ho",
+"texture_casier": "res://screens/board/Emote/emote_hohoho.png",
+"texture_magasin": "res://screens/board/Emote/emote/emote_hohoho.png"
+},
+"values": {
+"obamium": 250,
+"size": 0
+}
+}
+emote_69={
+"categories": {
+"type": "Emote",
+"type_magasin": "emote"
+},
+"texts": {
+"desc_casier": "Les paroles sont obscènes mais heureusement personne ne parle portugais",
+"desc_magasin": "Cape vers le brésil ! Dégagez de chez moi ! HOUST ! achetez pas ça ! c'est impossible !",
+"name": "Jingle Bell",
+"texture_casier": "res://screens/board/Emote/emote_jinglebell.png",
+"texture_magasin": "res://screens/board/Emote/emote/emote_jinglebell.png"
+},
+"values": {
+"obamium": 250,
+"size": 0
+}
+}
+emote_70={
+"categories": {
+"type": "Emote",
+"type_magasin": "emote"
+},
+"texts": {
+"desc_casier": "À utiliser quand vos efforts ne payent pas et que vous sentez que vous vous faites écrouler sous le poids des funky cards",
+"desc_magasin": "Je sais pas jusqu'où il va mais ça risque de prendre un moment...",
+"name": "Sisyphe",
+"texture_casier": "res://screens/board/Emote/emote_sisyphe.png",
+"texture_magasin": "res://screens/board/Emote/emote/emote_sisyphe.png"
+},
+"values": {
+"obamium": 250,
+"size": 0.4
+}
+}
+emote_71={
+"categories": {
+"type": "Emote",
+"type_magasin": "emote"
+},
+"texts": {
+"desc_casier": "Ça peut vouloir dire beaucoup de choses, mais surtout AU TRAVAIL",
+"desc_magasin": "On remercie Dekeskui pour sa qualité de doublage interstellaire",
+"name": "Grand schtroumpf",
+"texture_casier": "res://screens/board/Emote/emote_schtroumpf.png",
+"texture_magasin": "res://screens/board/Emote/emote/emote_schtroumpf.png"
+},
+"values": {
+"obamium": 250,
+"size": 0.4
+}
+}
+emote_72={
+"categories": {
+"type": "Emote",
+"type_magasin": "emote"
+},
+"texts": {
+"desc_casier": "À utiliser si votre adversaire a bossé toute la nuit",
+"desc_magasin": "Il y a un élève à recadrer dans cette classe et c'est Pierre Niney",
+"name": "Ding dong Bramsi",
+"texture_casier": "res://screens/board/Emote/emote_bramsi.png",
+"texture_magasin": "res://screens/board/Emote/emote/emote_bramsi.png"
+},
+"values": {
+"obamium": 250,
+"size": 0.4
+}
+}
+emote_73={
+"categories": {
+"type": "Emote",
+"type_magasin": "emote"
+},
+"texts": {
+"desc_casier": "Avant cela, je dois m'occuper d'eux.",
+"desc_magasin": "Qu'est ce que tu regarde ici ????",
+"name": "Credens Justitiam",
+"texture_casier": "res://screens/board/Emote/emote_mami.png",
+"texture_magasin": "res://screens/board/Emote/emote/emote_mami.png"
+},
+"values": {
+"obamium": 6597423,
+"size": 0.4
+}
+}
+emote_74={
+"categories": {
+"type": "Emote",
+"type_magasin": "emote"
+},
+"texts": {
+"desc_casier": "J'adore les écureuils mtn",
+"desc_magasin": "Pourquoi tu regarde ça, va repousser l'entropie a la place",
+"name": "Emote Kyubey",
+"texture_casier": "res://screens/board/Emote/emote_kyubey.png",
+"texture_magasin": "res://screens/board/Emote/emote/emote_kyubey.png"
+},
+"values": {
+"obamium": 6597423,
 "size": 0.4
 }
 }

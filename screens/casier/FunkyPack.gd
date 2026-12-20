@@ -108,6 +108,11 @@ func setUp(title):
 		desc = "Qu'attendez vous pour ouvrir ce pack qui vous réserve tant de surprises ?..."
 		$FunkyPack.texture_normal = load("res://screens/casier/UpdatePackGlowie.png")
 		
+	if title == "Funky Pack 1.1.1":
+		type = "Funky Pack"
+		desc = "Qu'attendez vous pour ouvrir ce pack qui vous réserve tant de surprises ?..."
+		$FunkyPack.texture_normal = load("res://screens/casier/FunkyPackGlowie1.1.1.png")
+		
 	if title == "Orbama":
 		$Obamasphere.visible = true
 		
@@ -209,6 +214,7 @@ func valid():
 		for i in Global.dataBaseCosmetics:
 			if i.get_text("name") == nom:
 				UserStores.set_item("saveOrbe", int(str(i.id).lstrip("orbe_")))
+				print(int(str(i.id).lstrip("orbe_")))
 #		match nom:
 #			"Orbe Rouge":
 #				UserStores.set_item("saveOrbe", 1)

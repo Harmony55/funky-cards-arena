@@ -126,9 +126,6 @@ margin_bottom = 722.0
 texture = ExtResource( 1 )
 expand = true
 stretch_mode = 1
-__meta__ = {
-"_edit_use_anchors_": false
-}
 
 [node name="Prix" type="Label" parent="."]
 margin_left = 322.0
@@ -175,9 +172,6 @@ margin_right = 1015.0
 margin_bottom = 492.0
 custom_fonts/normal_font = SubResource( 4 )
 text = "Description : Avec ses packs, vous pourrez peut être trouver des cartes cool, mais peut être pas ça reste du pif, unpe comme les NFT sauf que dans ce cas la ça ne coute pas du vrais argent, mais seulement de l'obamium, par contre #sex-admin incorporated ne promet aucun retour sur investissement en argent réel ou fictif baser sur l'achat d'un Funky Pack, même si trouver des cartes rares peut vous permettre de gagner plus d'obamium lors de vos games."
-__meta__ = {
-"_edit_use_anchors_": false
-}
 
 [node name="Button" type="TextureButton" parent="."]
 margin_left = 803.0
@@ -225,7 +219,6 @@ __meta__ = {
 position = Vector2( 281, 538 )
 scale = Vector2( 0.2, 0.2 )
 frames = SubResource( 2 )
-frame = 9
 playing = true
 
 [node name="Sprite" type="Sprite" parent="."]
@@ -264,7 +257,6 @@ visible = false
 position = Vector2( 413, 355 )
 scale = Vector2( 0.35, 0.35 )
 frames = SubResource( 5 )
-frame = 9
 playing = true
 
 [node name="EmoteSound" type="AudioStreamPlayer" parent="."]

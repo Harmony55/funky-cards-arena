@@ -791,7 +791,6 @@ visible = false
 position = Vector2( 1013, 62 )
 scale = Vector2( 0.15, 0.15 )
 frames = SubResource( 24 )
-frame = 9
 playing = true
 
 [node name="Ban" type="TextureRect" parent="."]

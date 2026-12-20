@@ -1013,7 +1013,7 @@ card_48={
 },
 "values": {
 "attack": 3,
-"def": 2,
+"def": 1,
 "hp": 2,
 "mana": 5,
 "tempAtk": 0,
@@ -1057,7 +1057,7 @@ card_50={
 },
 "values": {
 "attack": 4,
-"hp": 3,
+"hp": 2,
 "mana": 3,
 "tempAtk": 0,
 "tempDef": 0,
@@ -1961,7 +1961,7 @@ card_92={
 "reac": "/"
 },
 "values": {
-"attack": 2,
+"attack": 1,
 "def": 1,
 "hp": 2,
 "mana": 2,
@@ -3073,20 +3073,17 @@ card_023={
 card_024={
 "categories": {
 "class": "sort",
-"creature_type": "pokemon",
-"rarity": "ultra_rare"
+"creature_type": "null",
+"rarity": "commun"
 },
 "texts": {
-"desc": "Inverse l'ordre d'attaque pendant 3 tours. Réutiliser ce sort annule l'effet.",
-"name": "CT 92 - Distorsion"
+"desc": "Donne -1/4",
+"name": "Banane Glissante"
 },
 "values": {
-"mana": 1,
-"tempAtk": 0,
-"tempDef": 0,
-"tempHp": 0,
+"mana": 2,
 "timer": 0,
-"vague": 12
+"vague": 14
 }
 }
 card_025={
@@ -3119,7 +3116,7 @@ card_026={
 "name": "Objet Choix"
 },
 "values": {
-"mana": 3,
+"mana": 2,
 "tempAtk": 0,
 "tempDef": 0,
 "tempHp": 0,
@@ -3168,20 +3165,20 @@ card_028={
 card_029={
 "categories": {
 "class": "sort",
-"creature_type": "null",
-"rarity": "commun"
+"creature_type": "pokemon",
+"rarity": "ultra_rare"
 },
 "texts": {
-"desc": "Donne -1/4",
-"name": "Banane Glissante"
+"desc": "Inverse l'ordre d'attaque pendant 3 tours. Réutiliser ce sort annule l'effet.",
+"name": "CT 92 - Distorsion"
 },
 "values": {
-"mana": 2,
+"mana": 1,
 "tempAtk": 0,
 "tempDef": 0,
 "tempHp": 0,
 "timer": 0,
-"vague": 14
+"vague": 12
 }
 }
 card_030={

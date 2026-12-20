@@ -214,7 +214,6 @@ visible = false
 position = Vector2( 520, 475 )
 scale = Vector2( 0.8, 0.8 )
 frames = SubResource( 2 )
-frame = 27
 playing = true
 
 [node name="Tuba" type="Sprite" parent="."]

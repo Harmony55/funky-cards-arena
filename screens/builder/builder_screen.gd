@@ -67,6 +67,8 @@ func _ready() -> void:
 	if starting.size() == 0:
 		$Bande/Empty.visible = true
 	
+	starting = sort_cards(starting)
+	
 	_store.populate(db, starting)
 	_container.set_store(_store)
 	_apply_filters()
@@ -104,6 +106,28 @@ func _ready() -> void:
 	
 #	$BuilderLayout/LibraryBg/LibraryScroll/LibraryContainer/DropArea/Cards.rect_scale = Vector2(0.7, 0.7)
 
+func sort_cards(cards: Array) -> Array:
+	var sorted_cards = cards.duplicate()
+	sorted_cards.sort_custom(self, "compare_cards")
+	return sorted_cards
+
+
+func compare_cards(a: String, b: String) -> bool:
+	var num_str_a = a.substr(a.find_last("_") + 1)
+	var num_str_b = b.substr(b.find_last("_") + 1)
+
+	var a_is_spell = num_str_a.begins_with("0")
+	var b_is_spell = num_str_b.begins_with("0")
+	
+	if a_is_spell != b_is_spell:
+		return not a_is_spell
+	
+	var num_a = num_str_a.to_int()
+	var num_b = num_str_b.to_int()
+	if num_a != num_b:
+		return num_a < num_b
+	
+	return num_str_a.length() < num_str_b.length()
 
 func _apply_filters() -> void:
 	var from: Array = [""]

@@ -44,7 +44,6 @@ func setUp(sprite, price, rare, nom, desc, size, type):
 		if UserStores._get_items().has(type):
 			if UserStores._get_items()[type].has(nom):
 				$Button.disabled = true
-	print(UserStores._get_items())
 	if nom == "Orbama":
 		$Obamasphere.visible = true
 		$Sprite.visible = false
@@ -53,11 +52,11 @@ func setUp(sprite, price, rare, nom, desc, size, type):
 		
 	if title == "Funky Pack 1.1" and not UserStores._get_items().has("has11"):
 		$Prix.text = "0"
-		
+	
+	if title == "Funky Pack 1.1.1" and not UserStores._get_items().has("has111"):
+		$Prix.text = "0"
 
 func _on_Button_pressed():
-	print(cat)
-	print(title)
 	if title == "Funky Pack 1.1" and not UserStores._get_items().has("has11"):
 		UserStores.save_item("has11",1)
 		UserStores.save_item(title,1)
@@ -66,6 +65,15 @@ func _on_Button_pressed():
 			add_child(confeti)
 		$Trumpet.play()
 		$Prix.text = "300"
+		return
+	if title == "Funky Pack 1.1.1" and not UserStores._get_items().has("has111"):
+		UserStores.save_item("has111",1)
+		UserStores.save_item(title,1)
+		for i in range(0,4):
+			var confeti = load("res://confeti/fake_confetti_particles.tscn").instance()
+			add_child(confeti)
+		$Trumpet.play()
+		$Prix.text = "650"
 		return
 	if UserStores._get_items()["obamium"] > prix-1:
 		UserStores.save_item("obamium",prix*-1)
@@ -78,6 +86,7 @@ func _on_Button_pressed():
 		if cat == "pack":
 			UserStores.save_item(title,1)
 		else:
+			print("Vous avez acheter : "+title+"|"+cat)
 			UserStores.save_object(cat,title)
 			if UserStores._get_items()[cat].has(title):
 				$Button.disabled = true

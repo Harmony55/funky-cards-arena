@@ -1,4 +1,4 @@
-[gd_scene load_steps=148 format=2]
+[gd_scene load_steps=304 format=2]
 
 [ext_resource path="res://screens/board/board_screen.gd" type="Script" id=1]
 [ext_resource path="res://widgets/small_button/small_button.tscn" type="PackedScene" id=2]
@@ -21,14 +21,14 @@
 [ext_resource path="res://screens/board/EmoteBarre.png" type="Texture" id=19]
 [ext_resource path="res://audio/Effect/spawn-sound.wav" type="AudioStream" id=20]
 [ext_resource path="res://audio/Effect/draw1.wav" type="AudioStream" id=21]
-[ext_resource path="res://widgets/menu_button/prochain_tour_normal.png" type="Texture" id=22]
-[ext_resource path="res://widgets/menu_button/prochain_tour_clicked.png" type="Texture" id=23]
-[ext_resource path="res://widgets/menu_button/prochain_tour_disabled.png" type="Texture" id=24]
+[ext_resource path="res://widgets/menu_button/prochainTourNormal.png" type="Texture" id=22]
+[ext_resource path="res://widgets/menu_button/piocherNormal.png" type="Texture" id=23]
+[ext_resource path="res://widgets/menu_button/piocherClicked.png" type="Texture" id=24]
 [ext_resource path="res://widgets/menu_button/quitter_pressed.png" type="Texture" id=25]
-[ext_resource path="res://widgets/menu_button/pioche_normal.png" type="Texture" id=26]
+[ext_resource path="res://screens/board/hud/votreAttaque.png" type="Texture" id=26]
 [ext_resource path="res://widgets/menu_button/quitter_base.png" type="Texture" id=27]
-[ext_resource path="res://widgets/menu_button/pioche_pressed.png" type="Texture" id=28]
-[ext_resource path="res://widgets/menu_button/pioche_disabled.png" type="Texture" id=29]
+[ext_resource path="res://widgets/menu_button/piocherDisabled.png" type="Texture" id=28]
+[ext_resource path="res://widgets/menu_button/prochainTourDisabled.png" type="Texture" id=29]
 [ext_resource path="res://widgets/menu_button/Zeko/future.png" type="Texture" id=30]
 [ext_resource path="res://screens/board/card_slot.png" type="Texture" id=31]
 [ext_resource path="res://audio/Effect/click-sound.wav" type="AudioStream" id=32]
@@ -114,6 +114,200 @@
 [ext_resource path="res://screens/board/unit_test.gd" type="Script" id=112]
 [ext_resource path="res://screens/board/Particle/bouclier.png" type="Texture" id=113]
 [ext_resource path="res://screens/board/Particle/anti_bouclier.png" type="Texture" id=114]
+[ext_resource path="res://screens/board/hud/turnCounter.png" type="Texture" id=115]
+[ext_resource path="res://widgets/menu_button/prochainTourClicked.png" type="Texture" id=116]
+[ext_resource path="res://screens/board/hud/sens_dattaque1.png" type="Texture" id=117]
+[ext_resource path="res://screens/board/Arena/feu_camp/feudecamp_123.jpg" type="Texture" id=118]
+[ext_resource path="res://screens/board/Arena/feu_camp/feudecamp_122.jpg" type="Texture" id=119]
+[ext_resource path="res://screens/board/Arena/feu_camp/feudecamp_119.jpg" type="Texture" id=120]
+[ext_resource path="res://screens/board/Arena/feu_camp/feudecamp_120.jpg" type="Texture" id=121]
+[ext_resource path="res://screens/board/Arena/feu_camp/feudecamp_121.jpg" type="Texture" id=122]
+[ext_resource path="res://screens/board/Arena/feu_camp/feudecamp_124.jpg" type="Texture" id=123]
+[ext_resource path="res://screens/board/Arena/feu_camp/feudecamp_110.jpg" type="Texture" id=124]
+[ext_resource path="res://screens/board/Arena/feu_camp/feudecamp_106.jpg" type="Texture" id=125]
+[ext_resource path="res://screens/board/Arena/feu_camp/feudecamp_114.jpg" type="Texture" id=126]
+[ext_resource path="res://screens/board/Arena/feu_camp/feudecamp_109.jpg" type="Texture" id=127]
+[ext_resource path="res://screens/board/Arena/feu_camp/feudecamp_107.jpg" type="Texture" id=128]
+[ext_resource path="res://screens/board/Arena/feu_camp/feudecamp_105.jpg" type="Texture" id=129]
+[ext_resource path="res://screens/board/Arena/feu_camp/feudecamp_108.jpg" type="Texture" id=130]
+[ext_resource path="res://screens/board/Arena/feu_camp/feudecamp_111.jpg" type="Texture" id=131]
+[ext_resource path="res://screens/board/Arena/feu_camp/feudecamp_112.jpg" type="Texture" id=132]
+[ext_resource path="res://screens/board/Arena/feu_camp/feudecamp_113.jpg" type="Texture" id=133]
+[ext_resource path="res://screens/board/Arena/feu_camp/feudecamp_115.jpg" type="Texture" id=134]
+[ext_resource path="res://screens/board/Arena/feu_camp/feudecamp_116.jpg" type="Texture" id=135]
+[ext_resource path="res://screens/board/Arena/feu_camp/feudecamp_117.jpg" type="Texture" id=136]
+[ext_resource path="res://screens/board/Arena/feu_camp/feudecamp_118.jpg" type="Texture" id=137]
+[ext_resource path="res://screens/board/Arena/feu_camp/feudecamp_6.jpg" type="Texture" id=138]
+[ext_resource path="res://screens/board/Arena/feu_camp/feudecamp_2.jpg" type="Texture" id=139]
+[ext_resource path="res://screens/board/Arena/feu_camp/feudecamp_5.jpg" type="Texture" id=140]
+[ext_resource path="res://screens/board/Arena/feu_camp/feudecamp_1.jpg" type="Texture" id=141]
+[ext_resource path="res://screens/board/Arena/feu_camp/feudecamp_3.jpg" type="Texture" id=142]
+[ext_resource path="res://screens/board/Arena/feu_camp/feudecamp_25.jpg" type="Texture" id=143]
+[ext_resource path="res://screens/board/Arena/feu_camp/feudecamp_4.jpg" type="Texture" id=144]
+[ext_resource path="res://screens/board/Arena/feu_camp/feudecamp_8.jpg" type="Texture" id=145]
+[ext_resource path="res://screens/board/Arena/feu_camp/feudecamp_10.jpg" type="Texture" id=146]
+[ext_resource path="res://screens/board/Arena/feu_camp/feudecamp_7.jpg" type="Texture" id=147]
+[ext_resource path="res://screens/board/Arena/feu_camp/feudecamp_11.jpg" type="Texture" id=148]
+[ext_resource path="res://screens/board/Arena/feu_camp/feudecamp_13.jpg" type="Texture" id=149]
+[ext_resource path="res://screens/board/Arena/feu_camp/feudecamp_16.jpg" type="Texture" id=150]
+[ext_resource path="res://screens/board/Arena/feu_camp/feudecamp_17.jpg" type="Texture" id=151]
+[ext_resource path="res://screens/board/Arena/feu_camp/feudecamp_19.jpg" type="Texture" id=152]
+[ext_resource path="res://screens/board/Arena/feu_camp/feudecamp_18.jpg" type="Texture" id=153]
+[ext_resource path="res://screens/board/Arena/feu_camp/feudecamp_20.jpg" type="Texture" id=154]
+[ext_resource path="res://screens/board/Arena/feu_camp/feudecamp_21.jpg" type="Texture" id=155]
+[ext_resource path="res://screens/board/Arena/feu_camp/feudecamp_12.jpg" type="Texture" id=156]
+[ext_resource path="res://screens/board/Arena/feu_camp/feudecamp_22.jpg" type="Texture" id=157]
+[ext_resource path="res://screens/board/Arena/feu_camp/feudecamp_15.jpg" type="Texture" id=158]
+[ext_resource path="res://screens/board/Arena/feu_camp/feudecamp_9.jpg" type="Texture" id=159]
+[ext_resource path="res://screens/board/Arena/feu_camp/feudecamp_14.jpg" type="Texture" id=160]
+[ext_resource path="res://screens/board/Arena/feu_camp/feudecamp_23.jpg" type="Texture" id=161]
+[ext_resource path="res://screens/board/Arena/feu_camp/feudecamp_24.jpg" type="Texture" id=162]
+[ext_resource path="res://screens/board/Arena/feu_camp/feudecamp_26.jpg" type="Texture" id=163]
+[ext_resource path="res://screens/board/Arena/feu_camp/feudecamp_27.jpg" type="Texture" id=164]
+[ext_resource path="res://screens/board/Arena/feu_camp/feudecamp_63.jpg" type="Texture" id=165]
+[ext_resource path="res://screens/board/Arena/feu_camp/feudecamp_48.jpg" type="Texture" id=166]
+[ext_resource path="res://screens/board/Arena/feu_camp/feudecamp_32.jpg" type="Texture" id=167]
+[ext_resource path="res://screens/board/Arena/feu_camp/feudecamp_28.jpg" type="Texture" id=168]
+[ext_resource path="res://screens/board/Arena/feu_camp/feudecamp_34.jpg" type="Texture" id=169]
+[ext_resource path="res://screens/board/Arena/feu_camp/feudecamp_35.jpg" type="Texture" id=170]
+[ext_resource path="res://screens/board/Arena/feu_camp/feudecamp_40.jpg" type="Texture" id=171]
+[ext_resource path="res://screens/board/Arena/feu_camp/feudecamp_42.jpg" type="Texture" id=172]
+[ext_resource path="res://screens/board/Arena/feu_camp/feudecamp_37.jpg" type="Texture" id=173]
+[ext_resource path="res://screens/board/Arena/feu_camp/feudecamp_47.jpg" type="Texture" id=174]
+[ext_resource path="res://screens/board/Arena/feu_camp/feudecamp_38.jpg" type="Texture" id=175]
+[ext_resource path="res://screens/board/Arena/feu_camp/feudecamp_54.jpg" type="Texture" id=176]
+[ext_resource path="res://screens/board/Arena/feu_camp/feudecamp_44.jpg" type="Texture" id=177]
+[ext_resource path="res://screens/board/Arena/feu_camp/feudecamp_31.jpg" type="Texture" id=178]
+[ext_resource path="res://screens/board/Arena/feu_camp/feudecamp_39.jpg" type="Texture" id=179]
+[ext_resource path="res://screens/board/Arena/feu_camp/feudecamp_46.jpg" type="Texture" id=180]
+[ext_resource path="res://screens/board/Arena/feu_camp/feudecamp_52.jpg" type="Texture" id=181]
+[ext_resource path="res://screens/board/Arena/feu_camp/feudecamp_53.jpg" type="Texture" id=182]
+[ext_resource path="res://screens/board/Arena/feu_camp/feudecamp_50.jpg" type="Texture" id=183]
+[ext_resource path="res://screens/board/Arena/feu_camp/feudecamp_56.jpg" type="Texture" id=184]
+[ext_resource path="res://screens/board/Arena/feu_camp/feudecamp_45.jpg" type="Texture" id=185]
+[ext_resource path="res://screens/board/Arena/feu_camp/feudecamp_49.jpg" type="Texture" id=186]
+[ext_resource path="res://screens/board/Arena/feu_camp/feudecamp_51.jpg" type="Texture" id=187]
+[ext_resource path="res://screens/board/Arena/feu_camp/feudecamp_36.jpg" type="Texture" id=188]
+[ext_resource path="res://screens/board/Arena/feu_camp/feudecamp_41.jpg" type="Texture" id=189]
+[ext_resource path="res://screens/board/Arena/feu_camp/feudecamp_55.jpg" type="Texture" id=190]
+[ext_resource path="res://screens/board/Arena/feu_camp/feudecamp_57.jpg" type="Texture" id=191]
+[ext_resource path="res://screens/board/Arena/feu_camp/feudecamp_58.jpg" type="Texture" id=192]
+[ext_resource path="res://screens/board/Arena/feu_camp/feudecamp_59.jpg" type="Texture" id=193]
+[ext_resource path="res://screens/board/Arena/feu_camp/feudecamp_43.jpg" type="Texture" id=194]
+[ext_resource path="res://screens/board/Arena/feu_camp/feudecamp_60.jpg" type="Texture" id=195]
+[ext_resource path="res://screens/board/Arena/feu_camp/feudecamp_62.jpg" type="Texture" id=196]
+[ext_resource path="res://screens/board/Arena/feu_camp/feudecamp_30.jpg" type="Texture" id=197]
+[ext_resource path="res://screens/board/Arena/feu_camp/feudecamp_29.jpg" type="Texture" id=198]
+[ext_resource path="res://screens/board/Arena/feu_camp/feudecamp_33.jpg" type="Texture" id=199]
+[ext_resource path="res://screens/board/Arena/feu_camp/feudecamp_61.jpg" type="Texture" id=200]
+[ext_resource path="res://screens/board/Arena/feu_camp/feudecamp_64.jpg" type="Texture" id=201]
+[ext_resource path="res://screens/board/Arena/feu_camp/feudecamp_69.jpg" type="Texture" id=202]
+[ext_resource path="res://screens/board/Arena/feu_camp/feudecamp_71.jpg" type="Texture" id=203]
+[ext_resource path="res://screens/board/Arena/feu_camp/feudecamp_75.jpg" type="Texture" id=204]
+[ext_resource path="res://screens/board/Arena/feu_camp/feudecamp_76.jpg" type="Texture" id=205]
+[ext_resource path="res://screens/board/Arena/feu_camp/feudecamp_79.jpg" type="Texture" id=206]
+[ext_resource path="res://screens/board/Arena/feu_camp/feudecamp_68.jpg" type="Texture" id=207]
+[ext_resource path="res://screens/board/Arena/feu_camp/feudecamp_73.jpg" type="Texture" id=208]
+[ext_resource path="res://screens/board/Arena/feu_camp/feudecamp_77.jpg" type="Texture" id=209]
+[ext_resource path="res://screens/board/Arena/feu_camp/feudecamp_80.jpg" type="Texture" id=210]
+[ext_resource path="res://screens/board/Arena/feu_camp/feudecamp_81.jpg" type="Texture" id=211]
+[ext_resource path="res://screens/board/Arena/feu_camp/feudecamp_86.jpg" type="Texture" id=212]
+[ext_resource path="res://screens/board/Arena/feu_camp/feudecamp_88.jpg" type="Texture" id=213]
+[ext_resource path="res://screens/board/Arena/feu_camp/feudecamp_89.jpg" type="Texture" id=214]
+[ext_resource path="res://screens/board/Arena/feu_camp/feudecamp_90.jpg" type="Texture" id=215]
+[ext_resource path="res://screens/board/Arena/feu_camp/feudecamp_82.jpg" type="Texture" id=216]
+[ext_resource path="res://screens/board/Arena/feu_camp/feudecamp_91.jpg" type="Texture" id=217]
+[ext_resource path="res://screens/board/Arena/feu_camp/feudecamp_67.jpg" type="Texture" id=218]
+[ext_resource path="res://screens/board/Arena/feu_camp/feudecamp_70.jpg" type="Texture" id=219]
+[ext_resource path="res://screens/board/Arena/feu_camp/feudecamp_66.jpg" type="Texture" id=220]
+[ext_resource path="res://screens/board/Arena/feu_camp/feudecamp_78.jpg" type="Texture" id=221]
+[ext_resource path="res://screens/board/Arena/feu_camp/feudecamp_85.jpg" type="Texture" id=222]
+[ext_resource path="res://screens/board/Arena/feu_camp/feudecamp_74.jpg" type="Texture" id=223]
+[ext_resource path="res://screens/board/Arena/feu_camp/feudecamp_65.jpg" type="Texture" id=224]
+[ext_resource path="res://screens/board/Arena/feu_camp/feudecamp_83.jpg" type="Texture" id=225]
+[ext_resource path="res://screens/board/Arena/feu_camp/feudecamp_84.jpg" type="Texture" id=226]
+[ext_resource path="res://screens/board/Arena/feu_camp/feudecamp_72.jpg" type="Texture" id=227]
+[ext_resource path="res://screens/board/Arena/feu_camp/feudecamp_87.jpg" type="Texture" id=228]
+[ext_resource path="res://screens/board/Arena/feu_camp/feudecamp_93.jpg" type="Texture" id=229]
+[ext_resource path="res://screens/board/Arena/feu_camp/feudecamp_97.jpg" type="Texture" id=230]
+[ext_resource path="res://screens/board/Arena/feu_camp/feudecamp_99.jpg" type="Texture" id=231]
+[ext_resource path="res://screens/board/Arena/feu_camp/feudecamp_103.jpg" type="Texture" id=232]
+[ext_resource path="res://screens/board/Arena/feu_camp/feudecamp_98.jpg" type="Texture" id=233]
+[ext_resource path="res://screens/board/Arena/feu_camp/feudecamp_95.jpg" type="Texture" id=234]
+[ext_resource path="res://screens/board/Arena/feu_camp/feudecamp_101.jpg" type="Texture" id=235]
+[ext_resource path="res://screens/board/Arena/feu_camp/feudecamp_96.jpg" type="Texture" id=236]
+[ext_resource path="res://screens/board/Arena/feu_camp/feudecamp_102.jpg" type="Texture" id=237]
+[ext_resource path="res://screens/board/Arena/feu_camp/feudecamp_100.jpg" type="Texture" id=238]
+[ext_resource path="res://screens/board/Arena/feu_camp/feudecamp_104.jpg" type="Texture" id=239]
+[ext_resource path="res://screens/board/Arena/feu_camp/feudecamp_92.jpg" type="Texture" id=240]
+[ext_resource path="res://screens/board/Arena/feu_camp/feudecamp_94.jpg" type="Texture" id=241]
+[ext_resource path="res://screens/board/Arena/feu_camp/feudecamp_129.jpg" type="Texture" id=242]
+[ext_resource path="res://screens/board/Arena/feu_camp/feudecamp_135.jpg" type="Texture" id=243]
+[ext_resource path="res://screens/board/Arena/feu_camp/feudecamp_145.jpg" type="Texture" id=244]
+[ext_resource path="res://screens/board/Arena/feu_camp/feudecamp_128.jpg" type="Texture" id=245]
+[ext_resource path="res://screens/board/Arena/feu_camp/feudecamp_130.jpg" type="Texture" id=246]
+[ext_resource path="res://screens/board/Arena/feu_camp/feudecamp_131.jpg" type="Texture" id=247]
+[ext_resource path="res://screens/board/Arena/feu_camp/feudecamp_134.jpg" type="Texture" id=248]
+[ext_resource path="res://screens/board/Arena/feu_camp/feudecamp_147.jpg" type="Texture" id=249]
+[ext_resource path="res://screens/board/Arena/feu_camp/feudecamp_133.jpg" type="Texture" id=250]
+[ext_resource path="res://screens/board/Arena/feu_camp/feudecamp_140.jpg" type="Texture" id=251]
+[ext_resource path="res://screens/board/Arena/feu_camp/feudecamp_141.jpg" type="Texture" id=252]
+[ext_resource path="res://screens/board/Arena/feu_camp/feudecamp_148.jpg" type="Texture" id=253]
+[ext_resource path="res://screens/board/Arena/feu_camp/feudecamp_126.jpg" type="Texture" id=254]
+[ext_resource path="res://screens/board/Arena/feu_camp/feudecamp_125.jpg" type="Texture" id=255]
+[ext_resource path="res://screens/board/Arena/feu_camp/feudecamp_127.jpg" type="Texture" id=256]
+[ext_resource path="res://screens/board/Arena/feu_camp/feudecamp_136.jpg" type="Texture" id=257]
+[ext_resource path="res://screens/board/Arena/feu_camp/feudecamp_132.jpg" type="Texture" id=258]
+[ext_resource path="res://screens/board/Arena/feu_camp/feudecamp_138.jpg" type="Texture" id=259]
+[ext_resource path="res://screens/board/Arena/feu_camp/feudecamp_139.jpg" type="Texture" id=260]
+[ext_resource path="res://screens/board/Arena/feu_camp/feudecamp_137.jpg" type="Texture" id=261]
+[ext_resource path="res://screens/board/Arena/feu_camp/feudecamp_142.jpg" type="Texture" id=262]
+[ext_resource path="res://screens/board/Arena/feu_camp/feudecamp_146.jpg" type="Texture" id=263]
+[ext_resource path="res://screens/board/Arena/feu_camp/feudecamp_144.jpg" type="Texture" id=264]
+[ext_resource path="res://screens/board/Arena/feu_camp/feudecamp_143.jpg" type="Texture" id=265]
+
+[sub_resource type="SpriteFrames" id=39]
+animations = [ {
+"frames": [ ExtResource( 141 ), ExtResource( 139 ), ExtResource( 142 ), ExtResource( 144 ), ExtResource( 140 ), ExtResource( 138 ), ExtResource( 147 ), ExtResource( 145 ), ExtResource( 159 ), ExtResource( 146 ), ExtResource( 148 ), ExtResource( 156 ), ExtResource( 149 ), ExtResource( 160 ), ExtResource( 158 ), ExtResource( 150 ), ExtResource( 151 ), ExtResource( 153 ), ExtResource( 152 ), ExtResource( 154 ), ExtResource( 155 ), ExtResource( 157 ), ExtResource( 161 ), ExtResource( 162 ), ExtResource( 143 ), ExtResource( 163 ), ExtResource( 164 ), ExtResource( 168 ), ExtResource( 198 ), ExtResource( 197 ), ExtResource( 178 ), ExtResource( 167 ), ExtResource( 199 ), ExtResource( 169 ), ExtResource( 170 ), ExtResource( 188 ), ExtResource( 173 ), ExtResource( 175 ), ExtResource( 179 ), ExtResource( 171 ), ExtResource( 189 ), ExtResource( 172 ), ExtResource( 194 ), ExtResource( 177 ), ExtResource( 185 ), ExtResource( 180 ), ExtResource( 174 ), ExtResource( 166 ), ExtResource( 186 ), ExtResource( 183 ), ExtResource( 187 ), ExtResource( 181 ), ExtResource( 182 ), ExtResource( 176 ), ExtResource( 190 ), ExtResource( 184 ), ExtResource( 191 ), ExtResource( 192 ), ExtResource( 193 ), ExtResource( 195 ), ExtResource( 200 ), ExtResource( 196 ), ExtResource( 165 ), ExtResource( 201 ), ExtResource( 224 ), ExtResource( 220 ), ExtResource( 218 ), ExtResource( 207 ), ExtResource( 202 ), ExtResource( 219 ), ExtResource( 203 ), ExtResource( 227 ), ExtResource( 208 ), ExtResource( 223 ), ExtResource( 204 ), ExtResource( 205 ), ExtResource( 209 ), ExtResource( 221 ), ExtResource( 206 ), ExtResource( 210 ), ExtResource( 211 ), ExtResource( 216 ), ExtResource( 225 ), ExtResource( 226 ), ExtResource( 222 ), ExtResource( 212 ), ExtResource( 228 ), ExtResource( 213 ), ExtResource( 214 ), ExtResource( 215 ), ExtResource( 217 ), ExtResource( 240 ), ExtResource( 229 ), ExtResource( 241 ), ExtResource( 234 ), ExtResource( 236 ), ExtResource( 230 ), ExtResource( 233 ), ExtResource( 231 ), ExtResource( 238 ), ExtResource( 235 ), ExtResource( 237 ), ExtResource( 232 ), ExtResource( 239 ), ExtResource( 129 ), ExtResource( 125 ), ExtResource( 128 ), ExtResource( 130 ), ExtResource( 127 ), ExtResource( 124 ), ExtResource( 131 ), ExtResource( 132 ), ExtResource( 133 ), ExtResource( 126 ), ExtResource( 134 ), ExtResource( 135 ), ExtResource( 136 ), ExtResource( 137 ), ExtResource( 120 ), ExtResource( 121 ), ExtResource( 122 ), ExtResource( 119 ), ExtResource( 118 ), ExtResource( 123 ), ExtResource( 255 ), ExtResource( 254 ), ExtResource( 256 ), ExtResource( 245 ), ExtResource( 242 ), ExtResource( 246 ), ExtResource( 247 ), ExtResource( 258 ), ExtResource( 250 ), ExtResource( 248 ), ExtResource( 243 ), ExtResource( 257 ), ExtResource( 261 ), ExtResource( 259 ), ExtResource( 260 ), ExtResource( 251 ), ExtResource( 252 ), ExtResource( 262 ), ExtResource( 265 ), ExtResource( 264 ), ExtResource( 244 ), ExtResource( 263 ), ExtResource( 249 ), ExtResource( 253 ) ],
+"loop": true,
+"name": "default",
+"speed": 30.0
+} ]
+
+[sub_resource type="DynamicFont" id=3]
+size = 30
+outline_size = 3
+outline_color = Color( 0, 0, 0, 1 )
+font_data = ExtResource( 10 )
+
+[sub_resource type="DynamicFont" id=35]
+size = 18
+outline_size = 2
+outline_color = Color( 0, 0, 0, 1 )
+extra_spacing_bottom = -5
+font_data = ExtResource( 10 )
+
+[sub_resource type="DynamicFont" id=38]
+size = 26
+outline_size = 3
+outline_color = Color( 0, 0, 0, 1 )
+font_data = ExtResource( 10 )
+
+[sub_resource type="Animation" id=36]
+resource_name = "Enlarge"
+length = 0.2
+tracks/0/type = "value"
+tracks/0/path = NodePath(".:rect_scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 0, 0.2 ),
+"transitions": PoolRealArray( 1, 1 ),
+"update": 0,
+"values": [ Vector2( 1, 1 ), Vector2( 1.1, 1.1 ) ]
+}
 
 [sub_resource type="Animation" id=25]
 resource_name = "Hover"
@@ -143,7 +337,35 @@ tracks/0/keys = {
 "times": PoolRealArray( 0 ),
 "transitions": PoolRealArray( 1 ),
 "update": 0,
-"values": [ Vector2( 1237, 502 ) ]
+"values": [ Vector2( 1037, 489 ) ]
+}
+tracks/1/type = "value"
+tracks/1/path = NodePath(".:rect_scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 0,
+"values": [ Vector2( 1, 1 ) ]
+}
+
+[sub_resource type="Animation" id=37]
+resource_name = "Enlarge"
+length = 0.2
+tracks/0/type = "value"
+tracks/0/path = NodePath(".:rect_scale")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 0, 0.2 ),
+"transitions": PoolRealArray( 1, 1 ),
+"update": 0,
+"values": [ Vector2( 1, 1 ), Vector2( 1.1, 1.1 ) ]
 }
 
 [sub_resource type="Animation" id=23]
@@ -174,7 +396,19 @@ tracks/0/keys = {
 "times": PoolRealArray( 0 ),
 "transitions": PoolRealArray( 1 ),
 "update": 0,
-"values": [ Vector2( 1237, 438 ) ]
+"values": [ Vector2( 882, 489 ) ]
+}
+tracks/1/type = "value"
+tracks/1/path = NodePath(".:rect_scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 0,
+"values": [ Vector2( 1, 1 ) ]
 }
 
 [sub_resource type="Shader" id=32]
@@ -262,12 +496,6 @@ font_data = ExtResource( 10 )
 size = 70
 outline_size = 3
 outline_color = Color( 0, 0.670588, 1, 1 )
-font_data = ExtResource( 10 )
-
-[sub_resource type="DynamicFont" id=3]
-size = 30
-outline_size = 3
-outline_color = Color( 0, 0, 0, 1 )
 font_data = ExtResource( 10 )
 
 [sub_resource type="Animation" id=15]
@@ -585,6 +813,12 @@ margin_right = 1280.0
 margin_bottom = 720.0
 texture = ExtResource( 8 )
 
+[node name="campfire" type="AnimatedSprite" parent="."]
+visible = false
+frames = SubResource( 39 )
+playing = true
+centered = false
+
 [node name="Background" type="ColorRect" parent="."]
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -594,9 +828,76 @@ __meta__ = {
 }
 
 [node name="Board" type="Control" parent="."]
+visible = false
 anchor_right = 1.0
 anchor_bottom = 1.0
 script = ExtResource( 3 )
+
+[node name="indicteurTour" type="TextureRect" parent="Board"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+margin_left = 12.0
+margin_right = 12.0
+mouse_filter = 2
+texture = ExtResource( 115 )
+expand = true
+stretch_mode = 5
+
+[node name="Tour" type="Label" parent="Board/indicteurTour"]
+margin_left = 920.0
+margin_top = 422.0
+margin_right = 1007.0
+margin_bottom = 452.0
+input_pass_on_modal_close_click = false
+custom_fonts/font = SubResource( 3 )
+text = "Tour 2"
+
+[node name="indicteurSens" type="TextureRect" parent="Board"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+margin_left = 20.0
+margin_right = 20.0
+mouse_filter = 2
+texture = ExtResource( 117 )
+expand = true
+stretch_mode = 5
+
+[node name="OdreAttaque" type="Label" parent="Board/indicteurSens"]
+margin_left = 1080.0
+margin_top = 419.0
+margin_right = 1167.0
+margin_bottom = 462.0
+input_pass_on_modal_close_click = false
+custom_fonts/font = SubResource( 35 )
+text = "Ordre
+d'attaque"
+align = 1
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="indicteurAttaque" type="TextureRect" parent="Board"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+margin_left = 12.0
+margin_right = 12.0
+rect_pivot_offset = Vector2( 519, 435 )
+mouse_filter = 2
+texture = ExtResource( 26 )
+expand = true
+stretch_mode = 5
+
+[node name="Attaque" type="Label" parent="Board/indicteurAttaque"]
+margin_left = 920.0
+margin_top = 458.0
+margin_right = 1007.0
+margin_bottom = 488.0
+input_pass_on_modal_close_click = false
+custom_fonts/font = SubResource( 38 )
+text = "Vous attaquez"
+__meta__ = {
+"_edit_use_anchors_": false
+}
 
 [node name="Pile1" parent="Board" instance=ExtResource( 5 )]
 anchor_left = 0.5
@@ -824,17 +1125,15 @@ anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 margin_left = 235.0
-margin_top = -197.0
+margin_top = -243.0
 margin_right = 435.0
-margin_bottom = 103.0
+margin_bottom = 57.0
 card_visual = ExtResource( 6 )
 
 [node name="ColorRect" type="TextureRect" parent="Board/PileDeck"]
 show_behind_parent = true
 anchor_right = 1.0
 anchor_bottom = 1.0
-margin_top = -46.0
-margin_bottom = -46.0
 mouse_filter = 2
 texture = ExtResource( 31 )
 expand = true
@@ -857,6 +1156,48 @@ __meta__ = {
 "_edit_use_anchors_": false
 }
 
+[node name="DrawBtn" type="TextureButton" parent="Board"]
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+margin_left = -243.0
+margin_top = 129.0
+margin_right = -61.0
+margin_bottom = 205.0
+rect_pivot_offset = Vector2( 92, 38 )
+texture_normal = ExtResource( 23 )
+texture_pressed = ExtResource( 24 )
+texture_disabled = ExtResource( 28 )
+expand = true
+stretch_mode = 4
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Board/DrawBtn"]
+anims/Enlarge = SubResource( 36 )
+anims/Hover = SubResource( 25 )
+anims/RESET = SubResource( 26 )
+
+[node name="NextTurn" type="TextureButton" parent="Board"]
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+margin_left = -398.0
+margin_top = 129.0
+margin_right = -214.0
+margin_bottom = 205.0
+rect_pivot_offset = Vector2( 92, 28 )
+texture_normal = ExtResource( 22 )
+texture_pressed = ExtResource( 116 )
+texture_disabled = ExtResource( 29 )
+expand = true
+stretch_mode = 4
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Board/NextTurn"]
+anims/Enlarge = SubResource( 37 )
+anims/Hover = SubResource( 23 )
+anims/RESET = SubResource( 24 )
+
 [node name="Hand" parent="Board" instance=ExtResource( 4 )]
 anchor_left = 0.5
 anchor_top = 1.0
@@ -878,43 +1219,6 @@ margin_top = -60.0
 margin_right = 110.0
 margin_bottom = -30.0
 text = "Discard last"
-
-[node name="DrawBtn" type="TextureButton" parent="Board"]
-anchor_left = 1.0
-anchor_top = 0.5
-anchor_right = 1.0
-anchor_bottom = 0.5
-margin_left = -43.0
-margin_top = 142.0
-margin_right = 182.0
-margin_bottom = 191.0
-texture_normal = ExtResource( 26 )
-texture_pressed = ExtResource( 28 )
-texture_disabled = ExtResource( 29 )
-expand = true
-stretch_mode = 4
-__meta__ = {
-"_edit_use_anchors_": false
-}
-
-[node name="AnimationPlayer" type="AnimationPlayer" parent="Board/DrawBtn"]
-anims/Hover = SubResource( 25 )
-anims/RESET = SubResource( 26 )
-
-[node name="NextTurn" type="TextureButton" parent="Board"]
-margin_left = 1237.0
-margin_top = 438.0
-margin_right = 1462.0
-margin_bottom = 487.0
-texture_normal = ExtResource( 22 )
-texture_pressed = ExtResource( 23 )
-texture_disabled = ExtResource( 24 )
-expand = true
-stretch_mode = 4
-
-[node name="AnimationPlayer" type="AnimationPlayer" parent="Board/NextTurn"]
-anims/Hover = SubResource( 23 )
-anims/RESET = SubResource( 24 )
 
 [node name="Spot1" type="TextureButton" parent="Board"]
 visible = false
@@ -1010,9 +1314,6 @@ value = 22.0
 texture_under = ExtResource( 16 )
 texture_progress = ExtResource( 17 )
 nine_patch_stretch = true
-__meta__ = {
-"_edit_use_anchors_": false
-}
 
 [node name="HPEnnemie" type="TextureProgress" parent="Board"]
 visible = false
@@ -1532,14 +1833,12 @@ size_flags_horizontal = 3
 size_flags_vertical = 0
 
 [node name="Bande" type="TextureRect" parent="."]
-visible = false
 margin_right = 1280.0
 margin_bottom = 720.0
 texture = ExtResource( 68 )
 expand = true
 
 [node name="coeur" type="TextureRect" parent="."]
-visible = false
 margin_right = 1280.0
 margin_bottom = 720.0
 texture = ExtResource( 69 )
@@ -1566,7 +1865,6 @@ expand = true
 stretch_mode = 5
 
 [node name="EnnemieIcon" type="TextureRect" parent="."]
-visible = false
 margin_left = -26.0
 margin_top = -3.0
 margin_right = 1254.0
@@ -1596,7 +1894,6 @@ scale = Vector2( 0.35, 0.35 )
 texture = ExtResource( 42 )
 
 [node name="YouIcon" type="TextureRect" parent="."]
-visible = false
 margin_left = -29.0
 margin_top = 10.0
 margin_right = 1251.0
@@ -1629,7 +1926,6 @@ scale = Vector2( 0.35, 0.35 )
 texture = ExtResource( 111 )
 
 [node name="EnnemieName" type="Label" parent="."]
-visible = false
 margin_left = 195.0
 margin_top = 482.0
 margin_right = 396.0
@@ -1637,7 +1933,6 @@ margin_bottom = 547.0
 custom_fonts/font = SubResource( 22 )
 
 [node name="YourName" type="Label" parent="."]
-visible = false
 margin_left = 195.0
 margin_top = 247.0
 margin_right = 443.0
@@ -1645,7 +1940,6 @@ margin_bottom = 312.0
 custom_fonts/font = SubResource( 22 )
 
 [node name="MenuButton" parent="." instance=ExtResource( 2 )]
-visible = false
 margin_left = 18.0
 margin_top = 654.0
 margin_right = 271.0
@@ -1657,7 +1951,6 @@ texture_hover = ExtResource( 82 )
 stretch_mode = 4
 
 [node name="Network_setup" type="Control" parent="."]
-visible = false
 margin_left = 992.0
 margin_right = 1032.0
 margin_bottom = 40.0
@@ -1883,16 +2176,16 @@ script = ExtResource( 112 )
 [connection signal="card_dropped" from="Board/Pile30" to="." method="_on_Pile25_card_dropped"]
 [connection signal="card_dropped" from="Board/PileDeck" to="." method="_on_Pile3_card_dropped"]
 [connection signal="pressed" from="Board/PileDeck/ShuffleBtn" to="." method="_on_ShuffleBtn_pressed"]
-[connection signal="card_clicked" from="Board/Hand" to="." method="_on_Hand_card_clicked"]
-[connection signal="focus_exited" from="Board/Hand" to="." method="_on_Hand_focus_exited"]
-[connection signal="mouse_exited" from="Board/Hand" to="." method="_on_Hand_mouse_exited"]
-[connection signal="pressed" from="Board/Hand/DiscardBtn" to="." method="_on_DiscardBtn_pressed"]
 [connection signal="mouse_entered" from="Board/DrawBtn" to="." method="_on_DrawBtn_mouse_entered"]
 [connection signal="mouse_exited" from="Board/DrawBtn" to="." method="_on_DrawBtn_mouse_exited"]
 [connection signal="pressed" from="Board/DrawBtn" to="." method="_on_DrawBtn_pressed"]
 [connection signal="mouse_entered" from="Board/NextTurn" to="." method="_on_NextTurn_mouse_entered"]
 [connection signal="mouse_exited" from="Board/NextTurn" to="." method="_on_NextTurn_mouse_exited"]
 [connection signal="pressed" from="Board/NextTurn" to="." method="_on_NextTurn_pressed"]
+[connection signal="card_clicked" from="Board/Hand" to="." method="_on_Hand_card_clicked"]
+[connection signal="focus_exited" from="Board/Hand" to="." method="_on_Hand_focus_exited"]
+[connection signal="mouse_exited" from="Board/Hand" to="." method="_on_Hand_mouse_exited"]
+[connection signal="pressed" from="Board/Hand/DiscardBtn" to="." method="_on_DiscardBtn_pressed"]
 [connection signal="button_down" from="Board/Spot1" to="." method="_on_spot_pressed" binds= [ 1 ]]
 [connection signal="button_down" from="Board/Spot2" to="." method="_on_spot_pressed" binds= [ 2 ]]
 [connection signal="button_down" from="Board/Spot3" to="." method="_on_spot_pressed" binds= [ 3 ]]

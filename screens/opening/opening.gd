@@ -143,11 +143,15 @@ func getCardRandomly(atypique, rare, ultra_rare, divin):
 	
 	if nom == "Funky Pack 1.1":
 		var allowed = ["card_120", "card_119", "card_118","card_117","card_116","card_115","card_114","card_113","card_83","card_82","card_81","card_80","card_79","card_78","card_77","card_76" ]
-		
-		
-		
 		cards = intersect_arrays(allowed, cards)
-		
+	
+	if nom == "Funky Pack 1.1.1":
+		var cards12 = q.where(["vague = 12"]).execute(db)
+		var cards13 = q.where(["vague = 13"]).execute(db)
+		var cards15 = q.where(["vague = 15"]).execute(db)
+		var allowed = cards12 + cards13 + cards15
+		cards = intersect_arrays(allowed, cards)
+	
 	
 	var store = CardPile.new()
 	
@@ -301,6 +305,12 @@ func _ready():
 	if nom == "Funky Pack 1.1":
 		$cardLeft.text = "3 cartes restantes"
 		$Cache.texture = load("res://screens/opening/Vague11FunkyPack.png")
+	
+	if nom == "Funky Pack 1.1.1":
+		$cardLeft.text = "5 cartes restantes"
+		$Cache.texture = load("res://screens/opening/FunkyPack1.1.1.png")
+		makeCard(nom)
+		makeCard(nom)
 	
 #	makeEnding()
 	makeCard(nom)
