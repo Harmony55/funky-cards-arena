@@ -1058,250 +1058,252 @@ func card_placed(card: CardInstance, row: int, is_kvikant: bool = false) -> void
 		"101 - Monsieur Salé", "103 - Philippe Poutou", "106 - Porygon Z",
 		"112 - Rogar Casseroc", "89 - Félinferno", "87 - Gardevoir"
 	]
-	
+	var zeko_slop = false
 	if ccNn and place.has(name):
 		ccNn = false
-		return
+		zeko_slop = true
 
-	if data.get_value("mana") < 3 and \
-		(data.get_category("creature_type") == "china" or data.get_category("type2") == "china"):
-		_unlock_achievement("SuccesMadeInChina", "res://screens/menu/succes/MadeInChina.png")
-	
-	
-	match name:
-		"2 - TeXXit":
-			tex_heal(row)
-		
-		"4 - Funky Kong":
-			if get_store_ennemie(row).cards().size() > 0:
-				rpc("effectCardRemote", row, 0, 3)
-			else:
-				rpc("hurtOtherOrbe", 3, row)
-		
-		"8 - Bananakat":
-			bananakat_placed += 1
-		
-		"21 - Xi Jinping":
-			choice(row, 3)
-		
-		"55 - Kiibo":
-			changeRandomHandCard(1, 1, 0, 0, 0, true)
+	if not zeko_slop:
+
+		if data.get_value("mana") < 3 and \
+			(data.get_category("creature_type") == "china" or data.get_category("type2") == "china"):
+			_unlock_achievement("SuccesMadeInChina", "res://screens/menu/succes/MadeInChina.png")
 		
 		
-		"71 - Eddy-Malou":
-			choice(row, 1)
-		
-		"80 - Marge Simpson":
-			var free = _get_free_slots(row)
-			yield(get_tree().create_timer(0.1), "timeout")
-			effectCard(row, 0, (3 - free.size()) * -1)
-			for i in range(1, 6):
-				if get_data(i):
-					if get_data(i).get_category("creature_type") == "simpson":
-						effectCard(row, 0, -1)
-		
-		"82 - Lisa Simpson":
-			rpc("changeRandomHandCardRemote", 2, 0, -1, 0, 0, true)
-		
-		"119 - Diddy Kong":
-			choice(row, 2)
-		
-		"120 - Santa Funky":
-			effectAllCard(0, 1)
-			rpc("effectAllCardRemote", 0, 1)
-		
-		"113 - Donkey Kong":
-			rpc("hurtOtherOrbe", getTypeNumber("monke") - 1, row)
-		
-		"79 - Bebe George":
-			if not dejadinosaure:
+		match name:
+			"2 - TeXXit":
+				tex_heal(row)
+			
+			"4 - Funky Kong":
+				if get_store_ennemie(row).cards().size() > 0:
+					rpc("effectCardRemote", row, 0, 3)
+				else:
+					rpc("hurtOtherOrbe", 3, row)
+			
+			"8 - Bananakat":
+				bananakat_placed += 1
+			
+			"21 - Xi Jinping":
+				choice(row, 3)
+			
+			"55 - Kiibo":
+				changeRandomHandCard(1, 1, 0, 0, 0, true)
+			
+			
+			"71 - Eddy-Malou":
+				choice(row, 1)
+			
+			"80 - Marge Simpson":
+				var free = _get_free_slots(row)
+				yield(get_tree().create_timer(0.1), "timeout")
+				effectCard(row, 0, (3 - free.size()) * -1)
 				for i in range(1, 6):
-					if _player_pile_stores[i - 1].cards().size() > 0 and get_data(i).get_value("mana") >= 5:
-						yield(get_tree().create_timer(0.1), "timeout")
-						bonusAttack(i)
-						yield(get_tree().create_timer(0.1), "timeout")
-						reload()
-				dejadinosaure = true
-
-		"49 - B.R.U.T.E.":
-			bruteInvincible = false
-			rpc("remoteBruteInvincible")
-
-		"74 - Ariana Grande":
-			Global.orbe += 1
-
-		"64 - Fredender":
-			_show_player_spots_if_occupied()
-			effect_click = "move" + str(row)
-
-		"60 - Zeko'Chu":
-			rpc("ccNn")
-
-
-		"53 - Meta Knight":
-			if get_store_ennemie(row).cards().size() > 0:
-				if get_data_ennemie(row).get_value("attack") > 2:
-					yield(get_tree().create_timer(0.1), "timeout")
-					effectCard(row, -2, 0)
-
-		"58 - Harmony55":
-			effectAllCardHand(0, 0, -1)
-
-		"68 - Nouri Al-Maliki":
-			var free = _get_free_slots(row)
-			free.shuffle()
-			var strength = 2 if has_card("69 - Maliki") else 1
-			for i in range(min(2, free.size())):
-				placeCardBobux(free[i], strength)
-
-		"67 - Speedrunner Mario":
-			yield(get_tree().create_timer(0.1), "timeout")
-			bonusAttack(row)
-			yield(get_tree().create_timer(0.1), "timeout")
-			reload()
-
-		"52 - Slippy Toad":
-			_slippy_toad_effect(card)
-
-		"51 - Boshi":
-			if row < 5: effectCard(row + 1, -1, -1)
-			if row > 1: effectCard(row - 1, -1, -1)
-
-		"48 - Le Mandalorien":
-			if not mando_used:
-				rpc("effectAllCardRemote", 0, -1)
-				mando_used = true
-
-		"46 - Marshmello":
-			yield(get_tree().create_timer(0.1), "timeout")
-			if row < 5: effectCard(row + 1, 0, -2)
-			if row > 1: effectCard(row - 1, 0, -2)
-
-		"44 - Kratos":
-			if mewtwo_pression == 0:
-				effectAllCard(2, 0)
-				buffKratos += 1
-
-		"43 - Naruto":
-			var free = _get_free_slots(row)
-			free.shuffle()
-			if free.size() > 0:
-				placeCard(free[0], "43 - Naruto")
-
-		"42 - Sharko":
-			rpc("killFish")
-
-		"34 - Chippeur":
-			if not ennemie_has_card("33 - Dora") and not dejachipper:
-				dejachipper = true
-				rpc("randomHandCardRemote")
-
-		"20 - Sparkle":
-			$Board/FakeCard.visible = true
-			if is_network_master():
-				rpc_id(Global.other_id, "get_random_hand_stats", 1)
-			else:
-				rpc_id(1, "mget_random_hand_stats", 1)
-
-		"15 - Kuikui Yéti":
-			effectAllCard(1, 0)
-
-		"11 - Armand le balayeur de daronnes":
-			_armand_effect(row)
-
-		"5 - Dodo", "40 - Cludine":
-			effect_click = "mimir"
-			_show_ennemie_spots_if_occupied()
-
-		"12 - Marselo":
-			effect_click = "copy"
-			effect_card = card
-			_show_ennemie_spots_if_occupied()
-
-		"39 - Megamind":
-			effect_click = "megamind"
-			effect_card = card
-			_show_player_spots_if_occupied_but_own(row)
-
-		"83 - Mama Cerdita":
-			effect_click = "cerdita"
-			effect_card = card
-			_show_player_spots_if_occupied()
-
-		"73 - Patrik Kvikant":
-			effect_click = "kvikant"
-			effect_card = card
-			effect_base = row
-			_show_player_spots_kvikant()
-
-		"13 - Kuikui Caillou":
-			effect_click = "hurt"
-			effect_card = card
-			_show_ennemie_spots_if_occupied()
-
-		"3 - Kirbo":
-			_add_cards_to_hand(
-				_query_type("creature_type", "monke"), 2)
-
-		"17 - Kuikui Vert":
-			var cards = _query_type("creature_type", "dekeskui")
-			cards.erase("card_17")
-			_add_cards_to_hand(cards, 2)
+					if get_data(i):
+						if get_data(i).get_category("creature_type") == "simpson":
+							effectCard(row, 0, -1)
 			
-		"85 - Brouhabam": #oe bah engros je debuff les mfs quoi
-			rpc("effectCardRemote", row, 1, 1)
-			if row > 1:
-				rpc("effectCardRemote", row - 1, 1, 1)
-			if row < 5:
-				rpc("effectCardRemote", row + 1, 1, 1)
+			"82 - Lisa Simpson":
+				rpc("changeRandomHandCardRemote", 2, 0, -1, 0, 0, true)
+			
+			"119 - Diddy Kong":
+				choice(row, 2)
+			
+			"120 - Santa Funky":
+				effectAllCard(0, 1)
+				rpc("effectAllCardRemote", 0, 1)
+			
+			"113 - Donkey Kong":
+				rpc("hurtOtherOrbe", getTypeNumber("monke") - 1, row)
+			
+			"79 - Bebe George":
+				if not dejadinosaure:
+					for i in range(1, 6):
+						if _player_pile_stores[i - 1].cards().size() > 0 and get_data(i).get_value("mana") >= 5:
+							yield(get_tree().create_timer(0.1), "timeout")
+							bonusAttack(i)
+							yield(get_tree().create_timer(0.1), "timeout")
+							reload()
+					dejadinosaure = true
+	
+			"49 - B.R.U.T.E.":
+				bruteInvincible = false
+				rpc("remoteBruteInvincible")
+	
+			"74 - Ariana Grande":
+				Global.orbe += 1
+	
+			"64 - Fredender":
+				_show_player_spots_if_occupied()
+				effect_click = "move" + str(row)
+	
+			"60 - Zeko'Chu":
+				rpc("ccNn")
+	
+	
+			"53 - Meta Knight":
+				if get_store_ennemie(row).cards().size() > 0:
+					if get_data_ennemie(row).get_value("attack") > 2:
+						yield(get_tree().create_timer(0.1), "timeout")
+						effectCard(row, -2, 0)
+	
+			"58 - Harmony55":
+				effectAllCardHand(0, 0, -1)
+	
+			"68 - Nouri Al-Maliki":
+				var free = _get_free_slots(row)
+				free.shuffle()
+				var strength = 2 if has_card("69 - Maliki") else 1
+				for i in range(min(2, free.size())):
+					placeCardBobux(free[i], strength)
+	
+			"67 - Speedrunner Mario":
+				yield(get_tree().create_timer(0.1), "timeout")
+				bonusAttack(row)
+				yield(get_tree().create_timer(0.1), "timeout")
+				reload()
+	
+			"52 - Slippy Toad":
+				_slippy_toad_effect(card)
+	
+			"51 - Boshi":
+				if row < 5: effectCard(row + 1, -1, -1)
+				if row > 1: effectCard(row - 1, -1, -1)
+	
+			"48 - Le Mandalorien":
+				if not mando_used:
+					rpc("effectAllCardRemote", 0, -1)
+					mando_used = true
+	
+			"46 - Marshmello":
+				yield(get_tree().create_timer(0.1), "timeout")
+				if row < 5: effectCard(row + 1, 0, -2)
+				if row > 1: effectCard(row - 1, 0, -2)
+	
+			"44 - Kratos":
+				if mewtwo_pression == 0:
+					effectAllCard(2, 0)
+					buffKratos += 1
+	
+			"43 - Naruto":
+				var free = _get_free_slots(row)
+				free.shuffle()
+				if free.size() > 0:
+					placeCard(free[0], "43 - Naruto")
+	
+			"42 - Sharko":
+				rpc("killFish")
+	
+			"34 - Chippeur":
+				if not ennemie_has_card("33 - Dora") and not dejachipper:
+					dejachipper = true
+					rpc("randomHandCardRemote")
+	
+			"20 - Sparkle":
+				$Board/FakeCard.visible = true
+				if is_network_master():
+					rpc_id(Global.other_id, "get_random_hand_stats", 1)
+				else:
+					rpc_id(1, "mget_random_hand_stats", 1)
+	
+			"15 - Kuikui Yéti":
+				effectAllCard(1, 0)
+	
+			"11 - Armand le balayeur de daronnes":
+				_armand_effect(row)
+	
+			"5 - Dodo", "40 - Cludine":
+				effect_click = "mimir"
+				_show_ennemie_spots_if_occupied()
+	
+			"12 - Marselo":
+				effect_click = "copy"
+				effect_card = card
+				_show_ennemie_spots_if_occupied()
+	
+			"39 - Megamind":
+				effect_click = "megamind"
+				effect_card = card
+				_show_player_spots_if_occupied_but_own(row)
+	
+			"83 - Mama Cerdita":
+				effect_click = "cerdita"
+				effect_card = card
+				_show_player_spots_if_occupied()
+	
+			"73 - Patrik Kvikant":
+				effect_click = "kvikant"
+				effect_card = card
+				effect_base = row
+				_show_player_spots_kvikant()
+	
+			"13 - Kuikui Caillou":
+				effect_click = "hurt"
+				effect_card = card
+				_show_ennemie_spots_if_occupied()
+	
+			"3 - Kirbo":
+				_add_cards_to_hand(
+					_query_type("creature_type", "monke"), 2)
+	
+			"17 - Kuikui Vert":
+				var cards = _query_type("creature_type", "dekeskui")
+				cards.erase("card_17")
+				_add_cards_to_hand(cards, 2)
 				
-		"95 - Tartard":
-			choice(row, 4)
-		
-		"98 - Amphinobi":
-			effect_click = "proteen"
-			effect_card = card
-			effect_base = row
-			_show_ennemie_spots_if_occupied()
+			"85 - Brouhabam": #oe bah engros je debuff les mfs quoi
+				rpc("effectCardRemote", row, 1, 1)
+				if row > 1:
+					rpc("effectCardRemote", row - 1, 1, 1)
+				if row < 5:
+					rpc("effectCardRemote", row + 1, 1, 1)
+					
+			"95 - Tartard":
+				choice(row, 4)
 			
-		"99 - Fulguris":
-			effect_click = "foudre"
-			effect_card = card
-			_show_ennemie_spots_if_occupied()
+			"98 - Amphinobi":
+				effect_click = "proteen"
+				effect_card = card
+				effect_base = row
+				_show_ennemie_spots_if_occupied()
+				
+			"99 - Fulguris":
+				effect_click = "foudre"
+				effect_card = card
+				_show_ennemie_spots_if_occupied()
+				
+			"91 - Mewtwo":
+				rpc("Pression", 2) #active la pression chez ladversaire
 			
-		"91 - Mewtwo":
-			rpc("Pression", 2) #active la pression chez ladversaire
-		
-		"101 - Monsieur Salé":
-			effect_click = "monsieur"
-			_show_ennemie_spots_if_occupied()
-			_show_player_spots_if_occupied_but_own(row)
+			"101 - Monsieur Salé":
+				effect_click = "monsieur"
+				_show_ennemie_spots_if_occupied()
+				_show_player_spots_if_occupied_but_own(row)
+				
+			"103 - Philippe Poutou":
+				_poutou_effect(card)
+				
+			"106 - Porygon Z":
+				effect_click = "conversion Z"
+				_show_ennemie_spots_if_occupied()
+				_show_player_spots_if_occupied_but_own(row)
 			
-		"103 - Philippe Poutou":
-			_poutou_effect(card)
+			"109 - Le Petit Robot d'AO":
+				effect_click = "rayon lego"
+				_show_ennemie_spots_if_occupied()
+				
+			"112 - Rogar Casseroc":
+				choice(row, 5)
+				
+			"121 - Goku":
+				effect_click = "kamehameha"
+				effect_card = card
+				_show_ennemie_spots_if_occupied()
+				
+			"89 - Félinferno":
+				_felin_effect(row)
 			
-		"106 - Porygon Z":
-			effect_click = "conversion Z"
-			_show_ennemie_spots_if_occupied()
-			_show_player_spots_if_occupied_but_own(row)
-		
-		"109 - Le Petit Robot d'AO":
-			effect_click = "rayon lego"
-			_show_ennemie_spots_if_occupied()
-			
-		"112 - Rogar Casseroc":
-			choice(row, 5)
-			
-		"121 - Goku":
-			effect_click = "kamehameha"
-			effect_card = card
-			_show_ennemie_spots_if_occupied()
-			
-		"89 - Félinferno":
-			_felin_effect(row)
-		
-		"87 - Gardevoir":
-			choice(row, 6)
+			"87 - Gardevoir":
+				choice(row, 6)
 
 	
 	if not is_kvikant:
