@@ -354,11 +354,6 @@ _global_script_classes=[ {
 "language": "GDScript",
 "path": "res://addons/cardengine/animation/scale_sequence.gd"
 }, {
-"base": "Node2D",
-"class": "SpeechBubble",
-"language": "GDScript",
-"path": "res://audio/speech_bubble.gd"
-}, {
 "base": "Reference",
 "class": "StepTransition",
 "language": "GDScript",
@@ -484,7 +479,6 @@ _global_script_class_icons={
 "Query": "",
 "RotationSequence": "",
 "ScaleSequence": "",
-"SpeechBubble": "",
 "StepTransition": "",
 "StepValue": "",
 "TokenGrid": "",
