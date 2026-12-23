@@ -12,7 +12,19 @@ var _deck_store: CardPile = CardPile.new()
 var _player_pile_stores: Array = [CardPile.new(), CardPile.new(), CardPile.new(), CardPile.new(), CardPile.new()]  # Spots cartes du joueur
 var _enemy_pile_stores: Array = [CardPile.new(), CardPile.new(), CardPile.new(), CardPile.new(), CardPile.new()]   # Spots cartes ennemies
 
+var _revealed_enemy_cards: Array = []
+onready var _enemy_hand_ui = $Board/EnemyHandRevealed
+var _sparkle_tween: Tween = null
+var _enemy_hand_scroll_x: float = 0.0
+
 var _special_pile_stores: Array = [] # main, deck
+
+const HAND_BASE_X = 558.0 # L'emplacement de base de la main (pas touche)
+var _hand_scroll_x: float = 0.0
+const HAND_SCROLL_SPEED = 60       # Vitesse du scroll
+const HAND_VISIBLE_WIDTH = 740.0     # Largeur visible de la zone de la main
+const HAND_CARD_STRIDE = 85.0        # Espacement moyen entre 2 cartes
+const HAND_SCROLL_PADDING = 40.0 
 
 var effect_click
 var effect_card
@@ -21,10 +33,10 @@ var playing = false
 var hidenRows = []
 var dejadinosaure = false
 
-var buffKratos = 0
 var cardKilled = 0
 var cardKilledBobux = 0
 
+var cludine_invincible = 0
 var deadCardBobux = 0
 var invisibleCards = 0
 var cant_spell = false
@@ -86,7 +98,7 @@ var squelette = [null, null, null, null, null]
 var spots_squelette = [null, null, null, null, null]
 var dejasqueletter = false
 
-var ccNn
+var ccNn = 0
 var bleach = 0
 
 var instances = [null, null, null, null, null]
@@ -370,8 +382,19 @@ func arrays_have_same_content(array1, array2):
 	
 var startingHands = []
 
+func _set_cludine_visual(row: int, active: bool) -> void:
+	if _player_pile_stores[row - 1].cards().size() > 0:
+		var card_node = _player_pile_stores[row - 1].cards()[0].card
+		if card_node and card_node.has_node("AnimContainer/Front/cludine"):
+			card_node.get_node("AnimContainer/Front/cludine").visible = active
+
+remote func set_cludine_visual_remote(row: int, active: bool) -> void:
+	if get_store_ennemie(row).cards().size() > 0:
+		var card_node = get_store_ennemie(row).cards()[0].card
+		if card_node and card_node.has_node("AnimContainer/Front/cludine"):
+			card_node.get_node("AnimContainer/Front/cludine").visible = active
+
 func _ready() -> void:
-	
 
 	var image = get_viewport().get_texture().get_data()
 	image.flip_y()
@@ -645,18 +668,60 @@ slave func schange_fake_card(card):
 	$Board/FakeCard/Attack.text = str(card[2])
 	$Board/FakeCard/Mana.text = str(card[1])
 	$Board/FakeCard/HP.text = str(card[3])
-
-remote func randomHandCardRemote():
+	
+remote func randomHandCardRemote(atk: int = 0, hp: int = 0, bobux_cost: int = 0, def: int = 0):
 	var cards = _hand_store.cards()
 	if cards.size() == 0:
 		return
-	cards.shuffle()
-	var cardPicked
-	cardPicked = cards[0]
-#	for card in _hand_store.cards():
-#		if card.data().get_text("name") == cardPicked.data().get_text("name"):
+	var cardPicked = cards[randi() % cards.size()]
+	var card_name = cardPicked.data().get_text("name")
+	var card_data_copy = cardPicked.data().duplicate()
+	
+	# Animation Chippeur slop lol
+	
+	var start_pos = Vector2(HAND_BASE_X, 640.0)
+	if is_instance_valid(cardPicked.card):
+		start_pos = cardPicked.card.global_position
+	
+	var target_pos = $Board/HPEnnemie.rect_global_position + ($Board/HPEnnemie.rect_size * 0.5)
+	
 	_hand_store.remove_card(cardPicked.ref())
-	rpc("giveCardRemote", cardPicked.data().get_text("name"), 1)
+	rpc("giveCardModifyRemote", card_name, 1, atk, hp, bobux_cost, def)
+	
+	# Chippeur slop
+	var visual_card = load("res://cards/normal/normal_card.tscn").instance()
+	add_child(visual_card)
+	visual_card._update_data(card_data_copy)
+	visual_card.global_position = start_pos
+	visual_card.scale = CARD_SCALE
+	visual_card.z_index = 200
+	
+	var tween = Tween.new()
+	add_child(tween)
+	var duration = 1.2
+	
+	tween.interpolate_property(
+		visual_card, "global_position",
+		start_pos, target_pos,
+		duration, Tween.TRANS_CUBIC, Tween.EASE_IN
+	)
+	tween.interpolate_property(
+		visual_card, "scale",
+		CARD_SCALE, Vector2(0.05, 0.05),
+		duration, Tween.TRANS_CUBIC, Tween.EASE_IN
+	)
+	tween.interpolate_property(
+		visual_card, "rotation_degrees",
+		0.0, 720.0, # 2 tours complets
+		duration, Tween.TRANS_LINEAR, Tween.EASE_IN_OUT
+	)
+	
+	tween.start()
+	yield(tween, "tween_all_completed")
+	
+	# Nettoyage
+	visual_card.queue_free()
+	tween.queue_free()
 
 remote func setFakeStore(store):
 	var db = CardEngine.db().get_database("main")
@@ -885,18 +950,28 @@ func giveCardTypeMax(type: String, number: int, maxi: int) -> void:
 remote func giveCardRemote(name, number):
 	giveCard(name, number)
 
-remote func giveCardModifyRemote(name, number, atk, hp, bobux):
-	giveCardModify(name, number, atk, hp, bobux)
-
-func giveCardModify(name: String, number: int, atk: int, hp: int, bobux_cost: int) -> void:
+remote func giveCardModifyRemote(name, number, atk = 0, hp = 0, bobux = 0, def = 0):
+	giveCardModify(name, number, atk, hp, bobux, def)
+		
+func giveCardModify(name: String, number: int, atk: int = 0, hp: int = 0, bobux_cost: int = 0, def: int = 0) -> void:
 	var db = CardEngine.db().get_database("main")
 	var q = Query.new()
-	var cards = q.contains(["name:" + name]).execute(db)
-	_add_cards_to_hand(cards, number)
-	# Modification des stats une fois en main
-	for i in range(_hand_store.cards().size() - number, _hand_store.cards().size()):
-		var carde = _hand_store.cards()[i]
-		carde.data().set_value("mana", carde.data().get_value("mana") + bobux_cost)
+	var cards = q.contains(["name:" + name.trim_suffix("_x")]).execute(db)
+	var carde = _add_cards_to_hand(cards, number)
+	if carde != null:
+		if atk != 0 and carde.data().has_value("attack"):
+			carde.data().set_value("attack", max(0, carde.data().get_value("attack") + atk))
+		if hp != 0 and carde.data().has_value("hp"):
+			carde.data().set_value("hp", max(0, carde.data().get_value("hp") + hp))
+		if bobux_cost != 0 and carde.data().has_value("mana"):
+			carde.data().set_value("mana", max(0, carde.data().get_value("mana") + bobux_cost))
+		if def != 0:
+			if carde.data().has_value("def"):
+				carde.data().set_value("def", carde.data().get_value("def") + def)
+			else:
+				carde.data().add_value("def", def)
+		carde.emit_signal("need")
+		carde.card._update_data(carde.data())
 
 #Prend une liste d'id de carte, et retourne une liste compris de 2 liste
 #Une liste avec seulement les personnages, et une liste avec seulement les sorts
@@ -959,11 +1034,13 @@ remote func placeCardRemote(row: int, hp: int, atk: int, bobux: int, name: Strin
 			return
 		_track_hidden_row(row)
 		_spawn_enemy_card(row, name)
+		_remove_revealed_enemy_card(name)
 	# Carte existante : met a jour les stats
 	else:
 		_update_enemy_card(row, hp, atk, bobux, name, desc, def)
 
 	_refresh_enemy_visibility()
+	reload(false)
 
 
 func _track_hidden_row(row: int) -> void:
@@ -1046,264 +1123,261 @@ func card_placed(card: CardInstance, row: int, is_kvikant: bool = false) -> void
 	# Les effets du ccNn
 	var place = [
 		"2 - TeXXit", "3 - Kirbo", "4 - Funky Kong", "5 - Dodo",
-		"11 - Armand le balayeur de daronnes", "12 - Marselo",
-		"13 - Kuikui Caillou", "15 - Kuikui Yéti", "17 - Kuikui Vert",
+		"11 - Armand le balayeur de daronnes", "12 - Marselo", "13 - Kuikui Caillou", "15 - Kuikui Yéti", "17 - Kuikui Vert",
 		"20 - Sparkle", "21 - Xi Jinping",
-		"34 - Chippeur", "39 - Megamind", "40 - Cludine", "42 - Sharko",
-		"43 - Naruto", "44 - Kratos", "46 - Marshmello",
-		"48 - Le Mandalorien", "51 - Boshi", "52 - Slippy Toad",
-		"60 - Zeko'Chu", "64 - Fredender", "67 - Speedrunner Mario",
-		"68 - Nouri Al-Maliki","73 - Patrik Kvikant", "85 - Brouhabam",
-		"95 - Tartard", "98 - Amphinobi", "99 - Fulguris", "91 - Mewtwo",
+		"34 - Chippeur", "39 - Megamind",
+		"42 - Sharko", "43 - Naruto", "44 - Kratos", "46 - Marshmello", "48 - Le Mandalorien",
+		"51 - Boshi", "52 - Slippy Toad", "55 - Kiibo",
+		"60 - Zeko'Chu", "64 - Fredender", "67 - Speedrunner Mario", "68 - Nouri Al-Maliki",
+		"71 - Eddy-Malou", "73 - Patrik Kvikant","74 - Ariana Grande", "79 - Bebe George",
+		"80 - Marge Simpson", "82 - Lisa Simpson", "83 - Mama Cerdita", "85 - Brouhabam", "87 - Gardevoir", "89 - Félinferno",
+		"91 - Mewtwo", "95 - Tartard", "98 - Amphinobi", "99 - Fulguris",
 		"101 - Monsieur Salé", "103 - Philippe Poutou", "106 - Porygon Z",
-		"112 - Rogar Casseroc", "89 - Félinferno", "87 - Gardevoir"
+		"112 - Rogar Casseroc", "109 - Le Petit Robot d'AO", "113 - Donkey Kong", "119 - Diddy Kong",
+		"120 - Santa Funky", "121 - Goku"
 	]
 	
-	if ccNn and place.has(name):
-		ccNn = false
-		return
-
-	if data.get_value("mana") < 3 and \
-		(data.get_category("creature_type") == "china" or data.get_category("type2") == "china"):
-		_unlock_achievement("SuccesMadeInChina", "res://screens/menu/succes/MadeInChina.png")
+	var zeko_slop = false
+	if ccNn > 0 and place.has(name):
+		ccNn -= 1
+		zeko_slop = true
 	
+	if not zeko_slop:
 	
-	match name:
-		"2 - TeXXit":
-			tex_heal(row)
+		if data.get_value("mana") < 3 and \
+			(data.get_category("creature_type") == "china" or data.get_category("type2") == "china"):
+			_unlock_achievement("SuccesMadeInChina", "res://screens/menu/succes/MadeInChina.png")
 		
-		"4 - Funky Kong":
-			if get_store_ennemie(row).cards().size() > 0:
-				rpc("effectCardRemote", row, 0, 3)
-			else:
-				rpc("hurtOtherOrbe", 3, row)
-		
-		"8 - Bananakat":
-			bananakat_placed += 1
-		
-		"21 - Xi Jinping":
-			choice(row, 3)
-		
-		"55 - Kiibo":
-			changeRandomHandCard(1, 1, 0, 0, 0, true)
-		
-		
-		"71 - Eddy-Malou":
-			choice(row, 1)
-		
-		"80 - Marge Simpson":
-			var free = _get_free_slots(row)
-			yield(get_tree().create_timer(0.1), "timeout")
-			effectCard(row, 0, (3 - free.size()) * -1)
-			for i in range(1, 6):
-				if get_data(i):
-					if get_data(i).get_category("creature_type") == "simpson":
-						effectCard(row, 0, -1)
-		
-		"82 - Lisa Simpson":
-			rpc("changeRandomHandCardRemote", 2, 0, -1, 0, 0, true)
-		
-		"119 - Diddy Kong":
-			choice(row, 2)
-		
-		"120 - Santa Funky":
-			effectAllCard(0, 1)
-			rpc("effectAllCardRemote", 0, 1)
-		
-		"113 - Donkey Kong":
-			rpc("hurtOtherOrbe", getTypeNumber("monke") - 1, row)
-		
-		"79 - Bebe George":
-			if not dejadinosaure:
+		match name:
+			"2 - TeXXit":
+				tex_heal(row)
+			
+			"4 - Funky Kong":
+				if get_store_ennemie(row).cards().size() > 0:
+					rpc("effectCardRemote", row, 0, 3)
+				else:
+					rpc("hurtOtherOrbe", 3, row)
+			
+			"8 - Bananakat":
+				bananakat_placed += 1
+			
+			"21 - Xi Jinping":
+				choice(row, 3)
+			
+			"55 - Kiibo":
+				changeRandomHandCard(1, 1, 0, 0, 0, true)
+			
+			
+			"71 - Eddy-Malou":
+				choice(row, 1)
+			
+			"80 - Marge Simpson":
+				var free = _get_free_slots(row)
+				yield(get_tree().create_timer(0.1), "timeout")
+				effectCard(row, 0, (3 - free.size()) * -1)
 				for i in range(1, 6):
-					if _player_pile_stores[i - 1].cards().size() > 0 and get_data(i).get_value("mana") >= 5:
-						yield(get_tree().create_timer(0.1), "timeout")
-						bonusAttack(i)
-						yield(get_tree().create_timer(0.1), "timeout")
-						reload()
-				dejadinosaure = true
-
-		"49 - B.R.U.T.E.":
-			bruteInvincible = false
-			rpc("remoteBruteInvincible")
-
-		"74 - Ariana Grande":
-			Global.orbe += 1
-
-		"64 - Fredender":
-			_show_player_spots_if_occupied()
-			effect_click = "move" + str(row)
-
-		"60 - Zeko'Chu":
-			rpc("ccNn")
-
-
-		"53 - Meta Knight":
-			if get_store_ennemie(row).cards().size() > 0:
-				if get_data_ennemie(row).get_value("attack") > 2:
-					yield(get_tree().create_timer(0.1), "timeout")
-					effectCard(row, -2, 0)
-
-		"58 - Harmony55":
-			effectAllCardHand(0, 0, -1)
-
-		"68 - Nouri Al-Maliki":
-			var free = _get_free_slots(row)
-			free.shuffle()
-			var strength = 2 if has_card("69 - Maliki") else 1
-			for i in range(min(2, free.size())):
-				placeCardBobux(free[i], strength)
-
-		"67 - Speedrunner Mario":
-			yield(get_tree().create_timer(0.1), "timeout")
-			bonusAttack(row)
-			yield(get_tree().create_timer(0.1), "timeout")
-			reload()
-
-		"52 - Slippy Toad":
-			_slippy_toad_effect(card)
-
-		"51 - Boshi":
-			if row < 5: effectCard(row + 1, -1, -1)
-			if row > 1: effectCard(row - 1, -1, -1)
-
-		"48 - Le Mandalorien":
-			if not mando_used:
-				rpc("effectAllCardRemote", 0, -1)
-				mando_used = true
-
-		"46 - Marshmello":
-			yield(get_tree().create_timer(0.1), "timeout")
-			if row < 5: effectCard(row + 1, 0, -2)
-			if row > 1: effectCard(row - 1, 0, -2)
-
-		"44 - Kratos":
-			if mewtwo_pression == 0:
-				effectAllCard(2, 0)
-				buffKratos += 1
-
-		"43 - Naruto":
-			var free = _get_free_slots(row)
-			free.shuffle()
-			if free.size() > 0:
-				placeCard(free[0], "43 - Naruto")
-
-		"42 - Sharko":
-			rpc("killFish")
-
-		"34 - Chippeur":
-			if not ennemie_has_card("33 - Dora") and not dejachipper:
-				dejachipper = true
-				rpc("randomHandCardRemote")
-
-		"20 - Sparkle":
-			$Board/FakeCard.visible = true
-			if is_network_master():
-				rpc_id(Global.other_id, "get_random_hand_stats", 1)
-			else:
-				rpc_id(1, "mget_random_hand_stats", 1)
-
-		"15 - Kuikui Yéti":
-			effectAllCard(1, 0)
-
-		"11 - Armand le balayeur de daronnes":
-			_armand_effect(row)
-
-		"5 - Dodo", "40 - Cludine":
-			effect_click = "mimir"
-			_show_ennemie_spots_if_occupied()
-
-		"12 - Marselo":
-			effect_click = "copy"
-			effect_card = card
-			_show_ennemie_spots_if_occupied()
-
-		"39 - Megamind":
-			effect_click = "megamind"
-			effect_card = card
-			_show_player_spots_if_occupied_but_own(row)
-
-		"83 - Mama Cerdita":
-			effect_click = "cerdita"
-			effect_card = card
-			_show_player_spots_if_occupied()
-
-		"73 - Patrik Kvikant":
-			effect_click = "kvikant"
-			effect_card = card
-			effect_base = row
-			_show_player_spots_kvikant()
-
-		"13 - Kuikui Caillou":
-			effect_click = "hurt"
-			effect_card = card
-			_show_ennemie_spots_if_occupied()
-
-		"3 - Kirbo":
-			_add_cards_to_hand(
-				_query_type("creature_type", "monke"), 2)
-
-		"17 - Kuikui Vert":
-			var cards = _query_type("creature_type", "dekeskui")
-			cards.erase("card_17")
-			_add_cards_to_hand(cards, 2)
+					if get_data(i):
+						if get_data(i).get_category("creature_type") == "simpson":
+							effectCard(row, 0, -1)
 			
-		"85 - Brouhabam": #oe bah engros je debuff les mfs quoi
-			rpc("effectCardRemote", row, 1, 1)
-			if row > 1:
-				rpc("effectCardRemote", row - 1, 1, 1)
-			if row < 5:
-				rpc("effectCardRemote", row + 1, 1, 1)
-				
-		"95 - Tartard":
-			choice(row, 4)
-		
-		"98 - Amphinobi":
-			effect_click = "proteen"
-			effect_card = card
-			effect_base = row
-			_show_ennemie_spots_if_occupied()
+			"82 - Lisa Simpson":
+				rpc("changeRandomHandCardRemote", 2, 0, -1, 0, 0, true)
 			
-		"99 - Fulguris":
-			effect_click = "foudre"
-			effect_card = card
-			_show_ennemie_spots_if_occupied()
+			"119 - Diddy Kong":
+				choice(row, 2)
 			
-		"91 - Mewtwo":
-			rpc("Pression", 2) #active la pression chez ladversaire
-		
-		"101 - Monsieur Salé":
-			effect_click = "monsieur"
-			_show_ennemie_spots_if_occupied()
-			_show_player_spots_if_occupied_but_own(row)
+			"120 - Santa Funky":
+				effectAllCard(0, 1)
+				rpc("effectAllCardRemote", 0, 1)
 			
-		"103 - Philippe Poutou":
-			_poutou_effect(card)
+			"113 - Donkey Kong":
+				rpc("hurtOtherOrbe", getTypeNumber("monke") - 1, row)
 			
-		"106 - Porygon Z":
-			effect_click = "conversion Z"
-			_show_ennemie_spots_if_occupied()
-			_show_player_spots_if_occupied_but_own(row)
-		
-		"109 - Le Petit Robot d'AO":
-			effect_click = "rayon lego"
-			_show_ennemie_spots_if_occupied()
-			
-		"112 - Rogar Casseroc":
-			choice(row, 5)
-			
-		"121 - Goku":
-			effect_click = "kamehameha"
-			effect_card = card
-			_show_ennemie_spots_if_occupied()
-			
-		"89 - Félinferno":
-			_felin_effect(row)
-		
-		"87 - Gardevoir":
-			choice(row, 6)
+			"79 - Bebe George":
+				if not dejadinosaure:
+					var has_target = false
+					for i in range(1, 6):
+						if _player_pile_stores[i - 1].cards().size() > 0 and get_data(i).get_value("mana") >= 5:
+							has_target = true
+							break
+					if has_target:
+						effect_click = "bebe_george"
+						_show_player_spots_bebe_george()
+						dejadinosaure = true
 
+			"49 - B.R.U.T.E.":
+				bruteInvincible = false
+				rpc("remoteBruteInvincible")
+
+			"74 - Ariana Grande":
+				Global.orbe += 1
+
+			"64 - Fredender":
+				_show_player_spots_if_occupied()
+				effect_click = "move" + str(row)
+
+			"60 - Zeko'Chu":
+				rpc("ccNn")
+
+			"58 - Harmony55":
+				effectAllCardHand(0, 0, -1)
+
+			"68 - Nouri Al-Maliki":
+				var free = _get_free_slots(row)
+				free.shuffle()
+				var strength = 2 if has_card("69 - Maliki") else 1
+				for i in range(min(2, free.size())):
+					placeCardBobux(free[i], strength)
+
+			"67 - Speedrunner Mario":
+				yield(get_tree().create_timer(0.1), "timeout")
+				bonusAttack(row)
+				yield(get_tree().create_timer(0.1), "timeout")
+				reload()
+
+			"52 - Slippy Toad":
+				_slippy_toad_effect(card)
+
+			"51 - Boshi":
+				if row < 5: effectCard(row + 1, -1, -1)
+				if row > 1: effectCard(row - 1, -1, -1)
+
+			"48 - Le Mandalorien":
+				if not mando_used:
+					rpc("effectAllCardRemote", 0, -1)
+					mando_used = true
+
+			"46 - Marshmello":
+				yield(get_tree().create_timer(0.1), "timeout")
+				if row < 5: effectCard(row + 1, 0, -2)
+				if row > 1: effectCard(row - 1, 0, -2)
+
+			"44 - Kratos":
+				if mewtwo_pression == 0:
+					for i in range(1, 6):
+						if _player_pile_stores[i - 1].cards().size() > 0:
+							effectCard(i, -1, 0)
+							tempStat(i, 1, 0, 0)
+
+			"43 - Naruto":
+				var free = _get_free_slots(row)
+				free.shuffle()
+				if free.size() > 0:
+					placeCard(free[0], "43 - Naruto")
+
+			"42 - Sharko":
+				rpc("killFish")
+
+			"34 - Chippeur":
+				if not ennemie_has_card("33 - Dora") and not dejachipper:
+					dejachipper = true
+					rpc("randomHandCardRemote", 0, 0, 1, 0)
+
+			"20 - Sparkle":
+				if get_tree().has_network_peer():
+					rpc("request_full_hand_for_sparkle")
+
+			"15 - Kuikui Yéti":
+				effectAllCard(1, 0)
+
+			"11 - Armand le balayeur de daronnes":
+				_armand_effect(row)
+
+			"5 - Dodo":
+				effect_click = "mimir"
+				_show_ennemie_spots_if_occupied()
 	
+			"12 - Marselo":
+				effect_click = "copy"
+				effect_card = card
+				_show_ennemie_spots_if_occupied()
+
+			"39 - Megamind":
+				effect_click = "megamind"
+				effect_card = card
+				_show_player_spots_if_occupied_but_own(row)
+
+			"83 - Mama Cerdita":
+				effect_click = "cerdita"
+				effect_card = card
+				_show_player_spots_if_occupied()
+
+			"73 - Patrik Kvikant":
+				effect_click = "kvikant"
+				effect_card = card
+				effect_base = row
+				_show_player_spots_kvikant()
+
+			"13 - Kuikui Caillou":
+				effect_click = "hurt"
+				effect_card = card
+				_show_ennemie_spots_if_occupied()
+
+			"3 - Kirbo":
+				_add_cards_to_hand(
+					_query_type("creature_type", "monke"), 2)
+
+			"17 - Kuikui Vert":
+				var cards = _query_type("creature_type", "dekeskui")
+				cards.erase("card_17")
+				_add_cards_to_hand(cards, 2)
+				
+			"85 - Brouhabam": #oe bah engros je debuff les mfs quoi
+				rpc("effectCardRemote", row, 1, 1)
+				if row > 1:
+					rpc("effectCardRemote", row - 1, 1, 1)
+				if row < 5:
+					rpc("effectCardRemote", row + 1, 1, 1)
+					
+			"95 - Tartard":
+				choice(row, 4)
+			
+			"98 - Amphinobi":
+				effect_click = "proteen"
+				effect_card = card
+				effect_base = row
+				_show_ennemie_spots_if_occupied()
+				
+			"99 - Fulguris":
+				effect_click = "foudre"
+				effect_card = card
+				_show_ennemie_spots_if_occupied()
+				
+			"91 - Mewtwo":
+				rpc("Pression", 2) #active la pression chez ladversaire
+			
+			"101 - Monsieur Salé":
+				effect_click = "monsieur"
+				_show_ennemie_spots_if_occupied()
+				_show_player_spots_if_occupied_but_own(row)
+				
+			"103 - Philippe Poutou":
+				_poutou_effect(card)
+				
+			"106 - Porygon Z":
+				effect_click = "conversion Z"
+				_show_ennemie_spots_if_occupied()
+				_show_player_spots_if_occupied_but_own(row)
+			
+			"109 - Le Petit Robot d'AO":
+				effect_click = "rayon lego"
+				_show_ennemie_spots_if_occupied()
+				
+			"112 - Rogar Casseroc":
+				choice(row, 5)
+				
+			"121 - Goku":
+				effect_click = "kamehameha"
+				effect_card = card
+				_show_ennemie_spots_if_occupied()
+				
+			"89 - Félinferno":
+				_felin_effect(row)
+			
+			"87 - Gardevoir":
+				choice(row, 6)
+
+		
 	if not is_kvikant:
 
 		for neighbor in [row - 1, row + 1]:
@@ -1355,7 +1429,6 @@ func _show_player_spots_if_occupied_but_own(index) -> void:
 			get_node("Board/Spot" + str(spot_map[pile_idx])).visible = \
 				_player_pile_stores[pile_idx-1].cards().size() > 0
 
-
 func _show_player_spots_kvikant() -> void:
 	var spot_map = {1: 6, 2: 7, 3: 8, 4: 9, 5: 10}
 	for pile_idx in spot_map:
@@ -1363,6 +1436,22 @@ func _show_player_spots_kvikant() -> void:
 			var low_rarity = getNumberRarity(get_data(pile_idx).get_category("rarity")) < 4
 			get_node("Board/Spot" + str(spot_map[pile_idx])).visible = low_rarity
 
+func _show_player_spots_bebe_george() -> void:
+	var spot_map = {1: 6, 2: 7, 3: 8, 4: 9, 5: 10}
+	for pile_idx in spot_map:
+		if _player_pile_stores[pile_idx - 1].cards().size() > 0:
+			var is_high_cost = get_data(pile_idx).get_value("mana") >= 5
+			get_node("Board/Spot" + str(spot_map[pile_idx])).visible = is_high_cost
+			
+func _show_player_spots_cludine() -> void:
+	var spot_map = {1: 6, 2: 7, 3: 8, 4: 9, 5: 10}
+	for pile_idx in spot_map:
+		var visible_spot = false
+		if _player_pile_stores[pile_idx - 1].cards().size() > 0:
+			var card = _player_pile_stores[pile_idx - 1].cards()[0]
+			if card.data().get_value("hp") > 0 and not card.has_effect("cludine_invincible"):
+				visible_spot = true
+		get_node("Board/Spot" + str(spot_map[pile_idx])).visible = visible_spot
 
 func _show_occupied_spots(slots: Array, spot_numbers: Array) -> void:
 	for i in range(slots.size()):
@@ -1475,6 +1564,11 @@ func _on_pile_card_dropped(card: CardInstance, source: String, _on_card: CardIns
 #			tex_heal(pile_index)
 
 	elif card_class == "sort":
+		
+		var player_blocked_spells = ["Banane Glissante", "Pokéball", "Le Squelette Apparait", "Retraçage d'IP", "Météorite de Fortnite"]
+		if card_name in player_blocked_spells:
+			return
+		
 		if card_name == "Banane Glissante":
 			return
 		
@@ -1504,10 +1598,14 @@ func _on_pile_card_dropped(card: CardInstance, source: String, _on_card: CardIns
 	reload()
 
 func _can_cast_spell(card_name: String, index: int) -> bool:
-	var target_required_spells = ["Vaccin", "Jaxi", "Cucui Ganon", "Gilet Jaune", "Bob Omb", "Objet Choix"]
+	var target_required_spells = ["Vaccin", "Jaxi", "Cucui Ganon", "Gilet Jaune", "Bob Omb", "Objet Choix", "Hérisson rouge", "Pizza Time"]
 	
 	if card_name in target_required_spells:
 		if not get_data(index):
+			return false
+	
+	if card_name == "Poyo Pals":
+		if get_data(index):
 			return false
 		
 	return true
@@ -1543,21 +1641,33 @@ func powerSound(card):
 		else:
 			rpc_id(1, "playPowerm")
 
-func reload():
+#c'est un pti fix qui permet que l'affichage de certains trucs genre meta knight soit instanané 
+var _is_reloading = false
+func reload(send_rpc: bool = true):
+	if _is_reloading:
+		return
+	_is_reloading = true
+
 	update_turn_phase(Global.real_turn)
-	rpc("en_orbe", Global.orbe)
-	rpc("en_orbe_def", orbe_def)
+	if send_rpc:
+		rpc("en_orbe", Global.orbe)
+		rpc("en_orbe_def", orbe_def)
 	_update_def_icons("Board/OrbeDefIcon", "Board/OrbeDefIcon2", orbe_def)
 	
 	for row in range(5):
 		var store = _player_pile_stores[row]
 		if store.cards().size() > 0:
 			var card = store.cards()[0]
-			_rpc_place_card(row + 1, card)
+			conditional_effects(card, row + 1)
+			if send_rpc:
+				_rpc_place_card(row + 1, card)
 			card.emit_signal("need")
 			card.card._update_data(card.data())
 			powerSound(card)
-			conditional_effects(card, row + 1)
+	
+	_reset_hand_scroll_if_needed()
+	_is_reloading = false
+
 
 func conditional_effects(card, row):
 	if (has_card("38 - Poulet") or ennemie_has_card("38 - Poulet")) and card.data().get_text("name") == "32 - Juan":
@@ -1594,15 +1704,27 @@ func conditional_effects(card, row):
 				card.add_effect("crab_buff_" + str(i))
 				effectCard(row, -1, 0)
 				
-	for i in range(1, 6):
-		if i <= returnCards("44 - Kratos").size() - int(card.data().get_text("name") == "44 - Kratos"):
-			if not card.has_effect("kratos_buff_" + str(i)) and mewtwo_pression == 0:
-				card.add_effect("kratos_buff_" + str(i))
-				effectCard(row, -1, 0)
+	if has_card("44 - Kratos"):
+		if not card.has_effect("kratos_buff") and mewtwo_pression == 0:
+			card.add_effect("kratos_buff")
+			effectCard(row, -1, 0)
+	else:
+		if card.has_effect("kratos_buff"):
+			card.remove_effect("kratos_buff")
+			effectCard(row, 1, 0)
+			
+	if card.data().get_text("name") == "53 - Meta Knight":
+		var enemy_data = get_data_ennemie(row)
+		var meta_hp = card.data().get_value("hp")
+		if enemy_data and enemy_data.get_value("attack") >= meta_hp:
+			if not card.has_effect("meta_knight_buff") and mewtwo_pression == 0:
+				card.add_effect("meta_knight_buff")
+				effectCard(row, -2, 0)
 		else:
-			if card.has_effect("kratos_buff_" + str(i)):
-				card.remove_effect("kratos_buff_" + str(i))
-				effectCard(row, 1, 0)
+			if card.has_effect("meta_knight_buff"):
+				card.remove_effect("meta_knight_buff")
+				effectCard(row, 2, 0)
+		
 
 func _on_DiscardBtn_pressed() -> void:
 	var card := _hand_store.get_last()
@@ -1697,6 +1819,7 @@ remote func spellOther(card):
 	
 	custom_data.set_value("mana", card[0])
 	custom_data.set_text("name", card[1])
+	_remove_revealed_enemy_card(card[1])
 	custom_data.set_category("rarity", card[2])
 	custom_data.set_category("class", "sort")
 	card_normal_instance._update_data(custom_data)
@@ -1843,8 +1966,8 @@ func spell(card, row: int) -> void:
 		if bleach == 0:
 			_modify_hand_spells(2)
 	
-	if ccNn:
-		ccNn = false
+	if ccNn > 0:
+		ccNn -= 1
 		return
 
 	for i in returnCards("71 - Eddy-Malou"):
@@ -1909,8 +2032,10 @@ func spell(card, row: int) -> void:
 			var target_row = _resolve_target_row(row)
 			if target_row == -1: return
 			if get_store_ennemie(target_row).cards().size() > 0:
-				rpc("giveCardModifyRemote", get_data_ennemie(target_row).get_text("name"), 1, 0, 0, 1)
-				rpc("effectCardRemote", target_row, 0, 100)
+				var enemy_name = get_data_ennemie(target_row).get_text("name").trim_suffix("_x")
+				rpc("giveCardModifyRemote", enemy_name, 1, 0, 0, 1)
+				rpc("removePassifRemote", target_row)
+				rpc("effectCardRemote", target_row, 0, 999)
 
 		"Météorite de Fortnite":
 			var target_row = _resolve_target_row(row)
@@ -2135,21 +2260,26 @@ func _nouvelle_intro_effect() -> void:
 		new_hands.append(i._data)
 	if arrays_have_same_content(new_hands, startingHands):
 		_unlock_achievement("SuccesMemeIntro", "res://screens/menu/succes/MemeIntro.png")
-
-
+	
 func _poyo_pals_effect(row: int) -> void:
 	var pool = ["54 - Korbo", "55 - Kiibo", "56 - Kirb"]
 	var left = 3
+	
+	if not get_data(row) and squelette[row - 1] == null:
+		var first_spawn = placeCard(row, pool[randi() % pool.size()])
+		if first_spawn:
+			card_placed(first_spawn, row)
+		left -= 1
+	
 	for i in range(1, 6):
 		if left == 0:
 			break
-		if not get_data(i):
+		if i != row and not get_data(i) and squelette[i - 1] == null:
 			var spawned = placeCard(i, pool[randi() % pool.size()])
 			if spawned:
 				card_placed(spawned, i)
 			left -= 1
 	reload()
-
 
 func _vaccin_effect(row: int) -> void:
 	if row < 20:
@@ -2177,8 +2307,8 @@ func _random_chimp_event() -> void:
 
 func _on_enemy_pile_dropped(card: CardInstance, source: String, _on_card: CardInstance, row: int) -> void:
 	if $Board/NextTurn.disabled: return
-	var strictly_blocked = ["Jaxi", "Cucui Ganon", "Gilet Jaune", "Bob Omb"] # carte tjr bloquer
-	var enemy_target_required = ["Banane Glissante", "Objet Choix", "Vaccin", "Pokéball"] # bloquer sauf s'il y a un mf sur la case
+	var strictly_blocked = ["Jaxi", "Cucui Ganon", "Gilet Jaune", "Bob Omb", "Hérisson rouge", "Pizza Time", "Poyo Pals"] # carte tjr bloquer
+	var enemy_target_required = ["Banane Glissante", "Objet Choix", "Vaccin", "Pokéball", "Retraçage d'IP", "Météorite de Fortnite"] # bloquer sauf s'il y a un mf sur la case
 	
 	var card_data = card.data()
 	var mana_cost = card_data.get_value("mana")
@@ -2603,12 +2733,15 @@ func death(card, row: int) -> void:
 	set(carte_map[row], null)
 	
 	var place = [
-		"6 - Mapendoboy", "14 - Kuikui Caillou Obèse", "25 - Carpe Lame",
-		"26 - Requin Lutin", "29 - Tropical Fish", "30 - Poisson Arabe",
-		"32 - Juan", "38 - Poulet", "90 - Voltorbe"
+		"6 - Mapendoboy", "14 - Kuikui Caillou Obèse",
+		"25 - Carpe Lame", "26 - Requin Lutin", "29 - tropical_fish",
+		"30 - Poisson Globe", "32 - Juan", "38 - Poulet",
+		"40 - Cludine",
+		"90 - Voltorbe",
+		"117 - Chunky Kong", "111 - Carpe Armo"
 	]
-	if ccNn and place.has(name):
-		ccNn = false
+	if ccNn > 0 and place.has(name):
+		ccNn -= 1
 		return
 
 	match name:
@@ -2664,6 +2797,9 @@ func death(card, row: int) -> void:
 		
 		"87 - Gardevoir":
 			_gardevoir_effect_remove(row)
+		
+		"40 - Cludine":
+				cludine_invincible += 1
 
 	reload()
 
@@ -2868,12 +3004,15 @@ func ouille(row, damage, type):
 func take_damage(target_row: int, attacker_row: int, damage: int, type: String = "physique", attacker_name: String = "") -> void:
 	if target_row > 5 or target_row < 1:
 		return
-		
-		
+	
+	
 	var data = get_data(target_row)
 	
 	# Si il y a une carte, faire des dégats a la carte
 	if data:
+		if get_store(target_row).cards()[0].has_effect("cludine_invincible"):
+			rpc("receive_damage_result", target_row, false, attacker_row, type, "", attacker_name)
+			return
 		if has_card("77 - Papa Cerdito") and data.get_category("creature_type") == "peppapig" and data.get_text("name") != "77 - Papa Cerdito":
 			take_damage(returnCards("77 - Papa Cerdito")[0], attacker_row, damage, type, attacker_name)
 			return
@@ -3207,6 +3346,14 @@ remotesync func attack():
 		cringe_orba()
 
 func turnPass():
+	for i in range(1, 6):
+		if _player_pile_stores[i - 1].cards().size() > 0:
+			var c = _player_pile_stores[i - 1].cards()[0]
+			if c.has_effect("cludine_invincible"):
+				c.remove_effect("cludine_invincible")
+				_set_cludine_visual(i, false)
+				rpc("set_cludine_visual_remote", i, false)
+				
 	dejachipper = false
 	dejasqueletter = false
 	dejadinosaure = false
@@ -3272,6 +3419,21 @@ func turnPass():
 		distorsion -= 1
 	if distorsion == 0:
 		$Board/indicteurSens.texture = load("res://screens/board/hud/sens_dattaque1.png")
+
+	if cludine_invincible > 0:
+		var alive_rows = []
+		for i in range(1, 6):
+			var d = get_data(i)
+			if d != null and d.get_value("hp") > 0:
+				var card = _player_pile_stores[i - 1].cards()[0]
+				if not card.has_effect("cludine_invincible"):
+					alive_rows.append(i)
+		
+		if alive_rows.size() > 0:
+			effect_click = "cludine"
+			_show_player_spots_cludine()
+		else:
+			cludine_invincible = 0
 	
 
 func check_deathWA():
@@ -3437,7 +3599,7 @@ remote func effectAllCardRemote(atk, hp):
 	effectAllCard(atk, hp)
 	
 remote func ccNn():
-	ccNn = true
+	ccNn += 1
 
 remote func effectCardRemote(index, atk, hp):
 	effectCard(index, atk, hp)
@@ -3455,6 +3617,10 @@ func effectCard(index: int, atk: int, hp: int, def: int = 0, type: String = "buf
 	var data = get_data(index)
 	if not data:
 		return
+		
+	#si cludine est in	
+	if hp > 0 and get_store(index).cards()[0].has_effect("cludine_invincible"):
+		hp = 0
 	
 	# Si mewtwo a sa pression en cours on empeche les buffs
 	if mewtwo_pression > 0:
@@ -3478,6 +3644,7 @@ func effectCard(index: int, atk: int, hp: int, def: int = 0, type: String = "buf
 		hp = 0
 
 	# Applique les changements de stats (pas d'attaque en dessous de 0)
+	var hp_avant = data.get_value("hp")
 	# Si Sans n'a pas deja été touiller
 	if data.get_text("name") == "57 - Sans" and not get_store(index).cards()[0].has_effect("dejatouiller") and hp > 0:
 		get_store(index).cards()[0].add_effect("dejatouiller")
@@ -3507,7 +3674,7 @@ func effectCard(index: int, atk: int, hp: int, def: int = 0, type: String = "buf
 					if i == index: continue
 					
 					var target_data = get_data(i)
-					if target_data and target_data.get_text("name") != "81 - Peppa Pig":
+					if target_data and target_data.get_text("name") != "81 - Peppa Pig" and target_data.get_text("name") != "adeu":
 						valid_targets.append(i)
 				
 				# Buff une carte valide au pif
@@ -3522,7 +3689,11 @@ func effectCard(index: int, atk: int, hp: int, def: int = 0, type: String = "buf
 	
 	# Si ça prend des dégats
 	if hp > 0:
-		pass
+		if data.get_text("name") == "59 - AO":
+			var degats_reels = min(hp, max(0, hp_avant))
+			var reflected = int(ceil(float(degats_reels) / 2.0))
+			if reflected > 0:
+				rpc("hurtOtherOrbe", reflected, index)
 	
 	reload()
 	check_death()
@@ -3747,11 +3918,6 @@ func _start_my_turn():
 	for store in _player_pile_stores:
 		card_number += store.cards().size()
 	
-	# Buff de Kratos expire
-	if buffKratos > 0:
-		effectAllCard(-1 * buffKratos, 0)
-		buffKratos = 0
-	
 	if mewtwo_pression > 0:
 		mewtwo_pression -= 1
 
@@ -3965,6 +4131,33 @@ func pressedAllied(row):
 	$Board/Spot8.visible = false
 	$Board/Spot9.visible = false
 	$Board/Spot10.visible = false
+	
+	if effect_click == "cludine":
+		if _player_pile_stores[row - 1].cards().size() > 0:
+			var card = _player_pile_stores[row - 1].cards()[0]
+			card.add_effect("cludine_invincible")
+			_set_cludine_visual(row, true)
+			rpc("set_cludine_visual_remote", row, true)
+		cludine_invincible -= 1
+		
+		if cludine_invincible > 0:
+			var has_more_targets = false
+			for i in range(1, 6):
+				if _player_pile_stores[i - 1].cards().size() > 0:
+					var c = _player_pile_stores[i - 1].cards()[0]
+					if c.data().get_value("hp") > 0 and not c.has_effect("cludine_invincible"):
+						has_more_targets = true
+						break
+			if has_more_targets:
+				_show_player_spots_cludine()
+			else:
+				cludine_invincible = 0
+				effect_click = null
+		else:
+			effect_click = null
+		reload()
+		return
+	
 	yield(get_tree().create_timer(0.1), "timeout")
 	if effect_click == "kvikant":
 		if get_data(row).get_text("name") in poissons_sans_passif:
@@ -3993,8 +4186,12 @@ func pressedAllied(row):
 		setCardStats(row, 3, 3)
 	elif effect_click == "conversion Z":
 		setCardStats(row, get_data(row).get_value("hp"), get_data(row).get_value("attack"))
+	elif effect_click == "bebe_george":
+		effect_click = null
+		attack_animation(row)
+		bonusAttack(row)
 	
-		reload()
+	reload()
 			
 func deco():
 	$Board/Deco.visible = true
@@ -4359,3 +4556,216 @@ func _on_hand_card_dropped(card: CardInstance, source: String, _on_card: CardIns
 	_clear_slot(row)
 	rpc("placeCardRemote", row, 0, 0, 0, "", "", 0)
 	reload()
+
+# Fonction qui gere le scroll de la main
+
+func _get_hand_max_scroll() -> float:
+	var nb_cards = _hand_store.cards().size()
+	if nb_cards <= 1:
+		return 0.0
+	var total_hand_width = nb_cards * HAND_CARD_STRIDE
+	if total_hand_width <= HAND_VISIBLE_WIDTH:
+		return 0.0
+	return ((total_hand_width - HAND_VISIBLE_WIDTH) * 0.5) + HAND_SCROLL_PADDING
+	
+func _reset_hand_scroll_if_needed():
+	var max_scroll = _get_hand_max_scroll()
+	if max_scroll <= 0.0:
+		_hand_scroll_x = 0.0
+	else:
+		_hand_scroll_x = clamp(_hand_scroll_x, -max_scroll, max_scroll)
+	_hand.rect_position.x = HAND_BASE_X - _hand_scroll_x
+
+func _input(event):
+	if not $Board.visible:
+		return
+		
+	if event is InputEventMouseButton and event.pressed:
+		if event.button_index == BUTTON_WHEEL_UP or event.button_index == BUTTON_WHEEL_DOWN:
+			var mouse_pos = get_viewport().get_mouse_position()
+			
+			# Zone ou se trouvent tes cartes en main (bas de l'écran)
+			if mouse_pos.y >= 500.0:
+				var max_scroll = _get_hand_max_scroll()
+				
+				if max_scroll > 0.0:
+					if event.button_index == BUTTON_WHEEL_UP:
+						_hand_scroll_x = clamp(_hand_scroll_x - HAND_SCROLL_SPEED, -max_scroll, max_scroll)
+					elif event.button_index == BUTTON_WHEEL_DOWN:
+						_hand_scroll_x = clamp(_hand_scroll_x + HAND_SCROLL_SPEED, -max_scroll, max_scroll)
+					_hand.rect_position.x = HAND_BASE_X - _hand_scroll_x
+			
+			# Zone ou se trouvent les cartes révélées de l'adversaire (haut de l'écran)
+			elif mouse_pos.y <= 180.0 and _revealed_enemy_cards.size() > 0:
+				var max_scroll_enemy = _get_enemy_hand_max_scroll()
+				
+				if max_scroll_enemy > 0.0:
+					if event.button_index == BUTTON_WHEEL_UP:
+						_enemy_hand_scroll_x = clamp(_enemy_hand_scroll_x - HAND_SCROLL_SPEED, -max_scroll_enemy, max_scroll_enemy)
+					elif event.button_index == BUTTON_WHEEL_DOWN:
+						_enemy_hand_scroll_x = clamp(_enemy_hand_scroll_x + HAND_SCROLL_SPEED, -max_scroll_enemy, max_scroll_enemy)
+					_layout_revealed_enemy_hand()
+
+
+# Fonction pr Sparkle (je ne garrantie pas aucun slop dedans :euh: je ne répond pas aux questions)
+
+remote func request_full_hand_for_sparkle():
+	var hand_snapshot = []
+	for card in _hand_store.cards():
+		var d = card.data()
+		hand_snapshot.append({
+			"id": d.id,
+			"name": d.get_text("name"),
+			"mana": d.get_value("mana"),
+			"attack": d.get_value("attack") if d.has_value("attack") else 0,
+			"hp": d.get_value("hp") if d.has_value("hp") else 0,
+			"def": d.get_value("def") if d.has_value("def") else 0
+		})
+	print("SPARKLE ENVOYÉ : ", hand_snapshot.size(), " cartes")
+	rpc("receive_full_hand_for_sparkle", hand_snapshot)
+
+remote func receive_full_hand_for_sparkle(hand_snapshot: Array):
+	print("SPARKLE REÇU : ", hand_snapshot.size(), " cartes")
+	_clear_revealed_enemy_hand()
+	var db = CardEngine.db().get_database("main")
+	var card_scene = load("res://cards/normal/normal_card.tscn")
+
+	for entry in hand_snapshot:
+		var card_node = card_scene.instance()
+		_enemy_hand_ui.add_child(card_node)
+
+		var real_data = db.get_card(entry["id"])
+		if real_data != null:
+			real_data = real_data.duplicate()
+			real_data.set_text("name", entry["name"])
+			real_data.set_value("mana", entry["mana"])
+			if real_data.has_value("attack"):
+				real_data.set_value("attack", entry["attack"])
+			if real_data.has_value("hp"):
+				real_data.set_value("hp", entry["hp"])
+			if real_data.has_value("def"):
+				real_data.set_value("def", entry["def"])
+			card_node._update_data(real_data)
+		else:
+			print("SPARKLE ERREUR : id introuvable -> ", entry["id"])
+
+		card_node.visible = true
+		card_node.modulate = Color(1, 1, 1, 1)
+
+		var mouse_area = card_node.get_node_or_null("AnimContainer/MouseArea")
+		if mouse_area != null:
+			mouse_area.connect("mouse_entered", self, "_on_revealed_card_hover", [card_node, true])
+			mouse_area.connect("mouse_exited", self, "_on_revealed_card_hover", [card_node, false])
+
+		_revealed_enemy_cards.append({
+			"name": entry["name"],
+			"node": card_node
+		})
+
+	_layout_revealed_enemy_hand()
+	
+func _layout_revealed_enemy_hand():
+	var count = _revealed_enemy_cards.size()
+	if count == 0:
+		return
+
+	_reset_enemy_hand_scroll_if_needed()
+
+	var center_x = _enemy_hand_ui.rect_size.x * 0.5
+	if center_x < 10:
+		center_x = 300.0
+
+	var stride = HAND_CARD_STRIDE
+	var base_y = -20.0
+	var angle_step = 0.08
+	var curve_depth = 12.0
+
+	for i in range(count):
+		var node = _revealed_enemy_cards[i]["node"]
+		var offset = i - (count - 1) * 0.5
+
+		var pos_x = (center_x + offset * stride) - _enemy_hand_scroll_x
+		var pos_y = base_y - (offset * offset) * (curve_depth * 0.4)
+		pos_y = max(pos_y, -55.0)
+		var base_pos = Vector2(pos_x, pos_y)
+
+		var base_rot = PI + clamp(offset * angle_step, -0.45, 0.45)
+		var base_scale = Vector2(0.35, 0.35)
+
+		node.position = base_pos
+		node.rotation = base_rot
+		node.scale = base_scale
+		node.z_index = 50 + i
+
+		node.set_meta("base_pos", base_pos)
+		node.set_meta("base_rot", base_rot)
+		node.set_meta("base_scale", base_scale)
+		node.set_meta("base_z", 50 + i)
+
+func _on_revealed_card_hover(card_node, entered: bool):
+	if not is_instance_valid(card_node):
+		return
+
+	var tween = _get_sparkle_tween()
+	var duration = 0.32
+
+	var base_pos = card_node.get_meta("base_pos")
+	var base_rot = card_node.get_meta("base_rot")
+	var base_scale = card_node.get_meta("base_scale")
+	var base_z = card_node.get_meta("base_z")
+
+	if entered:
+		card_node.z_index = 150
+		var target_pos = Vector2(base_pos.x, 210.0)
+		var target_rot = 0.0
+		var target_scale = Vector2(0.68, 0.68)
+
+		tween.interpolate_property(card_node, "position", card_node.position, target_pos, duration, Tween.TRANS_CUBIC, Tween.EASE_OUT)
+		tween.interpolate_property(card_node, "rotation", card_node.rotation, target_rot, duration, Tween.TRANS_CUBIC, Tween.EASE_OUT)
+		tween.interpolate_property(card_node, "scale", card_node.scale, target_scale, duration, Tween.TRANS_CUBIC, Tween.EASE_OUT)
+	else:
+		card_node.z_index = base_z
+		tween.interpolate_property(card_node, "position", card_node.position, base_pos, duration, Tween.TRANS_CUBIC, Tween.EASE_OUT)
+		tween.interpolate_property(card_node, "rotation", card_node.rotation, base_rot, duration, Tween.TRANS_CUBIC, Tween.EASE_OUT)
+		tween.interpolate_property(card_node, "scale", card_node.scale, base_scale, duration, Tween.TRANS_CUBIC, Tween.EASE_OUT)
+
+	tween.start()
+
+func _get_sparkle_tween() -> Tween:
+	if _sparkle_tween == null:
+		_sparkle_tween = Tween.new()
+		add_child(_sparkle_tween)
+	return _sparkle_tween
+
+func _clear_revealed_enemy_hand():
+	for item in _revealed_enemy_cards:
+		if is_instance_valid(item["node"]):
+			item["node"].queue_free()
+	_revealed_enemy_cards.clear()
+	_enemy_hand_scroll_x = 0.0
+
+func _remove_revealed_enemy_card(card_name: String):
+	for i in range(_revealed_enemy_cards.size()):
+		if _revealed_enemy_cards[i]["name"].trim_suffix("_x") == card_name.trim_suffix("_x"):
+			var node = _revealed_enemy_cards[i]["node"]
+			if is_instance_valid(node):
+				node.queue_free()
+			_revealed_enemy_cards.remove(i)
+			_layout_revealed_enemy_hand()
+			return
+			
+func _get_enemy_hand_max_scroll() -> float:
+	var nb_cards = _revealed_enemy_cards.size()
+	if nb_cards <= 1:
+		return 0.0
+	var total_hand_width = nb_cards * HAND_CARD_STRIDE
+	if total_hand_width <= HAND_VISIBLE_WIDTH:
+		return 0.0
+	return ((total_hand_width - HAND_VISIBLE_WIDTH) * 0.5) + HAND_SCROLL_PADDING
+	
+func _reset_enemy_hand_scroll_if_needed():
+	var max_scroll = _get_enemy_hand_max_scroll()
+	if max_scroll <= 0.0:
+		_enemy_hand_scroll_x = 0.0
+	else:
+		_enemy_hand_scroll_x = clamp(_enemy_hand_scroll_x, -max_scroll, max_scroll)
