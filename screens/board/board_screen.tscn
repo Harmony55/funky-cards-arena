@@ -1119,13 +1119,15 @@ margin_top = -358.0
 margin_right = 628.0
 margin_bottom = -246.0
 
-[node name="EnemyHandRevealed" type="Control" parent="Board"]
+[node name="EnemyHandRevealed" parent="Board" instance=ExtResource( 4 )]
 anchor_left = 0.5
 anchor_right = 0.5
 margin_left = -82.0
+margin_top = 80.0
 margin_right = 658.0
-margin_bottom = 140.0
-mouse_filter = 2
+margin_bottom = 220.0
+rect_rotation = 180.0
+rect_pivot_offset = Vector2( 370, 0 )
 
 [node name="PileDeck" parent="Board" instance=ExtResource( 7 )]
 anchor_left = 0.5

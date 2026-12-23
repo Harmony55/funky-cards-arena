@@ -12,10 +12,9 @@ var _deck_store: CardPile = CardPile.new()
 var _player_pile_stores: Array = [CardPile.new(), CardPile.new(), CardPile.new(), CardPile.new(), CardPile.new()]  # Spots cartes du joueur
 var _enemy_pile_stores: Array = [CardPile.new(), CardPile.new(), CardPile.new(), CardPile.new(), CardPile.new()]   # Spots cartes ennemies
 
-var _revealed_enemy_cards: Array = []
+var _enemy_hand_store: CardHand = CardHand.new()
 onready var _enemy_hand_ui = $Board/EnemyHandRevealed
-var _sparkle_tween: Tween = null
-var _enemy_hand_scroll_x: float = 0.0
+var _hovered_enemy_card = null
 
 var _special_pile_stores: Array = [] # main, deck
 
@@ -265,6 +264,14 @@ func _process(delta):
 	
 	
 	$Board/DrawBtn.disabled = !can_pick
+	
+	if is_instance_valid(_hovered_enemy_card):
+		if _hovered_enemy_card.has_meta("base_y"):
+			var target_y = _hovered_enemy_card.get_meta("base_y") - 140.0
+			_hovered_enemy_card.position.y = lerp(_hovered_enemy_card.position.y, target_y, 12.0 * delta)
+		var anim_container = _hovered_enemy_card.get_node_or_null("AnimContainer")
+		if anim_container:
+			anim_container.rotation_degrees = 180.0
 	
 #	Pk c'était la ?
 #	c'était pr tester
@@ -580,6 +587,12 @@ func _ready() -> void:
 	_hand.get_drop_area().set_enabled(true)
 	_hand.get_drop_area().set_source_filter(["pile_1", "pile_2", "pile_3", "pile_4", "pile_5"])
 	_hand.connect("card_dropped", self, "_on_hand_card_dropped")
+	
+	_enemy_hand_ui.data_id = "enemy_hand"
+	_enemy_hand_ui.set_store(_enemy_hand_store)
+	_enemy_hand_ui.set_drag_enabled(false)
+	_enemy_hand_ui.set_drop_enabled(false)
+	_enemy_hand_ui.get_drop_area().set_source_filter([])
 
 	for i in range(len(_player_pile_stores)):
 		_player_piles[i].set_store(_player_pile_stores[i])
@@ -677,7 +690,7 @@ remote func randomHandCardRemote(atk: int = 0, hp: int = 0, bobux_cost: int = 0,
 	var card_name = cardPicked.data().get_text("name")
 	var card_data_copy = cardPicked.data().duplicate()
 	
-	# Animation Chippeur slop lol
+	# Animation Chippeur lol
 	
 	var start_pos = Vector2(HAND_BASE_X, 640.0)
 	if is_instance_valid(cardPicked.card):
@@ -712,14 +725,13 @@ remote func randomHandCardRemote(atk: int = 0, hp: int = 0, bobux_cost: int = 0,
 	)
 	tween.interpolate_property(
 		visual_card, "rotation_degrees",
-		0.0, 720.0, # 2 tours complets
+		0.0, 720.0,
 		duration, Tween.TRANS_LINEAR, Tween.EASE_IN_OUT
 	)
 	
 	tween.start()
 	yield(tween, "tween_all_completed")
 	
-	# Nettoyage
 	visual_card.queue_free()
 	tween.queue_free()
 
@@ -4526,7 +4538,7 @@ func _on_Choix1_pressed(argument):
 				rpc("_orbe_def", -2)
 			get_store(currentChoice.x).cards()[0].add_effect("choc mental")
 	reload()
-
+	
 func _on_hand_card_dropped(card: CardInstance, source: String, _on_card: CardInstance) -> void:
 	if $Board/NextTurn.disabled or not Global.canPlay:
 		return
@@ -4556,7 +4568,7 @@ func _on_hand_card_dropped(card: CardInstance, source: String, _on_card: CardIns
 	_clear_slot(row)
 	rpc("placeCardRemote", row, 0, 0, 0, "", "", 0)
 	reload()
-
+	
 # Fonction qui gere le scroll de la main
 
 func _get_hand_max_scroll() -> float:
@@ -4575,7 +4587,7 @@ func _reset_hand_scroll_if_needed():
 	else:
 		_hand_scroll_x = clamp(_hand_scroll_x, -max_scroll, max_scroll)
 	_hand.rect_position.x = HAND_BASE_X - _hand_scroll_x
-
+	
 func _input(event):
 	if not $Board.visible:
 		return
@@ -4584,7 +4596,7 @@ func _input(event):
 		if event.button_index == BUTTON_WHEEL_UP or event.button_index == BUTTON_WHEEL_DOWN:
 			var mouse_pos = get_viewport().get_mouse_position()
 			
-			# Zone ou se trouvent tes cartes en main (bas de l'écran)
+			# Zone ou se trouvent tes cartes en main
 			if mouse_pos.y >= 500.0:
 				var max_scroll = _get_hand_max_scroll()
 				
@@ -4594,20 +4606,8 @@ func _input(event):
 					elif event.button_index == BUTTON_WHEEL_DOWN:
 						_hand_scroll_x = clamp(_hand_scroll_x + HAND_SCROLL_SPEED, -max_scroll, max_scroll)
 					_hand.rect_position.x = HAND_BASE_X - _hand_scroll_x
-			
-			# Zone ou se trouvent les cartes révélées de l'adversaire (haut de l'écran)
-			elif mouse_pos.y <= 180.0 and _revealed_enemy_cards.size() > 0:
-				var max_scroll_enemy = _get_enemy_hand_max_scroll()
-				
-				if max_scroll_enemy > 0.0:
-					if event.button_index == BUTTON_WHEEL_UP:
-						_enemy_hand_scroll_x = clamp(_enemy_hand_scroll_x - HAND_SCROLL_SPEED, -max_scroll_enemy, max_scroll_enemy)
-					elif event.button_index == BUTTON_WHEEL_DOWN:
-						_enemy_hand_scroll_x = clamp(_enemy_hand_scroll_x + HAND_SCROLL_SPEED, -max_scroll_enemy, max_scroll_enemy)
-					_layout_revealed_enemy_hand()
-
-
-# Fonction pr Sparkle (je ne garrantie pas aucun slop dedans :euh: je ne répond pas aux questions)
+					
+# Fonction pr Sparkle (je ne garrantie pas aucun slop dedans :euh:)
 
 remote func request_full_hand_for_sparkle():
 	var hand_snapshot = []
@@ -4621,151 +4621,58 @@ remote func request_full_hand_for_sparkle():
 			"hp": d.get_value("hp") if d.has_value("hp") else 0,
 			"def": d.get_value("def") if d.has_value("def") else 0
 		})
-	print("SPARKLE ENVOYÉ : ", hand_snapshot.size(), " cartes")
 	rpc("receive_full_hand_for_sparkle", hand_snapshot)
-
+	
 remote func receive_full_hand_for_sparkle(hand_snapshot: Array):
-	print("SPARKLE REÇU : ", hand_snapshot.size(), " cartes")
-	_clear_revealed_enemy_hand()
+	_enemy_hand_store.clear()
 	var db = CardEngine.db().get_database("main")
-	var card_scene = load("res://cards/normal/normal_card.tscn")
-
+	var ids = []
 	for entry in hand_snapshot:
-		var card_node = card_scene.instance()
-		_enemy_hand_ui.add_child(card_node)
-
-		var real_data = db.get_card(entry["id"])
-		if real_data != null:
-			real_data = real_data.duplicate()
-			real_data.set_text("name", entry["name"])
-			real_data.set_value("mana", entry["mana"])
-			if real_data.has_value("attack"):
-				real_data.set_value("attack", entry["attack"])
-			if real_data.has_value("hp"):
-				real_data.set_value("hp", entry["hp"])
-			if real_data.has_value("def"):
-				real_data.set_value("def", entry["def"])
-			card_node._update_data(real_data)
-		else:
-			print("SPARKLE ERREUR : id introuvable -> ", entry["id"])
-
-		card_node.visible = true
-		card_node.modulate = Color(1, 1, 1, 1)
-
-		var mouse_area = card_node.get_node_or_null("AnimContainer/MouseArea")
-		if mouse_area != null:
-			mouse_area.connect("mouse_entered", self, "_on_revealed_card_hover", [card_node, true])
-			mouse_area.connect("mouse_exited", self, "_on_revealed_card_hover", [card_node, false])
-
-		_revealed_enemy_cards.append({
-			"name": entry["name"],
-			"node": card_node
-		})
-
-	_layout_revealed_enemy_hand()
+		ids.append(entry["id"])
+	_enemy_hand_store.populate(db, ids)
 	
-func _layout_revealed_enemy_hand():
-	var count = _revealed_enemy_cards.size()
-	if count == 0:
-		return
-
-	_reset_enemy_hand_scroll_if_needed()
-
-	var center_x = _enemy_hand_ui.rect_size.x * 0.5
-	if center_x < 10:
-		center_x = 300.0
-
-	var stride = HAND_CARD_STRIDE
-	var base_y = -20.0
-	var angle_step = 0.08
-	var curve_depth = 12.0
-
-	for i in range(count):
-		var node = _revealed_enemy_cards[i]["node"]
-		var offset = i - (count - 1) * 0.5
-
-		var pos_x = (center_x + offset * stride) - _enemy_hand_scroll_x
-		var pos_y = base_y - (offset * offset) * (curve_depth * 0.4)
-		pos_y = max(pos_y, -55.0)
-		var base_pos = Vector2(pos_x, pos_y)
-
-		var base_rot = PI + clamp(offset * angle_step, -0.45, 0.45)
-		var base_scale = Vector2(0.35, 0.35)
-
-		node.position = base_pos
-		node.rotation = base_rot
-		node.scale = base_scale
-		node.z_index = 50 + i
-
-		node.set_meta("base_pos", base_pos)
-		node.set_meta("base_rot", base_rot)
-		node.set_meta("base_scale", base_scale)
-		node.set_meta("base_z", 50 + i)
-
-func _on_revealed_card_hover(card_node, entered: bool):
-	if not is_instance_valid(card_node):
-		return
-
-	var tween = _get_sparkle_tween()
-	var duration = 0.32
-
-	var base_pos = card_node.get_meta("base_pos")
-	var base_rot = card_node.get_meta("base_rot")
-	var base_scale = card_node.get_meta("base_scale")
-	var base_z = card_node.get_meta("base_z")
-
-	if entered:
-		card_node.z_index = 150
-		var target_pos = Vector2(base_pos.x, 210.0)
-		var target_rot = 0.0
-		var target_scale = Vector2(0.68, 0.68)
-
-		tween.interpolate_property(card_node, "position", card_node.position, target_pos, duration, Tween.TRANS_CUBIC, Tween.EASE_OUT)
-		tween.interpolate_property(card_node, "rotation", card_node.rotation, target_rot, duration, Tween.TRANS_CUBIC, Tween.EASE_OUT)
-		tween.interpolate_property(card_node, "scale", card_node.scale, target_scale, duration, Tween.TRANS_CUBIC, Tween.EASE_OUT)
-	else:
-		card_node.z_index = base_z
-		tween.interpolate_property(card_node, "position", card_node.position, base_pos, duration, Tween.TRANS_CUBIC, Tween.EASE_OUT)
-		tween.interpolate_property(card_node, "rotation", card_node.rotation, base_rot, duration, Tween.TRANS_CUBIC, Tween.EASE_OUT)
-		tween.interpolate_property(card_node, "scale", card_node.scale, base_scale, duration, Tween.TRANS_CUBIC, Tween.EASE_OUT)
-
-	tween.start()
-
-func _get_sparkle_tween() -> Tween:
-	if _sparkle_tween == null:
-		_sparkle_tween = Tween.new()
-		add_child(_sparkle_tween)
-	return _sparkle_tween
-
-func _clear_revealed_enemy_hand():
-	for item in _revealed_enemy_cards:
-		if is_instance_valid(item["node"]):
-			item["node"].queue_free()
-	_revealed_enemy_cards.clear()
-	_enemy_hand_scroll_x = 0.0
-
-func _remove_revealed_enemy_card(card_name: String):
-	for i in range(_revealed_enemy_cards.size()):
-		if _revealed_enemy_cards[i]["name"].trim_suffix("_x") == card_name.trim_suffix("_x"):
-			var node = _revealed_enemy_cards[i]["node"]
-			if is_instance_valid(node):
-				node.queue_free()
-			_revealed_enemy_cards.remove(i)
-			_layout_revealed_enemy_hand()
-			return
+	var cards = _enemy_hand_store.cards()
+	for i in range(cards.size()):
+		var c = cards[i]
+		var d = c.data()
+		var e = hand_snapshot[i]
+		d.set_text("name", e["name"])
+		d.set_value("mana", e["mana"])
+		if d.has_value("attack"): d.set_value("attack", e["attack"])
+		if d.has_value("hp"): d.set_value("hp", e["hp"])
+		if d.has_value("def"): d.set_value("def", e["def"])
+		c.emit_signal("need")
+		c.card._update_data(d)
+		
+		if is_instance_valid(c.card):
+			var card_node = c.card
+			var mouse_area = card_node.get_node_or_null("AnimContainer/MouseArea")
+			if mouse_area:
+				mouse_area.action_mode = BaseButton.ACTION_MODE_BUTTON_RELEASE
+				mouse_area.button_mask = 0
+				
+				if not mouse_area.is_connected("mouse_entered", self, "_on_enemy_card_hover"):
+					mouse_area.connect("mouse_entered", self, "_on_enemy_card_hover", [card_node, true])
+					mouse_area.connect("mouse_exited", self, "_on_enemy_card_hover", [card_node, false])
+					
+func _on_enemy_card_hover(card_node, is_hovered: bool) -> void:
+	if is_hovered:
+		_hovered_enemy_card = card_node
+		if not card_node.has_meta("base_y"):
+			card_node.set_meta("base_y", card_node.position.y)
+		card_node.z_index = 100
+	elif _hovered_enemy_card == card_node:
+		_hovered_enemy_card = null
+		card_node.z_index = 0
+		if card_node.has_meta("base_y"):
+			card_node.position.y = card_node.get_meta("base_y")
+		var anim_container = card_node.get_node_or_null("AnimContainer")
+		if anim_container:
+			anim_container.rotation_degrees = 0.0
 			
-func _get_enemy_hand_max_scroll() -> float:
-	var nb_cards = _revealed_enemy_cards.size()
-	if nb_cards <= 1:
-		return 0.0
-	var total_hand_width = nb_cards * HAND_CARD_STRIDE
-	if total_hand_width <= HAND_VISIBLE_WIDTH:
-		return 0.0
-	return ((total_hand_width - HAND_VISIBLE_WIDTH) * 0.5) + HAND_SCROLL_PADDING
-	
-func _reset_enemy_hand_scroll_if_needed():
-	var max_scroll = _get_enemy_hand_max_scroll()
-	if max_scroll <= 0.0:
-		_enemy_hand_scroll_x = 0.0
-	else:
-		_enemy_hand_scroll_x = clamp(_enemy_hand_scroll_x, -max_scroll, max_scroll)
+func _remove_revealed_enemy_card(card_name: String):
+	var target = card_name.trim_suffix("_x")
+	for card in _enemy_hand_store.cards():
+		if card.data().get_text("name").trim_suffix("_x") == target:
+			_enemy_hand_store.remove_card(card.ref())
+			return
