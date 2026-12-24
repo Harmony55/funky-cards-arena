@@ -1,4 +1,4 @@
-[gd_scene load_steps=304 format=2]
+[gd_scene load_steps=305 format=2]
 
 [ext_resource path="res://screens/board/board_screen.gd" type="Script" id=1]
 [ext_resource path="res://widgets/small_button/small_button.tscn" type="PackedScene" id=2]
@@ -273,6 +273,9 @@ animations = [ {
 "name": "default",
 "speed": 30.0
 } ]
+
+[sub_resource type="RectangleShape2D" id=40]
+extents = Vector2( 640, 79.5 )
 
 [sub_resource type="DynamicFont" id=3]
 size = 30
@@ -832,6 +835,13 @@ visible = false
 anchor_right = 1.0
 anchor_bottom = 1.0
 script = ExtResource( 3 )
+
+[node name="Area2D" type="Area2D" parent="Board"]
+position = Vector2( 512, 606 )
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Board/Area2D"]
+position = Vector2( 128, 34.5 )
+shape = SubResource( 40 )
 
 [node name="indicteurTour" type="TextureRect" parent="Board"]
 anchor_right = 1.0
@@ -1761,7 +1771,6 @@ margin_bottom = 1.0
 color = Color( 0, 0, 0, 0.607843 )
 
 [node name="ColorRect" type="TextureRect" parent="."]
-visible = false
 anchor_right = 1.0
 margin_left = 313.0
 margin_top = 565.0
@@ -1776,7 +1785,6 @@ __meta__ = {
 }
 
 [node name="Control" type="Control" parent="."]
-visible = false
 anchor_left = 0.245
 anchor_top = 0.671
 anchor_right = 0.675
@@ -1804,23 +1812,17 @@ __meta__ = {
 visible = false
 anchor_right = 1.0
 anchor_bottom = 1.0
-__meta__ = {
-"_edit_use_anchors_": false
-}
 
 [node name="Panel" type="Panel" parent="Control/VBoxContainer"]
-margin_right = 640.0
+margin_right = 1033.0
 
 [node name="MarginContainer" type="MarginContainer" parent="Control/VBoxContainer/Panel"]
 anchor_right = 1.0
 anchor_bottom = 1.0
 margin_bottom = 124.0
-__meta__ = {
-"_edit_use_anchors_": false
-}
 
 [node name="ScrollContainer" type="ScrollContainer" parent="Control/VBoxContainer/Panel/MarginContainer"]
-margin_right = 640.0
+margin_right = 1033.0
 margin_bottom = 124.0
 follow_focus = true
 

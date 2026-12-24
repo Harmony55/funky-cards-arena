@@ -4587,7 +4587,9 @@ func _reset_hand_scroll_if_needed():
 	else:
 		_hand_scroll_x = clamp(_hand_scroll_x, -max_scroll, max_scroll)
 	_hand.rect_position.x = HAND_BASE_X - _hand_scroll_x
-	
+
+var tween_main_mouche: SceneTreeTween
+
 func _input(event):
 	if not $Board.visible:
 		return
@@ -4597,7 +4599,8 @@ func _input(event):
 			var mouse_pos = get_viewport().get_mouse_position()
 			
 			# Zone ou se trouvent tes cartes en main
-			if mouse_pos.y >= 500.0:
+			# Pas scroll quand tu veut scroll les emojis
+			if mouse_pos.y >= 500.0 and not ($Control.visible and $ColorRect.get_global_rect().has_point(mouse_pos)):
 				var max_scroll = _get_hand_max_scroll()
 				
 				if max_scroll > 0.0:
@@ -4605,8 +4608,14 @@ func _input(event):
 						_hand_scroll_x = clamp(_hand_scroll_x - HAND_SCROLL_SPEED, -max_scroll, max_scroll)
 					elif event.button_index == BUTTON_WHEEL_DOWN:
 						_hand_scroll_x = clamp(_hand_scroll_x + HAND_SCROLL_SPEED, -max_scroll, max_scroll)
-					_hand.rect_position.x = HAND_BASE_X - _hand_scroll_x
+					# version rapidity
+					#_hand.rect_position.x = HAND_BASE_X - _hand_scroll_x 
 					
+					# version lente
+					if tween_main_mouche:
+						tween_main_mouche.kill()
+					tween_main_mouche = create_tween().set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+					tween_main_mouche.tween_property(_hand, "rect_position:x", HAND_BASE_X - _hand_scroll_x, 0.15)
 # Fonction pr Sparkle (je ne garrantie pas aucun slop dedans :euh:)
 
 remote func request_full_hand_for_sparkle():
