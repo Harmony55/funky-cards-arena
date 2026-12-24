@@ -962,7 +962,7 @@ func _on_BackBtnTuto_pressed():
 
 
 func _on_HarmoneTwitter_pressed():
-	OS.shell_open("https://twitter.com/Harmony556")
+	OS.shell_open("https://twitter.com/ERAMantle")
 
 
 func _on_KirboTwitter_pressed():
@@ -970,7 +970,7 @@ func _on_KirboTwitter_pressed():
 
 
 func _on_TeXXitTwitter_pressed():
-	OS.shell_open("https://twitter.com/DanielTexxit")
+	OS.shell_open("https://twitter.com/Danielle_texxit")
 
 
 func _on_KirboInsta_pressed():
@@ -1001,6 +1001,11 @@ func _on_Discord_pressed():
 func _on_ZekoTwitter_pressed():
 	OS.shell_open("https://twitter.com/JackZekoChu")
 
+func _on_ZekoInsta_pressed():
+	OS.shell_open("https://www.instagram.com/victor_zekochu")
+	
+func _on_AOTwitter_pressed():
+	OS.shell_open("https://twitter.com/ao_afh")
 
 func _on_BackBtnCredit_pressed():
 	$Credits.visible = false
@@ -1062,3 +1067,4 @@ func _on_BanBtn_pressed():
 
 func _on_TournoiJuin_pressed():
 	$Archi/Juin.visible = true
+

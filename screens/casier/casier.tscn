@@ -1,4 +1,4 @@
-[gd_scene load_steps=98 format=2]
+[gd_scene load_steps=100 format=2]
 
 [ext_resource path="res://fonts/ArchivoNarrow-Bold.ttf" type="DynamicFontData" id=1]
 [ext_resource path="res://fonts/SuperMario.ttf" type="DynamicFontData" id=2]
@@ -147,6 +147,37 @@ tracks/0/keys = {
 "transitions": PoolRealArray( 1 ),
 "update": 0,
 "values": [ 1.0 ]
+}
+
+[sub_resource type="Animation" id=26]
+resource_name = "Enlarge"
+length = 0.15
+tracks/0/type = "value"
+tracks/0/path = NodePath(".:rect_scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 0, 0.15 ),
+"transitions": PoolRealArray( 1, 1 ),
+"update": 0,
+"values": [ Vector2( 1, 1 ), Vector2( 1.05, 1.05 ) ]
+}
+
+[sub_resource type="Animation" id=27]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/path = NodePath(".:rect_scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 0,
+"values": [ Vector2( 1, 1 ) ]
 }
 
 [sub_resource type="DynamicFont" id=18]
@@ -543,10 +574,15 @@ anims/RESET = SubResource( 13 )
 margin_left = 843.0
 margin_top = 587.0
 margin_right = 1155.0
-margin_bottom = 664.0
+margin_bottom = 665.0
+rect_pivot_offset = Vector2( 156, 39 )
 texture_normal = ExtResource( 74 )
 expand = true
 stretch_mode = 5
+
+[node name="Enlarlge" type="AnimationPlayer" parent="Button"]
+anims/Enlarge = SubResource( 26 )
+anims/RESET = SubResource( 27 )
 
 [node name="Sprite2" type="TextureRect" parent="."]
 visible = false
@@ -840,6 +876,8 @@ __meta__ = {
 [connection signal="item_selected" from="TextsLayout/Texts" to="." method="_on_Texts_item_selected"]
 [connection signal="toggled" from="TextsLayout/Texts" to="." method="_on_Texts_toggled"]
 [connection signal="pressed" from="BackBtn" to="." method="_on_BackBtn_pressed"]
+[connection signal="mouse_entered" from="Button" to="." method="_on_Button_mouse_entered"]
+[connection signal="mouse_exited" from="Button" to="." method="_on_Button_mouse_exited"]
 [connection signal="pressed" from="Button" to="." method="_on_Button_pressed"]
 [connection signal="pressed" from="FunkyPackButton" to="." method="_on_FunkyPackButton_pressed"]
 [connection signal="pressed" from="FunkyPackButton" to="." method="_on_button_pressed" binds= [ 1 ]]

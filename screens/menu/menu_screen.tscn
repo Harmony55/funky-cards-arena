@@ -1,4 +1,4 @@
-[gd_scene load_steps=222 format=2]
+[gd_scene load_steps=223 format=2]
 
 [ext_resource path="res://screens/menu/menu_screen.gd" type="Script" id=1]
 [ext_resource path="res://screens/menu/background.png" type="Texture" id=2]
@@ -152,6 +152,7 @@
 [ext_resource path="res://screens/menu/tournois/tournoijuin.png" type="Texture" id=150]
 [ext_resource path="res://screens/menu/FCA13Decembre.png" type="Texture" id=151]
 [ext_resource path="res://screens/menu/FCA19Decembre.png" type="Texture" id=152]
+[ext_resource path="res://screens/menu/FCA23Decembre.png" type="Texture" id=153]
 
 [sub_resource type="Shader" id=15]
 code = "shader_type canvas_item;
@@ -2326,7 +2327,7 @@ margin_top = 4.0
 margin_right = 179.0
 margin_bottom = 47.0
 custom_fonts/font = SubResource( 69 )
-text = "Ver. 1.1.1.1
+text = "Ver. 1.1.1.2
 "
 align = 1
 
@@ -3631,8 +3632,16 @@ margin_bottom = 718.0
 
 [node name="VBoxContainer" type="VBoxContainer" parent="Nouveauté/ScrollContainer"]
 margin_right = 1270.0
-margin_bottom = 5781.0
+margin_bottom = 6739.0
 rect_min_size = Vector2( 1270, 0 )
+
+[node name="23Decembre" type="TextureRect" parent="Nouveauté/ScrollContainer/VBoxContainer"]
+margin_right = 1270.0
+margin_bottom = 475.0
+rect_min_size = Vector2( 0, 475 )
+texture = ExtResource( 153 )
+expand = true
+stretch_mode = 5
 
 [node name="19Decembre" type="TextureRect" parent="Nouveauté/ScrollContainer/VBoxContainer"]
 margin_right = 1270.0
@@ -3901,70 +3910,88 @@ texture = ExtResource( 120 )
 expand = true
 
 [node name="HarmoneTwitter" type="TextureButton" parent="Credits"]
-margin_left = 444.0
-margin_top = 226.0
-margin_right = 638.0
-margin_bottom = 253.0
+margin_left = 698.0
+margin_top = 216.0
+margin_right = 869.0
+margin_bottom = 239.0
+mouse_default_cursor_shape = 2
+
+[node name="AOTwitter" type="TextureButton" parent="Credits"]
+margin_left = 665.0
+margin_top = 237.0
+margin_right = 771.0
+margin_bottom = 260.0
+mouse_default_cursor_shape = 2
 
 [node name="KirboTwitter" type="TextureButton" parent="Credits"]
-margin_left = 515.0
-margin_top = 255.0
-margin_right = 709.0
-margin_bottom = 282.0
+margin_left = 735.0
+margin_top = 322.0
+margin_right = 842.0
+margin_bottom = 344.0
+mouse_default_cursor_shape = 2
 
 [node name="KirboInsta" type="TextureButton" parent="Credits"]
-margin_left = 891.0
-margin_top = 255.0
-margin_right = 1077.0
-margin_bottom = 289.0
-
-[node name="KlayteInsta" type="TextureButton" parent="Credits"]
-margin_left = 920.0
-margin_top = 345.0
-margin_right = 1106.0
-margin_bottom = 379.0
+margin_left = 855.0
+margin_top = 320.0
+margin_right = 976.0
+margin_bottom = 346.0
+mouse_default_cursor_shape = 2
 
 [node name="TeXXitInsta" type="TextureButton" parent="Credits"]
-margin_left = 846.0
-margin_top = 288.0
-margin_right = 1116.0
-margin_bottom = 315.0
+margin_left = 714.0
+margin_top = 412.0
+margin_right = 984.0
+margin_bottom = 439.0
+mouse_default_cursor_shape = 2
 
 [node name="TeXXitTwitter" type="TextureButton" parent="Credits"]
 margin_left = 515.0
-margin_top = 285.0
+margin_top = 411.0
 margin_right = 709.0
-margin_bottom = 312.0
+margin_bottom = 438.0
+mouse_default_cursor_shape = 2
 
 [node name="ZekoTwitter" type="TextureButton" parent="Credits"]
-margin_left = 549.0
-margin_top = 317.0
-margin_right = 743.0
-margin_bottom = 344.0
+margin_left = 626.0
+margin_top = 341.0
+margin_right = 798.0
+margin_bottom = 368.0
+mouse_default_cursor_shape = 2
+
+[node name="ZekoInsta" type="TextureButton" parent="Credits"]
+margin_left = 810.0
+margin_top = 341.0
+margin_right = 993.0
+margin_bottom = 368.0
+mouse_default_cursor_shape = 2
 
 [node name="GodotGithub" type="TextureButton" parent="Credits"]
-margin_left = 352.0
-margin_top = 440.0
-margin_right = 835.0
-margin_bottom = 467.0
+margin_left = 586.0
+margin_top = 539.0
+margin_right = 955.0
+margin_bottom = 566.0
+mouse_default_cursor_shape = 2
 
 [node name="Godot" type="TextureButton" parent="Credits"]
-margin_left = 28.0
-margin_top = 440.0
-margin_right = 343.0
-margin_bottom = 467.0
+margin_left = 329.0
+margin_top = 540.0
+margin_right = 573.0
+margin_bottom = 567.0
+mouse_default_cursor_shape = 2
 
 [node name="BraindeadBZHGithub" type="TextureButton" parent="Credits"]
-margin_left = 26.0
-margin_top = 495.0
-margin_right = 745.0
-margin_bottom = 525.0
+margin_left = 491.0
+margin_top = 587.0
+margin_right = 998.0
+margin_bottom = 617.0
+mouse_default_cursor_shape = 2
 
 [node name="Discord" type="TextureButton" parent="Credits"]
-margin_left = 359.0
-margin_top = 528.0
-margin_right = 712.0
-margin_bottom = 558.0
+margin_left = 457.0
+margin_top = 642.0
+margin_right = 810.0
+margin_bottom = 672.0
+mouse_default_cursor_shape = 2
 
 [node name="BackBtnCredit" parent="Credits" instance=ExtResource( 37 )]
 margin_left = 1034.0
@@ -4305,12 +4332,13 @@ text = "jusqu'à la pire saison"
 [connection signal="pressed" from="Son/Jouer" to="." method="_on_Jouer_pressed"]
 [connection signal="pressed" from="Son/Credit" to="." method="_on_Credit_pressed"]
 [connection signal="pressed" from="Credits/HarmoneTwitter" to="." method="_on_HarmoneTwitter_pressed"]
+[connection signal="pressed" from="Credits/AOTwitter" to="." method="_on_AOTwitter_pressed"]
 [connection signal="pressed" from="Credits/KirboTwitter" to="." method="_on_KirboTwitter_pressed"]
 [connection signal="pressed" from="Credits/KirboInsta" to="." method="_on_KirboInsta_pressed"]
-[connection signal="pressed" from="Credits/KlayteInsta" to="." method="_on_KlayteInsta_pressed"]
 [connection signal="pressed" from="Credits/TeXXitInsta" to="." method="_on_TeXXitInsta_pressed"]
 [connection signal="pressed" from="Credits/TeXXitTwitter" to="." method="_on_TeXXitTwitter_pressed"]
 [connection signal="pressed" from="Credits/ZekoTwitter" to="." method="_on_ZekoTwitter_pressed"]
+[connection signal="pressed" from="Credits/ZekoInsta" to="." method="_on_ZekoInsta_pressed"]
 [connection signal="pressed" from="Credits/GodotGithub" to="." method="_on_GodotGithub_pressed"]
 [connection signal="pressed" from="Credits/Godot" to="." method="_on_Godot_pressed"]
 [connection signal="pressed" from="Credits/BraindeadBZHGithub" to="." method="_on_BraindeadBZHGithub_pressed"]

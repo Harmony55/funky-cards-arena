@@ -259,8 +259,8 @@ func _on_BackBtn_pressed():
 
 func _on_OrbeButton_pressed():
 	$Button.texture_normal = load("res://screens/casier/button/SelectBase.png")
-	$Button.texture_hover = null
-	$Button.texture_pressed = null
+	$Button.texture_hover = load("res://screens/casier/button/SelectHover.png")
+	$Button.texture_pressed = load("res://screens/casier/button/SelectClicked.png")
 	
 	$EmoteButton.texture_normal = emoteOff
 	$ColorRect3.texture = orbeBackground
@@ -297,8 +297,8 @@ func new_select(number):
 
 func _on_FunkyPackButton_pressed():
 	$Button.texture_normal = load("res://screens/casier/button/OuvrirBase.png")
-	$Button.texture_hover = null
-	$Button.texture_pressed = null
+	$Button.texture_hover = load("res://screens/casier/button/OuvrirHover.png")
+	$Button.texture_pressed = load("res://screens/casier/button/OuvrirClicked.png")
 	
 	$Title.text = ""
 	
@@ -348,8 +348,8 @@ func _on_FunkyPackButton_pressed():
 
 func _on_ArenaButton_pressed():
 	$Button.texture_normal = load("res://screens/casier/button/SelectBase.png")
-	$Button.texture_hover = null
-	$Button.texture_pressed = null
+	$Button.texture_hover = load("res://screens/casier/button/SelectHover.png")
+	$Button.texture_pressed = load("res://screens/casier/button/SelectClicked.png")
 	
 	$EmoteButton.texture_normal = emoteOff
 	$CollectionButton.texture_normal = collectionOff
@@ -405,8 +405,8 @@ func _on_RareButton_pressed():
 
 func _on_SkinOrbeButton_pressed():
 	$Button.texture_normal = load("res://screens/casier/button/SelectBase.png")
-	$Button.texture_hover = null
-	$Button.texture_pressed = null
+	$Button.texture_hover = load("res://screens/casier/button/SelectHover.png")
+	$Button.texture_pressed = load("res://screens/casier/button/SelectClicked.png")
 	
 	$EmoteButton.texture_normal = emoteOff
 	$ColorRect3.texture = skinBackground
@@ -603,7 +603,7 @@ const cards_descriptions = {
 	"106 - Porygon Z": "[Erreur 404, impossible de charger le texte]",
 	"Le Squelette Apparait": "BOUH !",
 	"107 - Golem": "Ahi le golem d'argile qui prend la double dose",
-	"108 - Ganondorf": "TeXXit a oublier de faire cette description dcp j'en profite pour faire de la pub a Subnautica c un super jeu\nah oui en sois je peut faire la description moi même aussi après j'y connais rien a zelda eee bah genre eee\nmewa lo dekeskoui maléfique ahi voila merci pour tout",
+	"108 - Ganondorf": "TeXXit a oublier de faire cette description dcp j'en profite pour faire de la pub a Subnautica c un super jeu\nah oui en sois je peut faire la description moi même aussi après j'y connais rien a zelda eee bah genre eee\nmewa lo dekeskoui maléfique ahi voila merci pour tout\n\n\n\n\n\n\ndésolée :dechire: je suis DESOLEE d'avoir ruiner cette description mais que voulez vous :dechire: il fallais publier la version et TeXXit était pas la :dechire: de toute manière c'est pas comme si quelqu'un allais sérieusement lire la description de sum 'ganon' qui lit les descriptions des funky cards de toute manière hein, on les écrits, on a fait tout un nouveau système en backend pour optimiser leur affichage ett, ça ajoute du lore, du charme ect mais bon les gens viennent sur FCA pour gagner hein c'est ça :dechire: ils veulent gagner le tournois pas vrais :dechire: le gagner et rien d'autre :dechire:",
 	"109 - Le Petit Robot d'AO": "Trop cute le petit robot en lego qu'AO avait construit en 2022",
 	"110 - Mipha": "Nous avons décidé d'ajouter la goat à FCA pour des raisons de pure masterclass",
 	"111 - Carpe Armo": "Si vous avez besoin de résister à une attaque de bananakat, c'est LA carte qu'il vous faut",
@@ -727,3 +727,11 @@ func _on_ObamiumContainer_pressed():
 
 func _on_BanBtn_pressed():
 	get_tree().quit()
+
+
+func _on_Button_mouse_entered():
+	$Button/Enlarlge.play("Enlarge")
+
+
+func _on_Button_mouse_exited():
+	$Button/Enlarlge.play_backwards("Enlarge")

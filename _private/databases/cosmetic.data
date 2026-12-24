@@ -2710,6 +2710,40 @@ arene_58={
 "size": 0.4
 }
 }
+arene_59={
+"categories": {
+"type": "Arène",
+"type_magasin": "arena"
+},
+"texts": {
+"desc_casier": "un must see",
+"desc_magasin": "c'est tout simplement la meilleure ville du monde",
+"name": "Casablanca",
+"texture_casier": "res://screens/board/Arena/arene_maroc_2.png",
+"texture_magasin": "res://screens/casier/icon/arena/arene_maroc_2.png"
+},
+"values": {
+"obamium": 350,
+"size": 0.4
+}
+}
+arene_60={
+"categories": {
+"type": "Arène",
+"type_magasin": "arena"
+},
+"texts": {
+"desc_casier": "vous ne verrez jamais ce genre de paysages au dela de l'océan terrestre",
+"desc_magasin": "Je vous conseille de faire votre journée d'appel avant d'y aller je dis ca je dis rien",
+"name": "Oran",
+"texture_casier": "res://screens/board/Arena/arena_oran.png",
+"texture_magasin": "res://screens/casier/icon/arena/arene_oran.png"
+},
+"values": {
+"obamium": 350,
+"size": 0.4
+}
+}
 emote_1={
 "categories": {
 "type": "Emote",
@@ -3966,6 +4000,91 @@ emote_74={
 },
 "values": {
 "obamium": 6597423,
+"size": 0.4
+}
+}
+emote_75={
+"categories": {
+"type": "Emote",
+"type_magasin": "emote"
+},
+"texts": {
+"desc_casier": "Soit pour traiter l'adversaire de mouche, soit pour s'auto-évaluer comme étant une mouche, c'est vous qui choisissez",
+"desc_magasin": "Si vous êtes une mouche, ce sera votre unique moyen de vous exprimer à travers le jeu",
+"name": "Mouche",
+"texture_casier": "res://screens/board/Emote/emote_mouche.png",
+"texture_magasin": "res://screens/board/Emote/emote/emote_mouche.png"
+},
+"values": {
+"obamium": 111,
+"size": 0.4
+}
+}
+emote_76={
+"categories": {
+"type": "Emote",
+"type_magasin": "emote"
+},
+"texts": {
+"desc_casier": "le leader du parti communiste chinois vous remercie pour votre achat",
+"desc_magasin": "les probabilités de vous faire supprimer par le grand leader Momo 3 sont des 0,000003278% mais jamais 0%",
+"name": "Momo 3",
+"texture_casier": "res://screens/board/Emote/emote_momo3.png",
+"texture_magasin": "res://screens/board/Emote/emote/emote_momo3.png"
+},
+"values": {
+"obamium": 278,
+"size": 0.4
+}
+}
+emote_77={
+"categories": {
+"type": "Emote",
+"type_magasin": "emote"
+},
+"texts": {
+"desc_casier": "???",
+"desc_magasin": "???",
+"name": "Momo X",
+"texture_casier": "res://screens/board/Emote/emote_momox.png",
+"texture_magasin": "res://screens/board/Emote/emote/emote_momox.png"
+},
+"values": {
+"obamium": 444,
+"size": 0.4
+}
+}
+emote_78={
+"categories": {
+"type": "Emote",
+"type_magasin": "emote"
+},
+"texts": {
+"desc_casier": "Sunday March 29th 1 P.M. on @fca_iraq",
+"desc_magasin": "On vous jugera mais personne ne pourra vous empêcher de jouer full attaque bonus",
+"name": "Uncensored",
+"texture_casier": "res://screens/board/Emote/emote_uncensored.png",
+"texture_magasin": "res://screens/board/Emote/emote/emote_uncensored.png"
+},
+"values": {
+"obamium": 260,
+"size": 0.4
+}
+}
+emote_79={
+"categories": {
+"type": "Emote",
+"type_magasin": "emote"
+},
+"texts": {
+"desc_casier": "Tout se déroule selon le Kaplan",
+"desc_magasin": "Ce play a été payé 7000 bobux",
+"name": "Netanyahu",
+"texture_casier": "res://screens/board/Emote/emote_netanyahu.png",
+"texture_magasin": "res://screens/board/Emote/emote/emote_netanyahu.png"
+},
+"values": {
+"obamium": 120,
 "size": 0.4
 }
 }
